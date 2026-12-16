@@ -2445,6 +2445,65 @@ table.data-table {
   .kt-ev .lbl { grid-column: 1 / -1; }
   .kt-ev input[type="time"], .kt-ev select { width: 100%; }
 }
+
+/* v4.8: pre-op Hb — a value or "Not done" is required */
+.hb-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.hb-row .input { max-width: 120px; }
+.hb-unit { font-weight: 700; color: var(--teal-dark); }
+.hb-or { font-size: 12px; color: var(--text-muted); }
+.hb-nd { padding: 12px 18px; border-radius: var(--radius-sm); border: 1.5px solid var(--border); background: #fff;
+  color: var(--text); font: 600 14px 'DM Sans', sans-serif; cursor: pointer; }
+.hb-nd.on { background: var(--navy); border-color: var(--navy); color: #fff; }
+.hb-msg { font-size: 12px; font-weight: 600; color: var(--danger); margin-top: 6px; }
+.hb-msg:empty { display: none; }
+#hbField.hb-missing { outline: 2px solid var(--danger); outline-offset: 6px; border-radius: var(--radius-sm); }
+
+/* v4.8: dashboard sections */
+#view-dashboard .stat-card .stat-sub { font-size: 11.5px; color: rgba(255,255,255,0.92); margin-top: 4px; min-height: 15px; }
+#view-dashboard .stat-card .stat-suffix { color: rgba(255,255,255,0.88); }
+/* darker gold and orange, so the small white text stays readable */
+#view-dashboard .stat-card:nth-of-type(6n+3) { background: linear-gradient(135deg, #9A7426 0%, #6F531C 100%); }
+#view-dashboard .stat-card:nth-of-type(6n+4) { background: linear-gradient(135deg, #C25A06 0%, #9A3F00 100%); }
+#view-dashboard .stat-card:nth-of-type(6n+6) { background: linear-gradient(135deg, #35803A 0%, #24632A 100%); }
+.dash-jump { position: sticky; top: 56px; z-index: 50; display: flex; gap: 6px; overflow-x: auto; padding: 8px 0; margin-bottom: 10px;
+  background: var(--bg); scrollbar-width: none; }
+.dash-jump::-webkit-scrollbar { display: none; }
+.dash-jump button { flex: none; padding: 8px 13px; border-radius: 999px; border: 1px solid var(--border); background: #fff; color: var(--navy);
+  font: 600 12.5px 'DM Sans', sans-serif; cursor: pointer; }
+.dash-jump button:hover { border-color: var(--teal); color: var(--teal-dark); }
+.d2-sec, #qualityPanel, #ktPanel, #dataPanel, #checksCard, #allCasesCard { scroll-margin-top: 116px; }
+.d2-head { width: 100%; display: flex; align-items: center; gap: 10px; padding: 12px 2px; margin-bottom: 8px; background: none; border: 0;
+  border-bottom: 2px solid var(--border); color: var(--navy); font: 700 17px 'DM Sans', sans-serif; text-align: left; cursor: pointer; }
+.d2-count { margin-left: auto; font-size: 12px; font-weight: 500; color: var(--text-muted); }
+.d2-chev { transition: transform 0.2s; color: var(--text-muted); }
+.d2-sec.closed .d2-chev { transform: rotate(-90deg); }
+.d2-sec.closed .chart-grid { display: none; }
+.d2-sec .chart-card { min-height: 0; }
+.d2-sec .chart-card .chart-wrap { flex: none; min-height: 0; }
+.d2-sec .chart-card canvas { position: absolute; inset: 0; }
+.d2-sec .chart-card.is-empty .chart-wrap { display: none; }
+.d2-sec .chart-empty { font-size: 13px; color: var(--text-muted); }
+.d2-sec .chart-card.is-empty .chart-empty { padding: 22px 0; }
+.chart-note { font-size: 11.5px; color: var(--text-muted); margin-top: 6px; }
+.d2-sec .chart-note { margin-top: auto; padding-top: 8px; }
+.d2-num { display: inline-flex; align-items: center; justify-content: center; min-width: 22px; height: 20px; padding: 0 5px; margin-right: 7px; border-radius: 6px;
+  background: #F7EFE0; color: #6F531C; font-size: 11px; font-weight: 700; }
+.chart-more { align-self: flex-start; margin-top: 6px; padding: 5px 10px; border: 1px solid var(--border); border-radius: 999px; background: #fff;
+  color: var(--navy); font: 600 12px 'DM Sans', sans-serif; cursor: pointer; }
+.cmp-intro { padding: 10px 16px; font-size: 13px; color: var(--text-muted); }
+.cmp-bar { height: 8px; border-radius: 999px; background: #F1E8EA; overflow: hidden; }
+.cmp-bar > div { height: 100%; border-radius: 999px; }
+#completenessTable td:first-child { white-space: normal; min-width: 150px; }
+#ktPanel .stat-suffix { white-space: nowrap; }
+.cmp-group td { background: #FBF3F5; font-weight: 700; color: var(--navy); font-size: 12px; }
+.chk-wrap { padding: 8px 16px 14px; }
+.chk-item { padding: 12px 0; border-bottom: 1px solid var(--border); font-size: 13.5px; color: var(--text); }
+.chk-item:last-child { border-bottom: 0; }
+.chk-n { display: inline-block; min-width: 20px; padding: 1px 6px; margin-left: 4px; border-radius: 999px; background: #F7EFE0; color: #6F531C; font-size: 11.5px; font-weight: 700; text-align: center; }
+.chk-why { font-size: 12.5px; color: var(--text-muted); margin: 3px 0 7px; }
+.chk-link { margin: 0 6px 6px 0; padding: 5px 10px; border: 1px solid var(--border); border-radius: 999px; background: #FBF7F0; color: var(--navy);
+  font: 600 12px 'DM Sans', sans-serif; cursor: pointer; }
+@media print { .dash-jump, .chart-more, .d2-chev { display: none !important; } .d2-head { break-after: avoid; } }
 </style>
 </head>
 <body>
@@ -2457,7 +2516,7 @@ table.data-table {
     <div class="login-logo">⚕</div>
     <div class="login-hospital">KIMS Hospital · Electronic City</div>
     <h1>Anaesthesia Department</h1>
-    <p class="sub">Case Registry &amp; Statistics <span style="opacity:0.6;">· v4.7</span></p>
+    <p class="sub">Case Registry &amp; Statistics <span style="opacity:0.6;">· v4.8</span></p>
     <label for="doctorSelect">Select your name</label>
     <select id="doctorSelect">
       <option value="">-- Choose doctor --</option>
@@ -2478,7 +2537,7 @@ table.data-table {
         <span class="nav-brand-icon">⚕</span>
         <div class="nav-brand-text">
           <span class="nav-brand-hospital">KIMS Ecity</span>
-          <span class="nav-brand-name">Anaesthesia Registry <span style="opacity:0.55;font-weight:400;">v4.7</span></span>
+          <span class="nav-brand-name">Anaesthesia Registry <span style="opacity:0.55;font-weight:400;">v4.8</span></span>
         </div>
       </div>
       <button class="nav-btn" data-view="entry">✎ <span class="lbl-long">OT Case</span></button>
@@ -2509,12 +2568,12 @@ table.data-table {
   <main class="page" id="view-entry">
     <div class="ot-welcome-banner">
       <div class="ot-welcome-title">✚ New Case Entry</div>
-      <div class="ot-welcome-sub">Log a case from your OT session — only 6 fields are mandatory.</div>
+      <div class="ot-welcome-sub">Log a case from your OT session — only 7 fields are mandatory.</div>
       <div class="ot-welcome-time" id="ot_welcomeTime">Loading...</div>
     </div>
 
     <div class="form-wrapper">
-      <form id="caseForm" autocomplete="off">
+      <form id="caseForm" autocomplete="off" novalidate>
 
         <div class="accordion open" data-section="basics">
           <button type="button" class="accordion-head">
@@ -2668,6 +2727,18 @@ table.data-table {
               <!-- v4.7: transplant typed into Procedure but category left as Standard -->
               <div class="kt-nudge hidden" id="ktNudge">This looks like a kidney transplant.
                 <button type="button" class="btn btn-sm btn-navy" id="ktNudgeBtn">Mark as transplant recipient</button></div>
+            </div>
+
+            <!-- v4.8: Pre-op Hb — value or "Not done", one of the two is required -->
+            <div class="field" id="hbField">
+              <label class="field-label" for="f_preop_hb">Pre-op Hb <span class="req">*</span> <span class="opt">(latest value before surgery)</span></label>
+              <div class="hb-row">
+                <input type="number" class="input" id="f_preop_hb" min="2" max="25" step="0.1" placeholder="e.g. 12.4" inputmode="decimal" />
+                <span class="hb-unit">g/dL</span>
+                <span class="hb-or">or</span>
+                <button type="button" class="hb-nd" id="hbNotDoneBtn" aria-pressed="false">Not done</button>
+              </div>
+              <div class="hb-msg" id="hbMsg" role="alert"></div>
             </div>
 
             <div class="field">
@@ -3106,7 +3177,7 @@ table.data-table {
                   <div class="field"><label class="field-label">Weight (kg) <span class="opt">(for dose conversion)</span></label><input type="number" step="0.5" class="input" id="kt_weight" min="5" max="250" placeholder="e.g. 62"></div>
                   <div class="field"><label class="field-label">Pre-op creatinine (mg/dL)</label><input type="number" step="0.1" class="input" id="kt_preCreat" min="0" max="30" placeholder="e.g. 8.4"></div>
                   <div class="field"><label class="field-label">Pre-op K⁺ (mmol/L)</label><input type="number" step="0.1" class="input" id="kt_preK" min="1" max="10" placeholder="e.g. 4.8"></div>
-                  <div class="field"><label class="field-label">Pre-op Hb (g/dL)</label><input type="number" step="0.1" class="input" id="kt_preHb" min="2" max="20" placeholder="e.g. 9.6"></div>
+                  <div class="field"><label class="field-label">Pre-op Hb (g/dL)</label><input type="number" step="0.1" class="input" id="kt_preHb" min="2" max="25" placeholder="e.g. 9.6"></div>
                 </div>
 
                 <div class="kt-sub">T4 · Graft-protective management</div>
@@ -3708,6 +3779,8 @@ table.data-table {
       <div class="chart-card"><h3>⑧ Outcomes (Completed / Stabilised / Escalated)</h3><div class="chart-wrap"><canvas id="ocCh8"></canvas></div></div>
       <div class="chart-card"><h3>⑨ Per-doctor Outside OT Workload</h3><div class="chart-wrap"><canvas id="ocCh9"></canvas></div></div>
       <div class="chart-card"><h3>⑩ Called By (Referring Department)</h3><div class="chart-wrap"><canvas id="ocCh10"></canvas></div></div>
+      <div class="chart-card"><h3>⑪ Time Spent per Call</h3><div class="chart-wrap"><canvas id="ocCh11"></canvas></div></div>
+      <div class="chart-card"><h3>⑫ Senior Consulted</h3><div class="chart-wrap"><canvas id="ocCh12"></canvas></div></div>
     </div>
 
     <!-- Handover PDF tool -->
@@ -3987,81 +4060,10 @@ table.data-table {
       </div>
     </div>
 
-    <div class="summary-grid">
-      <div class="stat-card navy">
-        <div class="stat-label">Total Cases</div>
-        <div class="stat-value" id="stat_total">0</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-label">This Month</div>
-        <div class="stat-value" id="stat_month">0</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-label">Hours This Month</div>
-        <div class="stat-value" id="stat_hours">0</div>
-      </div>
-      <div class="stat-card red">
-        <div class="stat-label">Complications</div>
-        <div class="stat-value" id="stat_comp">0<span class="stat-suffix">%</span></div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-label">Blocks Done</div>
-        <div class="stat-value" id="stat_blocks">0</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-label">Invasive Lines</div>
-        <div class="stat-value" id="stat_lines">0</div>
-      </div>
-      <!-- v4.3: comorbidity burden stat -->
-      <div class="stat-card">
-        <div class="stat-label">Multi-Morbidity (≥2)</div>
-        <div class="stat-value" id="stat_multimorbid">0<span class="stat-suffix">%</span></div>
-      </div>
-      <!-- v4.4: QI stats -->
-      <div class="stat-card red">
-        <div class="stat-label">QI Flag Rate</div>
-        <div class="stat-value" id="stat_qirate">0<span class="stat-suffix">%</span></div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-label">Paediatric (&lt; 12y)</div>
-        <div class="stat-value" id="stat_paeds">0</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-label">Transfused Cases</div>
-        <div class="stat-value" id="stat_transfused">0</div>
-      </div>
-    </div>
-
-    <div class="chart-grid">
-      <div class="chart-card"><h3>① Cases per Month (last 12)</h3><div class="chart-wrap"><canvas id="ch1"></canvas></div></div>
-      <div class="chart-card"><h3>② Anaesthesia Type Split</h3><div class="chart-wrap"><canvas id="ch2"></canvas></div></div>
-      <div class="chart-card"><h3>③ Cases by Specialty</h3><div class="chart-wrap"><canvas id="ch3"></canvas></div></div>
-      <div class="chart-card"><h3>④ ASA Grade Distribution</h3><div class="chart-wrap"><canvas id="ch4"></canvas></div></div>
-      <div class="chart-card"><h3>⑤ Cases by Location (top 10)</h3><div class="chart-wrap"><canvas id="ch5"></canvas></div></div>
-      <div class="chart-card"><h3>⑥ Workload by Doctor</h3><div class="chart-wrap"><canvas id="ch6"></canvas></div></div>
-      <div class="chart-card"><h3>⑦ Elective vs Emergency</h3><div class="chart-wrap"><canvas id="ch7"></canvas></div></div>
-      <div class="chart-card"><h3>⑧ Complications Breakdown</h3><div class="chart-wrap"><canvas id="ch8"></canvas></div></div>
-      <div class="chart-card"><h3>⑨ Special Techniques (top 10)</h3><div class="chart-wrap"><canvas id="ch9"></canvas></div></div>
-      <div class="chart-card"><h3>⑩ Blocks Performed (top 10)</h3><div class="chart-wrap"><canvas id="ch10"></canvas></div></div>
-      <div class="chart-card"><h3>⑪ Invasive Lines Placed</h3><div class="chart-wrap"><canvas id="ch11"></canvas></div></div>
-      <div class="chart-card"><h3>⑫ One-Lung Ventilation / Month</h3><div class="chart-wrap"><canvas id="ch12"></canvas></div></div>
-      <div class="chart-card"><h3>⑬ Local Anaesthetic Drugs Used</h3><div class="chart-wrap"><canvas id="ch13"></canvas></div></div>
-      <div class="chart-card"><h3>⑭ Single-shot vs Continuous Blocks</h3><div class="chart-wrap"><canvas id="ch14"></canvas></div></div>
-      <div class="chart-card"><h3>⑮ GA Technique Split (Volatile / TIVA)</h3><div class="chart-wrap"><canvas id="ch15"></canvas></div></div>
-      <div class="chart-card"><h3>⑯ Surgical Approach (Open / Lap / Robotic / Endo)</h3><div class="chart-wrap"><canvas id="ch16"></canvas></div></div>
-      <div class="chart-card"><h3>⑰ Continuous Catheters Placed</h3><div class="chart-wrap"><canvas id="ch17"></canvas></div></div>
-      <div class="chart-card"><h3>⑱ Spinal Needle Type</h3><div class="chart-wrap"><canvas id="ch18"></canvas></div></div>
-      <div class="chart-card"><h3>⑲ Catheters per Month</h3><div class="chart-wrap"><canvas id="ch19"></canvas></div></div>
-      <div class="chart-card"><h3>⑳ Patient Origin (Ward / ICU)</h3><div class="chart-wrap"><canvas id="ch20"></canvas></div></div>
-      <!-- v4.3: comorbidity analytics -->
-      <div class="chart-card"><h3>㉑ Comorbidity Burden (None / Single / Multiple)</h3><div class="chart-wrap"><canvas id="ch21"></canvas></div></div>
-      <div class="chart-card"><h3>㉒ Top Comorbidities</h3><div class="chart-wrap"><canvas id="ch22"></canvas></div></div>
-      <!-- v4.4 -->
-      <div class="chart-card"><h3>㉓ Age Band Distribution</h3><div class="chart-wrap"><canvas id="ch23"></canvas></div></div>
-      <div class="chart-card"><h3>㉔ Case Category (Standard / Donor / Transplant)</h3><div class="chart-wrap"><canvas id="ch24"></canvas></div></div>
-      <div class="chart-card"><h3>㉕ Clavien–Dindo Grade (surgical)</h3><div class="chart-wrap"><canvas id="ch25"></canvas></div></div>
-      <div class="chart-card"><h3>㉖ Blood Products Used</h3><div class="chart-wrap"><canvas id="ch26"></canvas></div></div>
-    </div>
+    <!-- v4.8: headline cards, jump bar and chart sections are built by the D2 module -->
+    <div class="summary-grid" id="summaryGrid"></div>
+    <nav class="dash-jump" id="dashJump" aria-label="Dashboard sections"></nav>
+    <div id="dashSections"></div>
 
     <!-- ============ v4.7: KIDNEY TRANSPLANT PROGRAMME PANEL ============ -->
     <div class="table-card hidden" id="ktPanel" style="margin-bottom:20px;">
@@ -4096,6 +4098,11 @@ table.data-table {
         <div class="chart-card"><h3>Urine output · day 1 &amp; day 2 (mL)</h3><div class="chart-wrap"><canvas id="ktCh7"></canvas></div></div>
         <div class="chart-card"><h3>Noradrenaline infusion at reperfusion</h3><div class="chart-wrap"><canvas id="ktCh8"></canvas></div></div>
         <div class="chart-card"><h3>Furosemide dose vs day-1 urine</h3><div class="chart-wrap"><canvas id="ktCh9"></canvas></div></div>
+        <div class="chart-card"><h3>Creatinine, day 0 to day 7</h3><div class="chart-wrap"><canvas id="ktCh13"></canvas></div><div class="chart-note">Thick line: median. Thin lines: each transplant (red DGF, amber SGF, green others)</div></div>
+        <div class="chart-card"><h3>Vasopressors used</h3><div class="chart-wrap"><canvas id="ktCh10"></canvas></div></div>
+        <div class="chart-card"><h3>Cause of kidney failure</h3><div class="chart-wrap"><canvas id="ktCh11"></canvas></div></div>
+        <div class="chart-card"><h3>Immunosuppression at induction</h3><div class="chart-wrap"><canvas id="ktCh12"></canvas></div></div>
+        <div class="chart-card"><h3>Pre-op Hb per transplant</h3><div class="chart-wrap"><canvas id="ktCh14"></canvas></div></div>
       </div>
       <div class="table-wrap">
         <table class="data-table" id="ktTable">
@@ -4118,7 +4125,7 @@ table.data-table {
     </div>
 
     <!-- ============ v4.4: QUALITY INDICATOR PANEL ============ -->
-    <div class="table-card" style="margin-bottom:20px;">
+    <div class="table-card" id="qualityPanel" style="margin-bottom:20px;">
       <div class="table-head">
         <h3>🎯 Quality Indicators</h3>
         <div style="font-size:12px;color:var(--text-muted);" id="qiDenominator"></div>
@@ -4171,7 +4178,24 @@ table.data-table {
       </div>
     </div>
 
-    <div class="table-card">
+    <!-- ============ v4.8: IS THE DATA COMING? ============ -->
+    <div class="table-card" id="dataPanel">
+      <div class="table-head"><h3>📋 Is the data coming?</h3></div>
+      <div class="cmp-intro">How often each field is filled in, counting only the cases where the form asked for it. The status uses the last 30 days when there are at least 5 such cases. “v4.8 on” means the field was added in that version.</div>
+      <div class="table-wrap" style="max-height:none;">
+        <table class="data-table" id="completenessTable">
+          <thead><tr><th>Field</th><th>Status</th><th></th><th>Last 30 days</th><th>All cases in view</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+    <div class="table-card" id="checksCard">
+      <div class="table-head"><h3>🔎 Records to check</h3></div>
+      <div class="cmp-intro">Entries that look incomplete or inconsistent. Tap one to open the case. Corrections are made in the Google Sheet.</div>
+      <div id="dataChecks" class="chk-wrap"></div>
+    </div>
+
+    <div class="table-card" id="allCasesCard">
       <div class="table-head">
         <h3>All Cases (<span id="tableCount">0</span>)</h3>
         <div class="export-row">
@@ -4218,7 +4242,7 @@ table.data-table {
 const API_URL = 'https://script.google.com/macros/s/AKfycbxUFBoCwwoHNE7rCHh8e9RejYdv8Qq-iA3C36rt7XIBCCcLKTgxPlDEBBhqeuIw1RW-Xg/exec';
 
 /* ============================================================
-   ✎ EDITABLE SETTINGS — v4.7
+   ✎ EDITABLE SETTINGS — v4.8
    Everything between this box and "END OF EDITABLE SETTINGS" can be
    changed safely. Nothing else in the file needs to be touched.
    ------------------------------------------------------------
@@ -5331,13 +5355,18 @@ async function submitCase(e) {
   if (!ee) missing.push('Elective/Emergency');
   if (!atype) missing.push('Anaesthesia Type');
   if (durationMin <= 0) missing.push('Duration');
+  // v4.8: pre-op Hb — a value or "Not done"
+  const hb = hbCollect();
+  if (hb.missing) missing.push('Pre-op Hb (value or Not done)');
 
   if (missing.length) {
     showToast('Missing: ' + missing.join(', '), true);
     const basics = document.querySelector('[data-section="basics"]');
     if (!basics.classList.contains('open')) basics.querySelector('.accordion-head').click();
+    if (hb.missing) hbShowProblem('Enter the Hb, or tap Not done', missing.length === 1);
     return;
   }
+  if (hb.error) { showToast(hb.error, true); hbShowProblem(hb.error, true); return; }
 
   const addons = Array.from(document.querySelectorAll('[data-addon]:checked')).map(c => c.getAttribute('data-addon'));
   const airway = Array.from(document.querySelectorAll('[data-cat="airway"]:checked')).map(c => c.value);
@@ -5490,7 +5519,9 @@ async function submitCase(e) {
     qiIndicators, qiReflection,
     // v4.7 transplant fields (only present for transplant / retrieval cases)
     ...(ktFields || {}),
-    registryVersion: 'v4.7',
+    // v4.8: pre-op Hb (g/dL) or "Not done"
+    preOpHb: hb.value, preOpHbNotDone: hb.notDone ? 'Yes' : '',
+    registryVersion: 'v4.8',
     createdAt: new Date().toISOString()
   };
 
@@ -5592,6 +5623,7 @@ function resetForm() {
   document.getElementById('noCompBtn').classList.add('on');
   document.getElementById('charCount').textContent = '0';
   ktReset(); // v4.7
+  hbReset(); // v4.8
   document.querySelectorAll('.accordion').forEach(a => a.classList.remove('open'));
   document.querySelector('[data-section="basics"]').classList.add('open');
 }
@@ -5658,6 +5690,11 @@ function mapLegacyFields(c) {
   const ts = c.timestamp;
   const isMahLegacy = typeof ts === 'string' && /^c_\d+_/.test(ts);
 
+  // v4.8: early rows (2–13 May 2026) came from a form that did not ask about
+  // comorbidities, intrathecal opioids or post-op disposition. They are left
+  // out of those denominators on the dashboard.
+  const early = !(Array.isArray(c.comorbidities) || c.comorbidities);
+
   if (isMahLegacy) {
     // -- POSITIONAL REMAP for Mahadevapura-format legacy rows ----
     // Every v3 header below actually holds the field commented next to it.
@@ -5669,6 +5706,7 @@ function mapLegacyFields(c) {
                      : sexRaw || '';
 
     return {
+      _early:             true,
       id:                 ts,                                    // col 1
       createdAt:          c.hospital || '',                      // col 2
       date:               typeof c.doctor === 'string'           // col 3
@@ -5712,6 +5750,7 @@ function mapLegacyFields(c) {
     };
   }
 
+  c._early = early;
   // -- v3 Ecity rows (headers match v3 names; need v3→v5 mapping) ---
   if (!c.date && c.caseDate) c.date = c.caseDate;
   if (!c.createdAt && c.timestamp) c.createdAt = c.timestamp;
@@ -5890,7 +5929,7 @@ async function loadAllCases() {
   allCases = allCases.map(canonicaliseCaseBlocks);
   // v4.7: drop exact repeats of the same case id (offline-retry duplicates) and
   // recognise transplant rows logged before Section T. Display only.
-  allCases = ktDedupeById(allCases).map(ktCanonicalise);
+  allCases = ktDedupeById(allCases).map(ktCanonicalise).map(v48Canonicalise); // v4.8: Hb, hand-typed specialties
   allCases.sort((a,b) => (b.date || '').localeCompare(a.date || '') || (b.createdAt || '').localeCompare(a.createdAt || ''));
   ktAfterCasesLoaded(); // v4.7
 }
@@ -6344,6 +6383,7 @@ function renderOnCallCharts() {
   });
   renderOcCh1(); renderOcCh2(); renderOcCh3(); renderOcCh4(); renderOcCh5();
   renderOcCh6(); renderOcCh7(); renderOcCh8(); renderOcCh9(); renderOcCh10();
+  renderOcCh11(); renderOcCh12();   // v4.8
 }
 
 // ① Calls per Month
@@ -6562,6 +6602,26 @@ function renderOcCh10() {
       plugins: { ...CHART_DEFAULTS.plugins, legend: { display: false } },
       scales: { x: { beginAtZero: true, ticks: { precision: 0 } } } }
   });
+}
+
+// ⑪ Time spent · ⑫ Senior consulted (v4.8)
+function ocColumns(id, labels, data, colours) {
+  const canvas = document.getElementById(id);
+  if (!canvas) return;
+  if (!data.some(v => v > 0)) { drawEmptyChartMessage(canvas, 'No data yet'); return; }
+  charts[id] = new Chart(canvas, {
+    type: 'bar',
+    data: { labels, datasets: [{ label: 'Calls', data, backgroundColor: colours, borderRadius: 5, maxBarThickness: 46 }] },
+    options: { ...CHART_DEFAULTS, plugins: { ...CHART_DEFAULTS.plugins, legend: { display: false } },
+      scales: { y: { beginAtZero: true, ticks: { precision: 0 } }, x: { grid: { display: false } } } }
+  });
+}
+function renderOcCh11() {
+  ocColumns('ocCh11', ONCALL_TIME_SPENT, ONCALL_TIME_SPENT.map(t => filteredOnCallEntries.filter(e => e.timeSpent === t).length), '#9B1B3B');
+}
+function renderOcCh12() {
+  const k = ['Yes', 'No', 'Not recorded'];
+  ocColumns('ocCh12', k, k.map(x => filteredOnCallEntries.filter(e => (e.seniorConsulted || 'Not recorded') === x).length), ['#9B1B3B', '#C08A1E', '#BDB3B5']);
 }
 
 // On-Call data table
@@ -7069,6 +7129,9 @@ function renderCaseDetailHtml(c) {
     if (Array.isArray(c.organs) && c.organs.length) cat += '  ·  ' + c.organs.join(', ');
     rows.push(['Case category', escapeHtml(cat)]);
   }
+  // v4.8: pre-op Hb
+  if (c.preOpHb != null && c.preOpHb !== '') rows.push(['Pre-op Hb', `<strong>${escapeHtml(Number(c.preOpHb).toFixed(1))}</strong> g/dL`]);
+  else if (c.preOpHbNotDone === 'Yes') rows.push(['Pre-op Hb', 'Not done']);
   // v4.7: transplant / retrieval detail
   ktDetailRows(c).forEach(r => rows.push(r));
   // v4.3: comorbidities
@@ -7274,7 +7337,7 @@ function initDashboardFilters() {
   const locSel = document.getElementById('flt_location');
   locs.forEach(l => { const o = document.createElement('option'); o.value = l; o.textContent = l; locSel.appendChild(o); });
 
-  const types = ['GA','Spinal','Epidural','CSE','Sedation/MAC','Local+Monitoring','Awake'];
+  const types = ['GA','Spinal','Epidural','CSE','Block','Sedation/MAC','Local+Monitoring','Awake'];
   const typeSel = document.getElementById('flt_type');
   types.forEach(t => { const o = document.createElement('option'); o.value = t; o.textContent = t; typeSel.appendChild(o); });
 
@@ -7312,61 +7375,26 @@ function applyFilters() {
 }
 
 function renderDashboard() {
-  refreshSpecialtyFilter();
-  applyFilters();
-  renderSummary();
-  renderCharts();
-  renderDataTable();
-  renderSecondAnaesthetistPanel(); // v4
-  renderQiPanel(); // v4.4: quality indicator panel
-  renderKtPanel(); // v4.7: kidney transplant programme
-  renderShift24(); // v5 Ecity: 24-hour shift summary
-  if (typeof updateDashWelcomeStats === 'function') updateDashWelcomeStats(); // v4.2
+  // v4.8: each panel renders on its own, so one failing panel cannot blank the rest
+  const step = (label, fn) => {
+    try { fn(); } catch (err) { console.error('[Dashboard] ' + label + ' failed:', err); }
+  };
+  step('specialty filter',   () => refreshSpecialtyFilter());
+  step('apply filters',      () => applyFilters());
+  step('summary cards',      () => renderSummary());
+  step('charts',             () => renderCharts());
+  step('data table',         () => renderDataTable());
+  step('second anaesthetist', () => renderSecondAnaesthetistPanel()); // v4
+  step('quality panel',      () => renderQiPanel());                  // v4.4
+  // The completeness table and checks need the graft follow-ups, which the transplant panel loads
+  step('transplant panel',   () => { Promise.resolve(renderKtPanel()).catch(err => console.error('[Dashboard] transplant panel failed:', err))
+    .then(() => { step('data completeness', () => D2.completeness()); step('records to check', () => D2.checks()); }); });
+  step('24-hour summary',    () => renderShift24());                  // v5 Ecity
+  step('welcome stats',      () => updateDashWelcomeStats());         // v4.2
 
   const now = new Date();
   document.getElementById('printMeta').textContent =
     `Generated ${now.toLocaleString('en-GB')} · ${filteredCases.length} cases in view`;
-}
-
-function renderSummary() {
-  const total = filteredCases.length;
-  const now = new Date();
-  const curMonth = now.getFullYear() + '-' + String(now.getMonth()+1).padStart(2,'0');
-  const monthCases = filteredCases.filter(c => String(c.date || '').startsWith(curMonth));
-  const monthHours = monthCases.reduce((s,c) => s + (c.durationMin || 0), 0) / 60;
-  const compCount = filteredCases.filter(c => c.complications && c.complications.length > 0).length;
-  const compPct = total > 0 ? ((compCount / total) * 100).toFixed(1) : '0';
-  const blocksCount = filteredCases.reduce((s,c) => s + ((c.blocks && c.blocks.length) || 0), 0);
-  const linesCount = filteredCases.reduce((s,c) => s + ((c.lines && c.lines.length) || 0), 0);
-
-  document.getElementById('stat_total').textContent = total;
-  document.getElementById('stat_month').textContent = monthCases.length;
-  document.getElementById('stat_hours').textContent = monthHours.toFixed(1);
-  document.getElementById('stat_comp').innerHTML = compPct + '<span class="stat-suffix">%</span>';
-  document.getElementById('stat_blocks').textContent = blocksCount;
-  document.getElementById('stat_lines').textContent = linesCount;
-
-  // v4.3: multi-morbidity rate
-  const multi = filteredCases.filter(c => Array.isArray(c.comorbidities) && c.comorbidities.length >= 2).length;
-  const multiPct = total > 0 ? ((multi / total) * 100).toFixed(1) : '0';
-  const multiEl = document.getElementById('stat_multimorbid');
-  if (multiEl) multiEl.innerHTML = multiPct + '<span class="stat-suffix">%</span>';
-
-  // v4.4: QI flag rate, paediatric volume, transfused cases
-  const qiFlagged = filteredCases.filter(c => (c.qiIndicators || []).length > 0).length;
-  const qiPct = total > 0 ? ((qiFlagged / total) * 100).toFixed(1) : '0';
-  const qiEl = document.getElementById('stat_qirate');
-  if (qiEl) qiEl.innerHTML = qiPct + '<span class="stat-suffix">%</span>';
-
-  const paeds = filteredCases.filter(c =>
-    ['Neonate','Infant','Child'].includes(c.ageBand)).length;
-  const paedsEl = document.getElementById('stat_paeds');
-  if (paedsEl) paedsEl.textContent = paeds;
-
-  const transfused = filteredCases.filter(c =>
-    (c.transfusionProducts || []).length > 0).length;
-  const trEl = document.getElementById('stat_transfused');
-  if (trEl) trEl.textContent = transfused;
 }
 
 /* ============================================================
@@ -7458,25 +7486,6 @@ const CHART_DEFAULTS = {
   }
 };
 
-function destroyCharts() {
-  Object.keys(charts).forEach(k => { if (charts[k]) charts[k].destroy(); delete charts[k]; });
-}
-
-function renderCharts() {
-  destroyCharts();
-  renderCh1(); renderCh2(); renderCh3(); renderCh4();
-  renderCh5(); renderCh6(); renderCh7(); renderCh8();
-  renderCh9(); renderCh10(); renderCh11(); renderCh12();
-  renderCh13(); renderCh14(); renderCh15();
-  // v3 charts
-  renderCh16(); renderCh17(); renderCh18(); renderCh19(); renderCh20();
-  // v4.3 charts
-  renderCh21(); renderCh22();
-  // v4.4 charts
-  renderCh23(); renderCh24(); renderCh25(); renderCh26();
-  renderQiCharts();
-}
-
 function lastNMonths(n) {
   const arr = [];
   const d = new Date();
@@ -7491,630 +7500,16 @@ function lastNMonths(n) {
   return arr;
 }
 
-function groupCount(arr, key) {
-  const m = {};
-  arr.forEach(x => {
-    const v = typeof key === 'function' ? key(x) : x[key];
-    if (v == null || v === '') return;
-    m[v] = (m[v] || 0) + 1;
-  });
-  return m;
-}
-
-function renderCh1() {
-  const months = lastNMonths(12);
-  const counts = months.map(m => filteredCases.filter(c => String(c.date || '').startsWith(m.key)).length);
-  charts.ch1 = new Chart(document.getElementById('ch1'), {
-    type: 'bar',
-    data: { labels: months.map(m => m.label),
-      datasets: [{ label: 'Cases', data: counts,
-        backgroundColor: paletteN(12, 'timeScale'),
-        borderRadius: 6, borderSkipped: false }] },
-    options: { ...CHART_DEFAULTS, plugins: { ...CHART_DEFAULTS.plugins, legend: { display: false } },
-      scales: { y: { beginAtZero: true, ticks: { precision: 0 } } } }
-  });
-}
-function renderCh2() {
-  const m = groupCount(filteredCases, 'anaesthesiaType');
-  const labels = Object.keys(m);
-  charts.ch2 = new Chart(document.getElementById('ch2'), {
-    type: 'doughnut',
-    data: { labels, datasets: [{ data: labels.map(l => m[l]),
-      backgroundColor: paletteN(labels.length, 'spectrum'),
-      borderColor: '#fff', borderWidth: 2 }] },
-    options: { ...CHART_DEFAULTS, cutout: '55%' }
-  });
-}
-function renderCh3() {
-  const m = groupCount(filteredCases, 'specialty');
-  const entries = Object.entries(m).sort((a,b) => b[1] - a[1]);
-  charts.ch3 = new Chart(document.getElementById('ch3'), {
-    type: 'bar',
-    data: { labels: entries.map(e => e[0]),
-      datasets: [{ label: 'Cases', data: entries.map(e => e[1]),
-        backgroundColor: paletteN(entries.length, 'spectrum'),
-        borderRadius: 5, borderSkipped: false }] },
-    options: { ...CHART_DEFAULTS, indexAxis: 'y',
-      plugins: { ...CHART_DEFAULTS.plugins, legend: { display: false } },
-      scales: { x: { beginAtZero: true, ticks: { precision: 0 } } } }
-  });
-}
-function renderCh4() {
-  const m = groupCount(filteredCases, 'asaGrade');
-  const order = ['I','II','III','IV','V','VI'];
-  const labels = order.filter(o => m[o]);
-  charts.ch4 = new Chart(document.getElementById('ch4'), {
-    type: 'doughnut',
-    data: { labels: labels.map(l => 'ASA ' + l),
-      datasets: [{ data: labels.map(l => m[l]),
-        backgroundColor: colorsFor(labels, 'asaGrade'),
-        borderColor: '#fff', borderWidth: 2 }] },
-    options: { ...CHART_DEFAULTS, cutout: '55%' }
-  });
-}
-function renderCh5() {
-  const m = groupCount(filteredCases, 'location');
-  const entries = Object.entries(m).sort((a,b) => b[1] - a[1]).slice(0, 10);
-  charts.ch5 = new Chart(document.getElementById('ch5'), {
-    type: 'bar',
-    data: { labels: entries.map(e => e[0]),
-      datasets: [{ label: 'Cases', data: entries.map(e => e[1]),
-        backgroundColor: paletteN(entries.length, 'spectrum').reverse(),
-        borderRadius: 5, borderSkipped: false }] },
-    options: { ...CHART_DEFAULTS, indexAxis: 'y',
-      plugins: { ...CHART_DEFAULTS.plugins, legend: { display: false } },
-      scales: { x: { beginAtZero: true, ticks: { precision: 0 } } } }
-  });
-}
-function renderCh6() {
-  const byDoc = {};
-  filteredCases.forEach(c => {
-    // v5: skip rows with empty or sentinel doctor (legacy shifted data)
-    if (!c.doctor || String(c.doctor).trim() === '') return;
-    if (!byDoc[c.doctor]) byDoc[c.doctor] = { cases: 0, minutes: 0 };
-    byDoc[c.doctor].cases += 1;
-    byDoc[c.doctor].minutes += c.durationMin || 0;
-  });
-  const entries = Object.entries(byDoc).sort((a,b) => b[1].cases - a[1].cases);
-  const shortName = n => String(n).replace(/^Dr\s+/, '').split(' ').map((p,i) => i === 0 ? p : p[0]+'.').join(' ');
-  charts.ch6 = new Chart(document.getElementById('ch6'), {
-    type: 'bar',
-    data: { labels: entries.map(e => shortName(e[0])),
-      datasets: [
-        { label: 'Cases', data: entries.map(e => e[1].cases),
-          backgroundColor: '#800020', borderRadius: 4, borderSkipped: false },
-        { label: 'Hours', data: entries.map(e => +(e[1].minutes/60).toFixed(1)),
-          backgroundColor: '#C9A14A', borderRadius: 4, borderSkipped: false }
-      ] },
-    options: { ...CHART_DEFAULTS, scales: { y: { beginAtZero: true } } }
-  });
-}
-function renderCh7() {
-  const m = groupCount(filteredCases, 'electiveEmergency');
-  const labels = Object.keys(m);
-  charts.ch7 = new Chart(document.getElementById('ch7'), {
-    type: 'doughnut',
-    data: { labels, datasets: [{ data: labels.map(l => m[l]),
-      backgroundColor: colorsFor(labels, 'urgency'),
-      borderColor: '#fff', borderWidth: 2 }] },
-    options: { ...CHART_DEFAULTS, cutout: '55%' }
-  });
-}
-function renderCh8() {
-  const m = {};
-  const isNone = s => {
-    const t = String(s || '').trim().toLowerCase();
-    return t === '' || t === 'none' || t === 'nil' ||
-           t === 'no complications' || t === 'no complication';
-  };
-  filteredCases.forEach(c => {
-    (c.complications || []).forEach(k => {
-      if (isNone(k)) return;
-      const key = String(k).startsWith('Other:') ? 'Other' : k;
-      m[key] = (m[key] || 0) + 1;
-    });
-  });
-  const entries = Object.entries(m).sort((a,b) => b[1] - a[1]);
-  const canvas = document.getElementById('ch8');
-  if (entries.length === 0) {
-    drawEmptyChartMessage(canvas, 'No complications recorded ✓');
-    return;
-  }
-  // Severity scale — higher count = darker
-  charts.ch8 = new Chart(canvas, {
-    type: 'bar',
-    data: { labels: entries.map(e => e[0]),
-      datasets: [{ label: 'Count', data: entries.map(e => e[1]),
-        backgroundColor: paletteN(entries.length, 'severity').reverse(),
-        borderRadius: 5, borderSkipped: false }] },
-    options: { ...CHART_DEFAULTS,
-      plugins: { ...CHART_DEFAULTS.plugins, legend: { display: false } },
-      scales: { y: { beginAtZero: true, ticks: { precision: 0 } }, x: { ticks: { font: { size: 10 } } } } }
-  });
-}
-function renderCh9() {
-  const m = {};
-  filteredCases.forEach(c => {
-    [...(c.airway||[]), ...(c.olv||[]), ...(c.otherSpecial||[])].forEach(k => { m[k] = (m[k] || 0) + 1; });
-  });
-  const entries = Object.entries(m).sort((a,b) => b[1] - a[1]).slice(0, 10);
-  charts.ch9 = new Chart(document.getElementById('ch9'), {
-    type: 'bar',
-    data: { labels: entries.map(e => e[0]),
-      datasets: [{ label: 'Count', data: entries.map(e => e[1]),
-        backgroundColor: paletteN(entries.length, 'spectrum'),
-        borderRadius: 5, borderSkipped: false }] },
-    options: { ...CHART_DEFAULTS, indexAxis: 'y',
-      plugins: { ...CHART_DEFAULTS.plugins, legend: { display: false } },
-      scales: { x: { beginAtZero: true, ticks: { precision: 0 } } } }
-  });
-}
-function renderCh10() {
-  const m = {};
-  filteredCases.forEach(c => { (c.blocks || []).forEach(k => { m[k] = (m[k] || 0) + 1; }); });
-  const entries = Object.entries(m).sort((a,b) => b[1] - a[1]).slice(0, 10);
-  charts.ch10 = new Chart(document.getElementById('ch10'), {
-    type: 'bar',
-    data: { labels: entries.map(e => e[0]),
-      datasets: [{ label: 'Count', data: entries.map(e => e[1]),
-        backgroundColor: paletteN(entries.length, 'spectrum').reverse(),
-        borderRadius: 5, borderSkipped: false }] },
-    options: { ...CHART_DEFAULTS, indexAxis: 'y',
-      plugins: { ...CHART_DEFAULTS.plugins, legend: { display: false } },
-      scales: { x: { beginAtZero: true, ticks: { precision: 0 } } } }
-  });
-}
-function renderCh11() {
-  const m = {};
-  filteredCases.forEach(c => { (c.lines || []).forEach(k => { m[k] = (m[k] || 0) + 1; }); });
-  const entries = Object.entries(m).sort((a,b) => b[1] - a[1]);
-  charts.ch11 = new Chart(document.getElementById('ch11'), {
-    type: 'bar',
-    data: { labels: entries.map(e => String(e[0]).replace(/\s*—.*/, '').replace(/\s*\(.*?\)/, '')),
-      datasets: [{ label: 'Count', data: entries.map(e => e[1]),
-        backgroundColor: paletteN(entries.length, 'goldScale').reverse(),
-        borderRadius: 5, borderSkipped: false }] },
-    options: { ...CHART_DEFAULTS,
-      plugins: { ...CHART_DEFAULTS.plugins, legend: { display: false } },
-      scales: { y: { beginAtZero: true, ticks: { precision: 0 } },
-                x: { ticks: { font: { size: 10 }, maxRotation: 45, minRotation: 45 } } } }
-  });
-}
-function renderCh12() {
-  const months = lastNMonths(12);
-  const counts = months.map(m =>
-    filteredCases.filter(c => String(c.date || '').startsWith(m.key) && c.olv && c.olv.length > 0).length
-  );
-  const canvas = document.getElementById('ch12');
-  charts.ch12 = new Chart(canvas, {
-    type: 'line',
-    data: { labels: months.map(m => m.label),
-      datasets: [{ label: 'OLV cases', data: counts,
-        borderColor: '#722F37', borderWidth: 3,
-        backgroundColor: gradientFill(canvas, '#722F37', 0.45),
-        fill: true, tension: 0.35,
-        pointBackgroundColor: '#722F37', pointBorderColor: '#fff', pointBorderWidth: 2,
-        pointRadius: 5, pointHoverRadius: 7 }] },
-    options: { ...CHART_DEFAULTS,
-      plugins: { ...CHART_DEFAULTS.plugins, legend: { display: false } },
-      scales: { y: { beginAtZero: true, ticks: { precision: 0 } } } }
-  });
-}
-
-// v2: Local anaesthetic drugs used across all block details
-function renderCh13() {
-  const m = {};
-  filteredCases.forEach(c => {
-    (c.blockDetails || []).forEach(bd => {
-      if (bd && bd.drug) m[bd.drug] = (m[bd.drug] || 0) + 1;
-    });
-  });
-  const entries = Object.entries(m).sort((a,b) => b[1] - a[1]).slice(0, 10);
-  const canvas = document.getElementById('ch13');
-  if (!canvas) return;
-  if (entries.length === 0) {
-    drawEmptyChartMessage(canvas, 'No block drug data yet');
-    return;
-  }
-  charts.ch13 = new Chart(canvas, {
-    type: 'bar',
-    data: { labels: entries.map(e => e[0]),
-      datasets: [{ label: 'Uses', data: entries.map(e => e[1]),
-        backgroundColor: paletteN(entries.length, 'spectrum'),
-        borderRadius: 5, borderSkipped: false }] },
-    options: { ...CHART_DEFAULTS, indexAxis: 'y',
-      plugins: { ...CHART_DEFAULTS.plugins, legend: { display: false } },
-      scales: { x: { beginAtZero: true, ticks: { precision: 0 } } } }
-  });
-}
-
-// v2: Single-shot vs Continuous blocks
-function renderCh14() {
-  let single = 0, cont = 0, unknown = 0;
-  filteredCases.forEach(c => {
-    (c.blockDetails || []).forEach(bd => {
-      if (!bd) return;
-      if (bd.type === 'Single-shot') single++;
-      else if (bd.type === 'Continuous') cont++;
-      else unknown++;
-    });
-  });
-  const canvas = document.getElementById('ch14');
-  if (!canvas) return;
-  const total = single + cont + unknown;
-  if (total === 0) {
-    drawEmptyChartMessage(canvas, 'No block type data yet');
-    return;
-  }
-  const labels = [];
-  const data = [];
-  const colors = [];
-  if (single) { labels.push('Single-shot'); data.push(single); colors.push('#A83248'); }
-  if (cont) { labels.push('Continuous (catheter)'); data.push(cont); colors.push('#722F37'); }
-  if (unknown) { labels.push('Unspecified'); data.push(unknown); colors.push('#D4B896'); }
-  charts.ch14 = new Chart(canvas, {
-    type: 'doughnut',
-    data: { labels, datasets: [{ data, backgroundColor: colors,
-      borderColor: '#fff', borderWidth: 2 }] },
-    options: { ...CHART_DEFAULTS, cutout: '55%' }
-  });
-}
-
-// v2: GA technique split (Volatile / TIVA / Both)
-function renderCh15() {
-  const m = {};
-  filteredCases.forEach(c => {
-    if (c.anaesthesiaType === 'GA') {
-      const t = c.gaTechnique || 'Unspecified';
-      m[t] = (m[t] || 0) + 1;
-    }
-  });
-  const canvas = document.getElementById('ch15');
-  if (!canvas) return;
-  const entries = Object.entries(m);
-  if (entries.length === 0) {
-    drawEmptyChartMessage(canvas, 'No GA cases yet');
-    return;
-  }
-  const colorMap = {
-    'Volatile': '#A83248',
-    'TIVA': '#5D2538',
-    'Volatile + TIVA': '#722F37',
-    'Unspecified': '#D4B896'
-  };
-  charts.ch15 = new Chart(canvas, {
-    type: 'doughnut',
-    data: { labels: entries.map(e => e[0]),
-      datasets: [{ data: entries.map(e => e[1]),
-        backgroundColor: entries.map(e => colorMap[e[0]] || '#8A5A6A'),
-        borderColor: '#fff', borderWidth: 2 }] },
-    options: { ...CHART_DEFAULTS, cutout: '55%' }
-  });
-}
-
-// v3: Surgical Approach split
-function renderCh16() {
-  const m = {};
-  filteredCases.forEach(c => {
-    if (c.surgicalApproach) m[c.surgicalApproach] = (m[c.surgicalApproach] || 0) + 1;
-  });
-  const canvas = document.getElementById('ch16');
-  if (!canvas) return;
-  const entries = Object.entries(m);
-  if (entries.length === 0) { drawEmptyChartMessage(canvas, 'No surgical approach data yet'); return; }
-  charts.ch16 = new Chart(canvas, {
-    type: 'doughnut',
-    data: { labels: entries.map(e => e[0]),
-      datasets: [{ data: entries.map(e => e[1]),
-        backgroundColor: colorsFor(entries.map(e => e[0]), 'approach'),
-        borderColor: '#fff', borderWidth: 2 }] },
-    options: { ...CHART_DEFAULTS, cutout: '55%' }
-  });
-}
-
-// v3: Continuous Catheters placed (count by type)
-function renderCh17() {
-  const m = {};
-  filteredCases.forEach(c => {
-    (c.catheters || []).forEach(k => { m[k] = (m[k] || 0) + 1; });
-  });
-  const canvas = document.getElementById('ch17');
-  if (!canvas) return;
-  const entries = Object.entries(m).sort((a,b) => b[1] - a[1]);
-  if (entries.length === 0) { drawEmptyChartMessage(canvas, 'No catheter placements yet'); return; }
-  charts.ch17 = new Chart(canvas, {
-    type: 'bar',
-    data: { labels: entries.map(e => e[0]),
-      datasets: [{ label: 'Count', data: entries.map(e => e[1]),
-        backgroundColor: paletteN(entries.length, 'goldScale').reverse(),
-        borderRadius: 5, borderSkipped: false }] },
-    options: { ...CHART_DEFAULTS, indexAxis: 'y',
-      plugins: { ...CHART_DEFAULTS.plugins, legend: { display: false } },
-      scales: { x: { beginAtZero: true, ticks: { precision: 0 } } } }
-  });
-}
-
-// v3: Spinal Needle Type
-function renderCh18() {
-  const m = {};
-  filteredCases.forEach(c => {
-    if (c.spinalDetails && c.spinalDetails.needleType) {
-      const n = c.spinalDetails.needleType;
-      m[n] = (m[n] || 0) + 1;
-    }
-  });
-  const canvas = document.getElementById('ch18');
-  if (!canvas) return;
-  const entries = Object.entries(m);
-  if (entries.length === 0) { drawEmptyChartMessage(canvas, 'No spinal needle data yet'); return; }
-  const colorMap = {
-    'Whitacre (pencil point)': '#A83248',
-    'Quincke (cutting)': '#8A6A2A'
-  };
-  charts.ch18 = new Chart(canvas, {
-    type: 'doughnut',
-    data: { labels: entries.map(e => e[0]),
-      datasets: [{ data: entries.map(e => e[1]),
-        backgroundColor: entries.map(e => colorMap[e[0]] || '#C45872'),
-        borderColor: '#fff', borderWidth: 2 }] },
-    options: { ...CHART_DEFAULTS, cutout: '55%' }
-  });
-}
-
-// v3: Catheters placed per month (line)
-function renderCh19() {
-  const months = lastNMonths(12);
-  const counts = months.map(m =>
-    filteredCases.filter(c => String(c.date || '').startsWith(m.key) && c.catheters && c.catheters.length > 0).length
-  );
-  const canvas = document.getElementById('ch19');
-  if (!canvas) return;
-  charts.ch19 = new Chart(canvas, {
-    type: 'line',
-    data: { labels: months.map(m => m.label),
-      datasets: [{ label: 'Cases with catheter', data: counts,
-        borderColor: '#C9A14A', borderWidth: 3,
-        backgroundColor: gradientFill(canvas, '#C9A14A', 0.45),
-        fill: true, tension: 0.35,
-        pointBackgroundColor: '#C9A14A', pointBorderColor: '#fff', pointBorderWidth: 2,
-        pointRadius: 5, pointHoverRadius: 7 }] },
-    options: { ...CHART_DEFAULTS,
-      plugins: { ...CHART_DEFAULTS.plugins, legend: { display: false } },
-      scales: { y: { beginAtZero: true, ticks: { precision: 0 } } } }
-  });
-}
-
-// v3: Patient Origin (Ward vs ICU)
-function renderCh20() {
-  const m = {};
-  filteredCases.forEach(c => {
-    if (c.patientFrom) m[c.patientFrom] = (m[c.patientFrom] || 0) + 1;
-  });
-  const canvas = document.getElementById('ch20');
-  if (!canvas) return;
-  const entries = Object.entries(m);
-  if (entries.length === 0) { drawEmptyChartMessage(canvas, 'No patient origin data yet'); return; }
-  charts.ch20 = new Chart(canvas, {
-    type: 'doughnut',
-    data: { labels: entries.map(e => e[0]),
-      datasets: [{ data: entries.map(e => e[1]),
-        backgroundColor: colorsFor(entries.map(e => e[0]), 'origin'),
-        borderColor: '#fff', borderWidth: 2 }] },
-    options: { ...CHART_DEFAULTS, cutout: '55%' }
-  });
-}
-
-// v4.3: Comorbidity Burden — None vs Single vs Multiple (>=2)
-function renderCh21() {
-  const canvas = document.getElementById('ch21');
-  if (!canvas) return;
-  let none = 0, single = 0, multi = 0;
-  filteredCases.forEach(c => {
-    const n = Array.isArray(c.comorbidities) ? c.comorbidities.length : 0;
-    if (n === 0) none++;
-    else if (n === 1) single++;
-    else multi++;
-  });
-  const total = none + single + multi;
-  if (total === 0) { drawEmptyChartMessage(canvas, 'No cases in this filter'); return; }
-  charts.ch21 = new Chart(canvas, {
-    type: 'doughnut',
-    data: {
-      labels: [
-        `None (${none})`,
-        `Single (${single})`,
-        `Multiple ≥2 (${multi})`
-      ],
-      datasets: [{
-        data: [none, single, multi],
-        backgroundColor: ['#5A8C44','#C9A14A','#C0392B'],
-        borderWidth: 2,
-        borderColor: '#FFFFFF'
-      }]
-    },
-    options: {
-      ...CHART_DEFAULTS,
-      cutout: '55%',
-      plugins: {
-        ...CHART_DEFAULTS.plugins,
-        tooltip: {
-          ...CHART_DEFAULTS.plugins.tooltip,
-          callbacks: {
-            label: (ctx) => {
-              const v = ctx.parsed;
-              const pct = total > 0 ? ((v / total) * 100).toFixed(1) : '0';
-              return ` ${v} cases  ·  ${pct}%`;
-            }
-          }
-        }
-      }
-    }
-  });
-}
-
-// v4.3: Top comorbidities (horizontal bar, prevalence)
-function renderCh22() {
-  const canvas = document.getElementById('ch22');
-  if (!canvas) return;
-  const tally = {};
-  let patientsWithAny = 0;
-  filteredCases.forEach(c => {
-    const list = Array.isArray(c.comorbidities) ? c.comorbidities : [];
-    if (list.length) patientsWithAny++;
-    list.forEach(k => { tally[k] = (tally[k] || 0) + 1; });
-  });
-  const entries = Object.entries(tally).sort((a,b) => b[1] - a[1]).slice(0, 12);
-  if (entries.length === 0) { drawEmptyChartMessage(canvas, 'No comorbidities recorded yet'); return; }
-  const total = filteredCases.length;
-  charts.ch22 = new Chart(canvas, {
-    type: 'bar',
-    data: {
-      labels: entries.map(e => e[0]),
-      datasets: [{
-        label: 'Patients',
-        data: entries.map(e => e[1]),
-        backgroundColor: paletteN(entries.length, 'spectrum'),
-        borderRadius: 5,
-        borderSkipped: false
-      }]
-    },
-    options: {
-      ...CHART_DEFAULTS,
-      indexAxis: 'y',
-      plugins: {
-        ...CHART_DEFAULTS.plugins,
-        legend: { display: false },
-        tooltip: {
-          ...CHART_DEFAULTS.plugins.tooltip,
-          callbacks: {
-            label: (ctx) => {
-              const v = ctx.parsed.x;
-              const pct = total > 0 ? ((v / total) * 100).toFixed(1) : '0';
-              return ` ${v} patients  ·  ${pct}% of cohort`;
-            }
-          }
-        }
-      },
-      scales: {
-        x: { beginAtZero: true, ticks: { precision: 0 } },
-        y: { ticks: { font: { size: 11 } } }
-      }
-    }
-  });
-}
-
-/* ============================================================
-   v4.4 CHARTS
-   ============================================================ */
-
-// ㉓ Age band distribution — ordered clinically, not alphabetically
-function renderCh23() {
-  const canvas = document.getElementById('ch23');
-  if (!canvas) return;
-  const order = ['Neonate','Infant','Child','Adolescent','Adult','Elderly'];
-  const m = {};
-  order.forEach(o => m[o] = 0);
-  let unknown = 0;
-  filteredCases.forEach(c => {
-    if (c.ageBand && m.hasOwnProperty(c.ageBand)) m[c.ageBand]++;
-    else unknown++;
-  });
-  const labels = order.filter(o => m[o] > 0);
-  if (labels.length === 0) { drawEmptyChartMessage(canvas, 'No age data yet'); return; }
-  charts.ch23 = new Chart(canvas, {
-    type: 'bar',
-    data: { labels: labels.concat(unknown ? ['Not recorded'] : []),
-      datasets: [{ data: labels.map(l => m[l]).concat(unknown ? [unknown] : []),
-        backgroundColor: paletteN(labels.length + (unknown ? 1 : 0), 'ordinal'),
-        borderRadius: 5, borderSkipped: false }] },
-    options: { ...CHART_DEFAULTS,
-      plugins: { ...CHART_DEFAULTS.plugins, legend: { display: false } },
-      scales: { y: { beginAtZero: true, ticks: { precision: 0 } } } }
-  });
-}
-
-// ㉔ Case category
-function renderCh24() {
-  const canvas = document.getElementById('ch24');
-  if (!canvas) return;
-  const m = {};
-  filteredCases.forEach(c => {
-    const k = c.caseCategory || 'Standard';
-    m[k] = (m[k] || 0) + 1;
-  });
-  const entries = Object.entries(m);
-  if (entries.length === 0) { drawEmptyChartMessage(canvas, 'No data yet'); return; }
-  const cmap = {
-    'Standard': '#C9A14A',
-    'Organ retrieval (donor)': '#800020',
-    'Transplant (recipient)': '#722F37'
-  };
-  charts.ch24 = new Chart(canvas, {
-    type: 'doughnut',
-    data: { labels: entries.map(e => e[0]),
-      datasets: [{ data: entries.map(e => e[1]),
-        backgroundColor: entries.map(e => cmap[e[0]] || '#8A5A6A'),
-        borderColor: '#fff', borderWidth: 2 }] },
-    options: { ...CHART_DEFAULTS, cutout: '55%' }
-  });
-}
-
-// ㉕ Clavien–Dindo distribution
-function renderCh25() {
-  const canvas = document.getElementById('ch25');
-  if (!canvas) return;
-  const order = ['I','II','IIIa','IIIb','IVa','IVb','V'];
-  const m = {};
-  filteredCases.forEach(c => {
-    if (c.clavienDindo) m[c.clavienDindo] = (m[c.clavienDindo] || 0) + 1;
-  });
-  const labels = order.filter(o => m[o]);
-  if (labels.length === 0) { drawEmptyChartMessage(canvas, 'No surgical grading recorded'); return; }
-  charts.ch25 = new Chart(canvas, {
-    type: 'bar',
-    data: { labels: labels.map(l => 'Grade ' + l),
-      datasets: [{ data: labels.map(l => m[l]),
-        backgroundColor: paletteN(labels.length, 'ordinal'),
-        borderRadius: 5, borderSkipped: false }] },
-    options: { ...CHART_DEFAULTS,
-      plugins: { ...CHART_DEFAULTS.plugins, legend: { display: false } },
-      scales: { y: { beginAtZero: true, ticks: { precision: 0 } } } }
-  });
-}
-
-// ㉖ Blood products used
-function renderCh26() {
-  const canvas = document.getElementById('ch26');
-  if (!canvas) return;
-  const m = {};
-  filteredCases.forEach(c => {
-    (c.transfusionProducts || []).forEach(k => { m[k] = (m[k] || 0) + 1; });
-  });
-  const entries = Object.entries(m).sort((a,b) => b[1] - a[1]);
-  if (entries.length === 0) { drawEmptyChartMessage(canvas, 'No transfusion recorded ✓'); return; }
-  charts.ch26 = new Chart(canvas, {
-    type: 'bar',
-    data: { labels: entries.map(e => e[0]),
-      datasets: [{ data: entries.map(e => e[1]),
-        backgroundColor: paletteN(entries.length, 'ordinal').reverse(),
-        borderRadius: 5, borderSkipped: false }] },
-    options: { ...CHART_DEFAULTS, indexAxis: 'y',
-      plugins: { ...CHART_DEFAULTS.plugins, legend: { display: false } },
-      scales: { x: { beginAtZero: true, ticks: { precision: 0 } } } }
-  });
-}
-
-/* ============================================================
-   v4.4 — QUALITY INDICATOR PANEL
-   ============================================================ */
 function renderQiCharts() {
-  // QI flags per month (run chart)
-  const months = lastNMonths(12);
+  ['chQi1', 'chQi2', 'chQi3'].forEach(k => { if (charts[k]) { charts[k].destroy(); delete charts[k]; } });
+  // QI flags per month (run chart). v4.8: only cases entered since the form asked
+  const asked = filteredCases.filter(qiAsked);
+  const months = registryMonths().filter(mo => asked.some(c => String(c.date || '').startsWith(mo.key)));
   const flagged = months.map(mo =>
-    filteredCases.filter(c => String(c.date || '').startsWith(mo.key) &&
+    asked.filter(c => String(c.date || '').startsWith(mo.key) &&
       (c.qiIndicators || []).length > 0).length);
   const denom = months.map(mo =>
-    filteredCases.filter(c => String(c.date || '').startsWith(mo.key)).length);
+    asked.filter(c => String(c.date || '').startsWith(mo.key)).length);
   const rates = flagged.map((f, i) => denom[i] > 0 ? +((f / denom[i]) * 100).toFixed(1) : 0);
 
   const c1 = document.getElementById('chQi1');
@@ -8180,9 +7575,9 @@ function renderQiCharts() {
 function renderQiPanel() {
   const tbody = document.querySelector('#qiTable tbody');
   if (!tbody) return;
-  const total = filteredCases.length;
+  const total = filteredCases.filter(qiAsked).length;   // v4.8: cases since the form asked
   const den = document.getElementById('qiDenominator');
-  if (den) den.textContent = 'Denominator: ' + total + ' case(s) in current filter';
+  if (den) den.textContent = 'Denominator: ' + total + ' case(s) since Sept 2026, when the form started to ask';
 
   const cutoff = new Date();
   cutoff.setDate(cutoff.getDate() - 30);
@@ -8221,14 +7616,14 @@ function renderMyQiPanel(myCases) {
   if (!tbody) return;
 
   const mine = myCases || [];
-  const myTotal = mine.length;
+  const myTotal = mine.filter(qiAsked).length;   // v4.8: cases since the form asked
   const myFlagged = mine.filter(c => (c.qiIndicators || []).length > 0).length;
-  const deptTotal = allCases.length;
+  const deptTotal = allCases.filter(qiAsked).length;
 
   if (summary) {
     summary.textContent = myTotal === 0
-      ? 'No cases logged yet.'
-      : myFlagged + ' of your ' + myTotal + ' cases (' +
+      ? 'No cases logged since September, when quality indicators were added.'
+      : myFlagged + ' of your ' + myTotal + ' cases since September (' +
         ((myFlagged / myTotal) * 100).toFixed(1) + '%) carry a quality flag. ' +
         'Compare against the department to spot patterns worth reflecting on — ' +
         'not to keep score.';
@@ -8349,7 +7744,8 @@ function exportCsv() {
     'CaseCategory','DonorType','Organs','AgeValue','AgeUnit','AgeDays','AgeBand','ExPremature','PCAWeeks',
     'ComplicationsAnaesthesia','ComplicationsSurgical','ComplicationSeverity','ClavienDindo',
     'TransfusionProducts','TransfusionUnits','QIIndicators','QICount',
-    ...KT_CSV_HEADERS // v4.7
+    ...KT_CSV_HEADERS, // v4.7
+    'PreOpHb','PreOpHbNotDone' // v4.8 — appended last
   ];
   const fmtJson = (obj) => obj ? Object.entries(obj).filter(([,v]) => v != null && v !== '').map(([k,v]) => k + ':' + v).join('; ') : '';
   const rows = filteredCases.map(c => [
@@ -8381,7 +7777,8 @@ function exportCsv() {
     c.complicationSeverity || '', c.clavienDindo || '',
     (c.transfusionProducts || []).join('; '), c.transfusionUnits == null ? '' : c.transfusionUnits,
     (c.qiIndicators || []).join('; '), (c.qiIndicators || []).length,
-    ...ktCsvValues(c) // v4.7
+    ...ktCsvValues(c), // v4.7
+    c.preOpHb == null ? '' : c.preOpHb, c.preOpHbNotDone || '' // v4.8
   ]);
 
   const esc = v => {
@@ -8421,7 +7818,10 @@ function summariseBlockDetailsForCsv(details) {
   }).join(' | ');
 }
 
-function printReport() { window.print(); }
+function printReport() {
+  D2.openAll();   // v4.8: closed sections would print empty
+  setTimeout(() => window.print(), 600);
+}
 
 function monthlyWorkloadReport() {
   const now = new Date();
@@ -9430,7 +8830,7 @@ async function ktSubmitFollowup(e) {
     complications: Array.from(document.querySelectorAll('[data-cat="fu_ev"]:checked')).map(x => x.value),
     notes: document.getElementById('fu_notes').value.trim(),
     enteredBy: currentUser ? currentUser.name : '',
-    registryVersion: 'v4.7'
+    registryVersion: 'v4.8'
   };
   const btn = document.getElementById('fu_saveBtn');
   btn.disabled = true;
@@ -9454,7 +8854,9 @@ async function ktSubmitFollowup(e) {
 /* ============================================================
    DASHBOARD — KIDNEY TRANSPLANT PROGRAMME PANEL
    ============================================================ */
-function ktPct(n, d) { return d ? Math.round(n / d * 100) + '<span class="stat-suffix">%</span>' : '—'; }
+function ktN(arr) { return '<span class="stat-suffix"> n = ' + arr.filter(v => v != null).length + '</span>'; }
+// v4.8: below 5 cases the count is shown, because "100%" of one transplant misleads
+function ktPct(n, d) { return !d ? '—' : d < 5 ? n + '<span class="stat-suffix"> of ' + d + '</span>' : Math.round(n / d * 100) + '<span class="stat-suffix">% (' + n + '/' + d + ')</span>'; }
 async function renderKtPanel() {
   const panel = document.getElementById('ktPanel');
   if (!panel) return;
@@ -9480,9 +8882,9 @@ async function renderKtPanel() {
   document.getElementById('kt_s_total').textContent = inScope.length;
   document.getElementById('kt_s_split').textContent = living.length + ' / ' + deceased.length;
   document.getElementById('kt_s_retrievals').textContent = retrievals.length;
-  document.getElementById('kt_s_citDec').textContent = citDec == null ? '—' : ktFmtMin(citDec);
-  document.getElementById('kt_s_citLiv').textContent = citLiv == null ? '—' : ktFmtMin(citLiv);
-  document.getElementById('kt_s_wit2').textContent = wit2s.length ? ktFmtMin(ktMedian(wit2s)) : '—';
+  document.getElementById('kt_s_citDec').innerHTML = citDec == null ? '—' : ktFmtMin(citDec) + ktN(deceased.map(c => c.ktCitMin));
+  document.getElementById('kt_s_citLiv').innerHTML = citLiv == null ? '—' : ktFmtMin(citLiv) + ktN(living.map(c => c.ktCitMin));
+  document.getElementById('kt_s_wit2').innerHTML = wit2s.length ? ktFmtMin(ktMedian(wit2s)) + ktN(wit2s) : '—';
   document.getElementById('kt_s_wit2Long').innerHTML = ktPct(wit2s.filter(v => v > 30).length, wit2s.length);
   document.getElementById('kt_s_reperf').innerHTML = ktPct(reperfEvents.length, reperfRecorded.length);
   document.getElementById('kt_s_balanced').innerHTML = ktPct(fluidRecorded.filter(c => c.ktFluid === 'Balanced crystalloid').length, fluidRecorded.length);
@@ -9493,7 +8895,7 @@ async function renderKtPanel() {
   const furoCases = diuRecorded.filter(c => /Furosemide/.test(c.ktDiuretic));
   document.getElementById('kt_s_furo').innerHTML = ktPct(furoCases.length, diuRecorded.length);
   const furoMed = ktMedian(furoCases.map(c => c.ktFurosemideMg));
-  document.getElementById('kt_s_furoMg').textContent = furoMed == null ? '—' : furoMed + ' mg';
+  document.getElementById('kt_s_furoMg').innerHTML = furoMed == null ? '—' : furoMed + ' mg' + ktN(furoCases.map(c => c.ktFurosemideMg));
   const uo1 = ktMedian(inScope.map(c => ktUoDay(c, 1))), uo2 = ktMedian(inScope.map(c => ktUoDay(c, 2)));
   document.getElementById('kt_s_uo1').textContent = uo1 == null ? '—' : uo1 + ' mL';
   document.getElementById('kt_s_uo2').textContent = uo2 == null ? '—' : uo2 + ' mL';
@@ -9511,8 +8913,8 @@ async function renderKtPanel() {
   inScope.forEach(c => { const k = pairKey(c); pairCount[k] = (pairCount[k] || 0) + 1; });
 
   // Charts
-  ['ktCh1', 'ktCh2', 'ktCh3', 'ktCh4', 'ktCh5', 'ktCh6', 'ktCh7', 'ktCh8', 'ktCh9'].forEach(k => { if (charts[k]) { charts[k].destroy(); delete charts[k]; } });
-  const months = lastNMonths(12);
+  ['ktCh1', 'ktCh2', 'ktCh3', 'ktCh4', 'ktCh5', 'ktCh6', 'ktCh7', 'ktCh8', 'ktCh9', 'ktCh10', 'ktCh11', 'ktCh12', 'ktCh13', 'ktCh14'].forEach(k => { if (charts[k]) { charts[k].destroy(); delete charts[k]; } });
+  const months = registryMonths();
   const c1 = document.getElementById('ktCh1');
   if (c1) charts.ktCh1 = new Chart(c1, {
     type: 'bar',
@@ -9531,7 +8933,7 @@ async function renderKtPanel() {
     if (!citCases.length) drawEmptyChartMessage(c2, 'No cold ischaemia times yet');
     else charts.ktCh2 = new Chart(c2, {
       type: 'bar',
-      data: { labels: citCases.map(labelOf), datasets: [{ label: 'CIT (h)', data: citCases.map(c => +(c.ktCitMin / 60).toFixed(1)), backgroundColor: citCases.map(barColour) }] },
+      data: { labels: citCases.map(labelOf), datasets: [{ label: 'CIT (h)', data: citCases.map(c => +(c.ktCitMin / 60).toFixed(1)), maxBarThickness: 40, backgroundColor: citCases.map(barColour) }] },
       options: { ...CHART_DEFAULTS, plugins: { ...CHART_DEFAULTS.plugins, legend: { display: false } }, scales: { y: { beginAtZero: true, title: { display: true, text: 'hours' } } } }
     });
   }
@@ -9542,7 +8944,7 @@ async function renderKtPanel() {
     else charts.ktCh3 = new Chart(c3, {
       type: 'bar',
       data: { labels: w2Cases.map(labelOf), datasets: [
-        { type: 'bar', label: 'Anastomosis (min)', data: w2Cases.map(c => c.ktWit2Min), backgroundColor: w2Cases.map(c => c.ktWit2Min > 45 ? '#C62828' : c.ktWit2Min > 30 ? '#E07B30' : '#00695C') },
+        { type: 'bar', label: 'Anastomosis (min)', data: w2Cases.map(c => c.ktWit2Min), maxBarThickness: 40, backgroundColor: w2Cases.map(c => c.ktWit2Min > 45 ? '#C62828' : c.ktWit2Min > 30 ? '#E07B30' : '#00695C') },
         { type: 'line', label: '30 min', data: w2Cases.map(() => 30), borderColor: '#8A6A2A', borderDash: [5, 4], pointRadius: 0, fill: false }
       ] },
       options: { ...CHART_DEFAULTS, scales: { y: { beginAtZero: true, title: { display: true, text: 'minutes' } } } }
@@ -9554,10 +8956,42 @@ async function renderKtPanel() {
     if (!mapCases.length) drawEmptyChartMessage(c4, 'No reperfusion MAP yet');
     else charts.ktCh4 = new Chart(c4, {
       type: 'bar',
-      data: { labels: mapCases.map(labelOf), datasets: [{ label: 'MAP (mmHg)', data: mapCases.map(c => c.ktMapReperf),
+      data: { labels: mapCases.map(labelOf), datasets: [{ label: 'MAP (mmHg)', data: mapCases.map(c => c.ktMapReperf), maxBarThickness: 40,
         backgroundColor: mapCases.map(c => c.ktMapReperf < 70 ? '#C62828' : c.ktMapReperf < 90 ? '#C9A14A' : '#00695C') }] },
       options: { ...CHART_DEFAULTS, plugins: { ...CHART_DEFAULTS.plugins, legend: { display: false } }, scales: { y: { beginAtZero: false, suggestedMin: 50 } } }
     });
+  }
+  // v4.8: ranked bars, creatinine curve and pre-op Hb (from MDP v9.2)
+  const ktBars = (id, counts, color) => {
+    const el = document.getElementById(id); if (!el) return;
+    const e = Object.entries(counts).filter(([, v]) => v > 0).sort((x, y) => y[1] - x[1]);
+    if (!e.length) { drawEmptyChartMessage(el, 'No data yet'); return; }
+    charts[id] = new Chart(el, { type: 'bar', data: { labels: e.map(x => x[0]), datasets: [{ label: 'Transplants', data: e.map(x => x[1]), backgroundColor: color, borderRadius: 4, maxBarThickness: 24 }] },
+      options: { ...CHART_DEFAULTS, indexAxis: 'y', plugins: { ...CHART_DEFAULTS.plugins, legend: { display: false } }, scales: { x: { beginAtZero: true, ticks: { precision: 0 } }, y: { grid: { display: false } } } } });
+  };
+  const tallyKt = fn => { const m = {}; inScope.forEach(c => ktToArr(fn(c)).forEach(x => { m[x] = (m[x] || 0) + 1; })); return m; };
+  ktBars('ktCh10', tallyKt(c => c.ktVasopressors), '#C08A1E');
+  ktBars('ktCh11', tallyKt(c => c.ktEsrdCause ? [c.ktEsrdCause] : []), '#8A5FC0');
+  ktBars('ktCh12', tallyKt(c => c.ktImmunoInduction), '#9B1B3B');
+  // Creatinine day by day: one thin line per transplant, with the median
+  const c13 = document.getElementById('ktCh13');
+  if (c13) {
+    const days = [0, 1, 2, 3, 4, 5, 6, 7];
+    const lines = inScope.map(c => ({ ref: ktKey(c), cls: ktClassifyGraft(c).cls, d: days.map(d => ktCreatDay(c, d)) })).filter(x => x.d.some(v => v != null));
+    if (!lines.length) drawEmptyChartMessage(c13, 'Enter daily creatinine in Graft F/U');
+    else charts.ktCh13 = new Chart(c13, {
+      type: 'line',
+      data: { labels: days.map(d => 'Day ' + d), datasets: [
+        { label: 'Median', data: days.map((_, i) => { const a = lines.map(l => l.d[i]).filter(v => v != null).sort((x, y) => x - y), m = Math.floor(a.length / 2); return a.length ? (a.length % 2 ? a[m] : +((a[m - 1] + a[m]) / 2).toFixed(2)) : null; }), borderColor: '#5C0017', backgroundColor: '#5C0017', borderWidth: 3, pointRadius: 3, spanGaps: true }
+      ].concat(lines.map(l => ({ label: l.ref, data: l.d, borderColor: l.cls === 'dgf' ? 'rgba(198,40,40,0.55)' : l.cls === 'sgf' ? 'rgba(192,138,30,0.6)' : 'rgba(63,143,58,0.45)', backgroundColor: 'transparent', borderWidth: 1.2, pointRadius: 0, pointHitRadius: 8, spanGaps: true }))) },
+      options: { ...CHART_DEFAULTS, plugins: { ...CHART_DEFAULTS.plugins, legend: { display: false } }, scales: { y: { beginAtZero: true, title: { display: true, text: 'Creatinine (mg/dL)' } }, x: { grid: { display: false } } } }
+    });
+  }
+  const hbKt = inScope.filter(c => c.preOpHb != null), c14 = document.getElementById('ktCh14');
+  if (c14) {
+    if (!hbKt.length) drawEmptyChartMessage(c14, 'No pre-op Hb yet');
+    else charts.ktCh14 = new Chart(c14, { type: 'bar', data: { labels: hbKt.map(labelOf), datasets: [{ label: 'Hb (g/dL)', data: hbKt.map(c => c.preOpHb), backgroundColor: '#9B1B3B', borderRadius: 3, maxBarThickness: 40 }] },
+      options: { ...CHART_DEFAULTS, plugins: { ...CHART_DEFAULTS.plugins, legend: { display: false } }, scales: { y: { beginAtZero: true, title: { display: true, text: 'g/dL' } }, x: { grid: { display: false } } } } });
   }
   const doughnut = (id, key, counts, cmap) => {
     const el = document.getElementById(id); if (!el) return;
@@ -9595,9 +9029,10 @@ async function renderKtPanel() {
       : c.ktNorAfter === 'Weaned off in theatre' ? 'Infusion — weaned in theatre' : 'Infusion — outcome not recorded';
     nor[k] = (nor[k] || 0) + 1;
   });
-  doughnut('ktCh8', 'ktCh8', nor, { 'No infusion': '#5A8C44', 'Infusion — weaned in theatre': '#C9A14A', 'Infusion — continued after theatre': '#C0392B', 'Infusion — outcome not recorded': '#B0BEC5' });
+  ktBars('ktCh8', nor, '#C08A1E');
   // Furosemide dose vs day-1 urine
-  const sc = inScope.filter(c => ktUoDay(c, 1) != null && c.ktDiuretic);
+  // v4.8: furosemide given without a recorded dose must not be plotted as 0 mg
+  const sc = inScope.filter(c => ktUoDay(c, 1) != null && c.ktDiuretic && (!/Furosemide/.test(c.ktDiuretic) || c.ktFurosemideMg != null));
   const c9 = document.getElementById('ktCh9');
   if (c9) {
     if (!sc.length) drawEmptyChartMessage(c9, 'Needs furosemide dose + day-1 urine');
@@ -9738,6 +9173,635 @@ function ktCsvValues(c) {
   ];
 }
 
+/* ============================================================
+   v4.8 — PRE-OP Hb (a value or "Not done")
+   ============================================================ */
+const HB_MIN = 2, HB_MAX = 25;   // g/dL
+function hbSetNotDone(on) {
+  const b = document.getElementById('hbNotDoneBtn');
+  b.classList.toggle('on', on);
+  b.setAttribute('aria-pressed', on ? 'true' : 'false');
+}
+function hbClearProblem() {
+  document.getElementById('hbMsg').textContent = '';
+  document.getElementById('hbField').classList.remove('hb-missing');
+}
+function hbShowProblem(msg, scroll) {
+  const f = document.getElementById('hbField');
+  document.getElementById('hbMsg').textContent = msg;
+  f.classList.add('hb-missing');
+  if (scroll) {
+    const sec = f.closest('.accordion');
+    if (sec && !sec.classList.contains('open')) sec.querySelector('.accordion-head').click();
+    setTimeout(() => f.scrollIntoView({ behavior: 'smooth', block: 'center' }), 60);
+  }
+}
+function hbRangeError(v) {
+  if (v >= HB_MIN && v <= HB_MAX) return '';
+  return 'Pre-op Hb should be in g/dL, between ' + HB_MIN + ' and ' + HB_MAX + (v > HB_MAX ? ' (not g/L)' : '') + ' — please check.';
+}
+function hbCollect() {
+  const el = document.getElementById('f_preop_hb');
+  const notDone = document.getElementById('hbNotDoneBtn').classList.contains('on');
+  if (notDone) return { value: null, notDone: true };
+  const v = parseFloat(el.value);
+  if (el.value === '' || isNaN(v)) return { value: null, notDone: false, missing: true };
+  const error = hbRangeError(v);
+  if (error) return { value: null, notDone: false, error };
+  return { value: Math.round(v * 10) / 10, notDone: false };
+}
+function hbReset() {
+  document.getElementById('f_preop_hb').value = '';
+  hbSetNotDone(false);
+  hbClearProblem();
+}
+function initHb() {
+  const a = document.getElementById('f_preop_hb');
+  const t = document.getElementById('kt_preHb');   // Section T copy — typed once, shown in both
+  a.addEventListener('input', () => {
+    if (a.value !== '') hbSetNotDone(false);
+    if (t) t.value = a.value;
+    hbClearProblem();
+    // Warn while typing (e.g. 124 = g/L). Not on blur: the message would move the
+    // page under the finger and the tap on SAVE CASE would be lost.
+    const v = parseFloat(a.value);
+    if (v > HB_MAX) hbShowProblem(hbRangeError(v), false);
+  });
+  if (t) t.addEventListener('input', () => {
+    a.value = t.value;
+    if (t.value !== '') hbSetNotDone(false);
+    hbClearProblem();
+  });
+  document.getElementById('hbNotDoneBtn').addEventListener('click', () => {
+    const on = !document.getElementById('hbNotDoneBtn').classList.contains('on');
+    hbSetNotDone(on);
+    if (on) { a.value = ''; if (t) t.value = ''; }
+    hbClearProblem();
+  });
+}
+
+/* ============================================================
+   v4.8 — DISPLAY-ONLY TIDYING (the Sheet is never rewritten)
+   ============================================================ */
+// Specialties that were typed by hand
+function canonicalSpecialty(c) {
+  const s = String(c.specialty || '').trim(), k = s.toLowerCase();
+  if (k === 'critical care') return 'Critical Care';
+  if (k === 'surgical oncology') return 'Onco Surgery';
+  if (k === 'mri brain') return 'Radiology';
+  if (/^(organ retrieval|(deceased|cadaveric|cadeveric)( organ)? donor)$/.test(k)) return 'Organ Retrieval (deceased donor)';
+  return s;
+}
+function v48Canonicalise(c) {
+  if (!c || typeof c !== 'object') return c;
+  const out = { ...c, specialty: canonicalSpecialty(c) };
+  // One pre-op Hb per case — transplant rows before v4.8 hold it in Section T
+  const hb = ktNum(c.preOpHb);
+  out.preOpHb = hb != null ? hb : ktNum(c.ktPreopHb);
+  out.preOpHbNotDone = c.preOpHbNotDone === 'Yes' && out.preOpHb == null ? 'Yes' : '';
+  return out;
+}
+// Which version of the form was the case entered on?
+function regAtLeast(c, maj, min) {
+  const m = /^v(\d+)(?:\.(\d+))?/.exec(String((c && c.registryVersion) || ''));
+  return !!m && (+m[1] > maj || (+m[1] === maj && +(m[2] || 0) >= min));
+}
+// Quality indicators have been on the form since v4.4 (4 Sept 2026)
+function qiAsked(c) { return regAtLeast(c, 4, 4); }
+
+// The last 12 months, but not months before the registry started
+function registryMonths() {
+  const first = (allCases || []).reduce((m, c) => (c.date && c.date < m ? c.date : m), '9999').slice(0, 7);
+  const l = lastNMonths(12).filter(m => m.key >= first);
+  return l.length ? l : lastNMonths(1);
+}
+
+/* ============================================================
+   v4.8 — DEPARTMENT DASHBOARD (Dec 2026)
+   ------------------------------------------------------------
+   Charts are declared in SECTIONS below: to remove one, delete
+   its entry; to add one, add an entry. Numbering follows the
+   list. Every chart states the cases it is based on.
+
+   Definitions (one place, used by cards, charts and tables)
+   • GA case: anaesthesia type GA, or a spinal / epidural with
+     the "+ GA" box ticked.
+   • GA technique: asked only when the type is GA. The "TIVA"
+     tick under special techniques is used if it was left blank.
+   • Depth monitoring: BIS or Entropy.
+   • Spinal and epidural details: asked when the type is Spinal,
+     Epidural or CSE.
+   • Comorbidity figures: cases entered since 13 May 2026, when
+     the form started to ask.
+   • Case category, quality indicators, severity, Clavien–Dindo
+     and blood products: cases entered since v4.4 (4 Sept 2026).
+   • Complications: Section D only. Failed techniques and changes
+     of plan count under Quality Indicators, not here.
+   • Difficult airway: the airway tick, or the complications
+     "unanticipated difficult intubation" / "failed intubation".
+   ============================================================ */
+const D2 = (() => {
+  // Checked for colour-blind separation in this order
+  const C = { wine: '#9B1B3B', gold: '#C08A1E', blue: '#2F6DB5', green: '#3F8F3A', violet: '#8A5FC0', rose: '#B0406E',
+              grey: '#BDB3B5', red: '#C62828', ink: '#2B1418', soft: '#6B4A52', grid: '#F3EAEC' };
+  const TIVA_TICK = 'Total IV Anaesthesia (TIVA)';
+  const INFILTRATION = 'Wound infiltration (surgeon)';
+  const DAY = 86400000;
+  const num = n => Number(n).toLocaleString('en-IN');
+  const pc = (n, d) => d ? Math.round(n / d * 100) : null;
+  const uniq = a => Array.from(new Set(a));
+  const shortDoc = n => String(n || '').replace(/^Dr\s+/, '');
+  const iso = d => ktLocalIso(d).slice(0, 10);
+  const median = arr => {
+    const a = arr.filter(v => v != null && !isNaN(v)).sort((x, y) => x - y), m = Math.floor(a.length / 2);
+    return a.length ? (a.length % 2 ? a[m] : (a[m - 1] + a[m]) / 2) : null;
+  };
+  const dur = v => v == null ? '—' : ktFmtMin(Math.round(v));
+
+  /* ---------- definitions ---------- */
+  const isV44 = c => regAtLeast(c, 4, 4);
+  const hbAsked = c => regAtLeast(c, 4, 8);
+  const ktAsked = c => regAtLeast(c, 4, 7);
+  const dual = c => ktToArr(c.dualTechnique);
+  const isGa = c => c.anaesthesiaType === 'GA' || dual(c).length > 0;
+  const gaOnly = c => c.anaesthesiaType === 'GA';
+  const gaTech = c => c.gaTechnique || ((c.otherSpecial || []).includes(TIVA_TICK) ? 'TIVA' : '');
+  const spinalAsked = c => c.anaesthesiaType === 'Spinal' || c.anaesthesiaType === 'CSE';
+  const epiduralAsked = c => c.anaesthesiaType === 'Epidural' || c.anaesthesiaType === 'CSE';
+  const isSpinal = c => spinalAsked(c) || dual(c).includes('Spinal+GA');
+  const isEpidural = c => epiduralAsked(c) || dual(c).includes('Epidural+GA');
+  const isNeuraxial = c => isSpinal(c) || isEpidural(c);
+  const nerveBlocks = c => (c.blocks || []).filter(b => b !== INFILTRATION);
+  const isRegional = c => isNeuraxial(c) || nerveBlocks(c).length > 0 || c.anaesthesiaType === 'Block';
+  const hasDepth = c => (c.monitoring || []).some(x => /^(BIS|Entropy)$/i.test(x));
+  const monitors = c => (c.monitoring || []).filter(x => !/^(Standard ASA|ETCO2|Temperature|IBP)$/i.test(x));
+  const cmbs = c => uniq((c.comorbidities || []).map(x => x === 'DM' ? 'Diabetes Mellitus' : x));
+  const cmbAsked = c => !c._early || cmbs(c).length > 0;
+  const sexOf = c => /^M(ale)?$/i.test(c.patientSex || '') ? 'M' : /^F(emale)?$/i.test(c.patientSex || '') ? 'F' : '';
+  const years = c => c.ageDays == null ? null : c.ageDays / DAYS_PER_YEAR;
+  const BANDS = ['Neonate', 'Infant', 'Child', 'Adolescent', 'Adult', 'Elderly'];
+  const BAND_LABEL = { Neonate: 'Neonate (< 28 d)', Infant: 'Infant (< 1 y)', Child: 'Child (1–11 y)', Adolescent: 'Adolescent (12–17 y)', Adult: 'Adult (18–64 y)', Elderly: 'Elderly (65 y +)' };
+  const DA_RX = /^(unanticipated difficult (intubation|airway)|failed intubation)$/i;
+  const diffAirway = c => (c.airway || []).includes('Difficult Airway (unanticipated)') || (c.complications || []).some(x => DA_RX.test(x));
+  const MOVED_TO_QI = /^(failed (spinal|epidural|block)|change of anaesthesia plan)/i;
+  const comps = c => uniq((c.complications || [])
+    .filter(x => !MOVED_TO_QI.test(x) && !/^other:\s*(none|nil)\.?$/i.test(x))
+    .map(x => /^other/i.test(x) ? 'Other (described in the case)' : x));
+  const surgical = c => comps(c).filter(x => COMPLICATIONS_SURGICAL.includes(x));
+  const nonSurgical = c => comps(c).filter(x => !COMPLICATIONS_SURGICAL.includes(x));
+  const needsBlood = c => (c.complications || []).includes('Required blood / blood products');
+  const transfused = c => ktToArr(c.transfusionProducts).length > 0 || c.transfusionUnits > 0 || needsBlood(c);
+  const dispo = c => ({ 'PACU — Ward': 'PACU → Ward', 'Direct ICU': 'Direct ICU (no PACU)' }[c.postopDispo] || c.postopDispo || '');
+  const lagDays = c => {
+    const t = c.createdAt ? new Date(c.createdAt) : null, d = ktDateOnly(c.date);
+    return t && !isNaN(t) && d ? Math.round((new Date(t.getFullYear(), t.getMonth(), t.getDate()) - d) / DAY) : null;
+  };
+  // WHO anaemia, adults: men < 13, women < 12, pregnancy < 11 g/dL. null = cannot be judged
+  const anaemic = c => {
+    const y = years(c), s = sexOf(c);
+    if (c.preOpHb == null || y == null || y < 18 || !s) return null;
+    const preg = cmbs(c).includes('Pregnancy') || c.specialty === 'Obstetrics';
+    return c.preOpHb < (s === 'M' ? 13 : preg ? 11 : 12);
+  };
+  const macLevel = c => {
+    const m = c.macDetails;
+    if (m && m.type === 'Monitoring only') return 'Monitoring only';
+    const l = (m && m.level) || c.sedationDepth;
+    return l === 'None' ? 'Monitoring only' : l || 'Not recorded';
+  };
+  // "0.2", "0.2%" and "O.2" (letter O) are the same strength
+  const concLabel = b => {
+    const v = parseFloat(String(!b || b.conc == null ? '' : b.conc).replace(/\s|%/g, '').replace(/^o/i, '0'));
+    return isNaN(v) ? '' : String(v) + '%';
+  };
+  const blockRows = f => [].concat(...f.map(c => (c.blockDetails || []).filter(Boolean).map(b => ({ ...b, block: canonicalBlockName(b.block) }))));
+
+  /* ---------- counting ---------- */
+  const tally = (f, fn) => {
+    const m = {};
+    f.forEach(c => { const v = fn(c); uniq(Array.isArray(v) ? v : [v]).forEach(x => { if (x != null && x !== '') m[x] = (m[x] || 0) + 1; }); });
+    return m;
+  };
+  const rank = m => Object.entries(m).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+  const months = () => { const l = registryMonths(); l[l.length - 1].label += '*'; return l; };
+  const inMonth = (f, m) => f.filter(c => String(c.date || '').startsWith(m.key));
+  const ordered = (m, keys) => ({ labels: keys, data: keys.map(k => m[k] || 0) });
+
+  /* ---------- chart shapes returned by the builders ---------- */
+  const bars = (entries, o) => ({ type: 'h', labels: entries.map(e => e[0]), data: entries.map(e => e[1]), ...(o || {}) });
+  const cols = (labels, data, o) => ({ type: 'v', labels, data, ...(o || {}) });
+  const n = (k, what) => num(k) + ' ' + what;
+
+  // Short axis names; the tooltip gives the full one
+  const SHORT = {
+    'Organ Retrieval (deceased donor)': 'Organ retrieval (donor)', 'Preoperative Bay / PACU': 'Pre-op bay / PACU', 'Interventional Radiology': 'Interventional radiol.', 'Interventional Cardiology': 'Interventional cardiol.', 'Interventional Neurology': 'Interventional neurol.',
+    'Fibreoptic Bronchoscope (asleep)': 'Fibreoptic, asleep', 'Fibreoptic Bronchoscope (awake)': 'Fibreoptic, awake', 'Difficult Airway (unanticipated)': 'Difficult airway',
+    'Rapid Sequence Induction (RSI)': 'Rapid sequence (RSI)', 'McCoy Laryngoscope blade': 'McCoy blade',
+    'Heart Failure / Valvular HD': 'Heart failure / valvular', 'Neuromuscular / Spine Disease': 'Neuromuscular / spine', 'Post-transplant (immunosuppressed)': 'Post-transplant', 'Difficult Airway (known/previous)': 'Known difficult airway',
+    'Rheumatological / Connective Tissue Disease': 'Rheumatological', 'Frailty (clinically evident)': 'Frailty', 'Chronic Steroid / Immunosuppression': 'Steroid / immunosupp.', 'Interstitial Lung Disease (ILD)': 'Interstitial lung disease',
+    'Parkinsonism / Movement Disorder': 'Parkinsonism', 'Dementia / Cognitive Impairment': 'Dementia', 'Substance or Alcohol Dependence': 'Substance / alcohol', 'Epilepsy / Seizure Disorder': 'Epilepsy', 'Morbid Obesity (BMI ≥ 40)': 'Morbid obesity',
+    'Peripheral nerve block catheter': 'Nerve block catheter', 'Fascial plane block catheter': 'Fascial plane catheter', 'PCA (Patient-Controlled Analgesia)': 'PCA',
+    'Continuous Cardiac Output (PiCCO/LiDCO/FloTrac)': 'Continuous cardiac output', 'SSEP/MEP neuromonitoring': 'SSEP / MEP', 'Intraoperative TOE/TEE': 'TOE', 'Train-of-Four (TOF)': 'Train-of-four', 'NIRS / Cerebral oximetry': 'Cerebral oximetry',
+    'Pulmonary Artery Catheter (PAC/Swan-Ganz)': 'PA catheter', 'Introducer/Cordis sheath': 'Introducer sheath',
+    'Required blood / blood products': 'Needed blood products', 'Significant intraoperative bleeding': 'Significant bleeding', 'Prolonged surgery well beyond plan': 'Prolonged surgery', 'Unplanned change of surgical procedure': 'Change of procedure',
+    'Conversion to open procedure': 'Conversion to open', 'Surgical re-exploration (same sitting)': 'Re-exploration', 'Visceral / organ injury': 'Organ injury', 'Unanticipated difficult intubation': 'Difficult intubation',
+    'Line complication (pneumothorax/haematoma/arterial puncture)': 'Line complication', 'LAST (local anaesthetic toxicity)': 'LA toxicity (LAST)', 'Other (described in the case)': 'Other (free text)',
+    'Prone positioning (planned)': 'Prone position', 'Cell salvage (intraop)': 'Cell salvage', 'High-frequency jet ventilation': 'Jet ventilation', 'Factor concentrate / fibrinogen': 'Factor / fibrinogen', 'Technique not recorded': 'Not recorded',
+    'Wound infiltration (surgeon)': 'Surgeon infiltration', 'Superficial parasternal intercostal plane (pecto-intercostal)': 'Pecto-intercostal', 'Transversus abdominis plane (TAP)': 'TAP', 'Femoral/Adductor canal (legacy)': 'Femoral/adductor (old)',
+    'Interscalene brachial plexus': 'Interscalene', 'Supraclavicular brachial plexus': 'Supraclavicular', 'Axillary brachial plexus': 'Axillary', 'Infraclavicular brachial plexus (coracoid)': 'Infraclav., coracoid', 'Infraclavicular brachial plexus (costoclavicular)': 'Infraclav., costoclav.',
+    'Infraclavicular (legacy)': 'Infraclavicular (old)', 'IPACK (popliteal artery–knee capsule)': 'IPACK', 'Sciatic/Popliteal (legacy)': 'Sciatic/popliteal (old)', 'Sciatic nerve (popliteal)': 'Popliteal sciatic', 'Erector spinae plane (ESP)': 'Erector spinae',
+    'Fascia iliaca (suprainguinal)': 'Suprainguinal FIB', 'Fascia iliaca (infrainguinal)': 'Infrainguinal FIB', 'PECS I/II (legacy)': 'PECS I/II (old)', 'Pectoserratus plane (PECS II)': 'Pectoserratus', 'Interpectoral plane (PECS I)': 'Interpectoral',
+    'Serratus anterior plane (deep)': 'Serratus, deep', 'Serratus anterior plane (superficial)': 'Serratus, superficial', 'Serratus Anterior Plane (SAP) (legacy)': 'Serratus (old)', 'Cervical plexus (legacy)': 'Cervical plexus (old)',
+    'Median / radial / ulnar nerves (elbow)': 'Elbow nerves', 'Median / radial / ulnar nerves (forearm)': 'Forearm nerves', 'Quadratus Lumborum (QL) (legacy)': 'QL (old)', 'Quadratus lumborum (lateral · QL1)': 'QL1, lateral',
+    'Superior laryngeal / Transtracheal (awake airway)': 'SLN / transtracheal', 'Glossopharyngeal (awake airway)': 'Glossopharyngeal', 'Pericapsular nerve group (PENG)': 'PENG', 'External oblique intercostal': 'Ext. oblique intercostal'
+  };
+  const SINCE_SEPT = 'since v4.4 (4 Sept 2026)';
+  const SECTIONS = [
+    { id: 'activity', icon: '📈', title: 'Activity and workload', charts: [
+      { t: 'Cases per month', b: f => { const ms = months(); return { type: 'sv', labels: ms.map(m => m.label), series: [
+          { label: 'Elective', data: ms.map(m => inMonth(f, m).filter(c => c.electiveEmergency !== 'Emergency').length), color: C.wine },
+          { label: 'Emergency', data: ms.map(m => inMonth(f, m).filter(c => c.electiveEmergency === 'Emergency').length), color: C.gold }],
+          note: '* current month, to date' }; } },
+      { t: 'Anaesthesia hours per month', b: f => { const ms = months();
+          return cols(ms.map(m => m.label), ms.map(m => Math.round(inMonth(f, m).reduce((s, c) => s + (Number(c.durationMin) || 0), 0) / 60)), { note: 'Case duration, counted once per case · * to date' }); } },
+      { t: 'Cases by specialty', b: f => bars(rank(tally(f, c => c.specialty)), { of: f.length, note: n(f.length, 'cases') }) },
+      { t: 'Cases by location', b: f => bars(rank(tally(f, c => c.location)), { of: f.length, note: n(f.length, 'cases') }) },
+      { t: 'Anaesthesia hours by location', b: f => { const m = {}; f.forEach(c => { if (c.location) m[c.location] = (m[c.location] || 0) + (Number(c.durationMin) || 0) / 60; });
+          return bars(rank(m).map(e => [e[0], Math.round(e[1])]), { fmt: v => num(v) + ' h', note: 'Hours of case duration' }); } },
+      { t: 'Case duration', b: f => { const bins = [['< 30 min', 0, 30], ['30–59 min', 30, 60], ['1–2 h', 60, 120], ['2–4 h', 120, 240], ['4–6 h', 240, 360], ['6 h +', 360, 1e9]];
+          const ok = f.filter(c => Number(c.durationMin) > 0);
+          return cols(bins.map(b => b[0]), bins.map(b => ok.filter(c => c.durationMin >= b[1] && c.durationMin < b[2]).length), { of: ok.length, note: 'Median ' + dur(median(ok.map(c => Number(c.durationMin)))) }); } },
+      { t: 'Median case duration by specialty', b: f => { const g = {}; f.forEach(c => { if (c.specialty && Number(c.durationMin) > 0) (g[c.specialty] = g[c.specialty] || []).push(Number(c.durationMin)); });
+          const e = Object.entries(g).filter(x => x[1].length >= 10).map(x => [x[0], median(x[1]), x[1].length]).sort((a, b) => b[1] - a[1]);
+          return bars(e, { fmt: dur, tip: i => e[i][2] + ' cases', note: 'Specialties with 10 or more cases' }); }, e: 'Needs 10 or more cases in a specialty' },
+      { t: 'Cases by day of week', b: f => { const a = [0, 0, 0, 0, 0, 0, 0], e = [0, 0, 0, 0, 0, 0, 0];
+          f.forEach(c => { const d = ktDateOnly(c.date); if (d) (c.electiveEmergency === 'Emergency' ? e : a)[(d.getDay() + 6) % 7]++; });
+          return { type: 'sv', labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'], series: [{ label: 'Elective', data: a, color: C.wine }, { label: 'Emergency', data: e, color: C.gold }] }; } },
+      { t: 'Emergency share by specialty', b: f => { const g = {}; f.forEach(c => { if (c.specialty) { const s = g[c.specialty] = g[c.specialty] || { n: 0, e: 0 }; s.n++; if (c.electiveEmergency === 'Emergency') s.e++; } });
+          const e = Object.entries(g).filter(x => x[1].n >= 10).map(x => [x[0], pc(x[1].e, x[1].n), x[1]]).sort((a, b) => b[1] - a[1]);
+          return bars(e, { fmt: v => v + '%', color: C.gold, tip: i => e[i][2].e + ' of ' + e[i][2].n, note: 'Specialties with 10 or more cases' }); }, e: 'No emergencies, or too few cases per specialty' },
+      { t: 'Cases by anaesthetist', b: f => { const a = tally(f, c => c.doctor), b = tally(f, c => c.secondAnaesthetist), d = tally(f, c => c.thirdAnaesthetist), sum = x => (a[x] || 0) + (b[x] || 0) + (d[x] || 0);
+          const k = uniq(Object.keys(a).concat(Object.keys(b), Object.keys(d))).sort((x, y) => sum(y) - sum(x));
+          const s = [{ label: 'As first', data: k.map(x => a[x] || 0), color: C.wine }, { label: 'As second', data: k.map(x => b[x] || 0), color: C.gold }];
+          if (Object.keys(d).length) s.push({ label: 'As third (until Sept)', data: k.map(x => d[x] || 0), color: C.blue });
+          return { type: 'sh', labels: k.map(shortDoc), series: s, note: 'A shared case counts for each anaesthetist' }; } },
+      { t: 'Hours by anaesthetist', b: f => { const m = {}; const add = (d, i, h) => { if (d) { m[d] = m[d] || [0, 0, 0]; m[d][i] += h; } };
+          f.forEach(c => { const h = (Number(c.durationMin) || 0) / 60; add(c.doctor, 0, h); add(c.secondAnaesthetist, 1, h); add(c.thirdAnaesthetist, 2, h); });
+          const tot = v => v[0] + v[1] + v[2], e = Object.entries(m).sort((x, y) => tot(y[1]) - tot(x[1]));
+          const s = ['As first', 'As second', 'As third (until Sept)'].map((label, i) => ({ label, color: [C.wine, C.gold, C.blue][i], data: e.map(x => Math.round(x[1][i])) }));
+          return { type: 'sh', labels: e.map(x => shortDoc(x[0])), series: s[2].data.some(v => v) ? s : s.slice(0, 2), note: 'A shared case counts for each anaesthetist' }; } },
+      { t: 'How soon cases are entered', b: f => { const l = f.map(lagDays).filter(x => x != null); const bins = [['Same day', 0, 0], ['Next day', 1, 1], ['2–3 days', 2, 3], ['4–7 days', 4, 7], ['Over 7 days', 8, 1e9]];
+          return cols(bins.map(b => b[0]), bins.map(b => l.filter(x => Math.max(0, x) >= b[1] && Math.max(0, x) <= b[2]).length), { of: l.length, note: 'Date of surgery to date of entry' }); } }
+    ] },
+
+    { id: 'patients', icon: '🧑‍⚕️', title: 'Patient profile and case mix', charts: [
+      { t: 'ASA grade', b: f => { const m = tally(f, c => c.asaGrade), k = ['I', 'II', 'III', 'IV', 'V', 'VI'], d = k.reduce((s, x) => s + (m[x] || 0), 0);
+          return cols(k.map(x => 'ASA ' + x), k.map(x => m[x] || 0), { of: d, note: (d < f.length ? num(f.length - d) + ' not recorded · ' : '') + 'ASA VI: organ donors' }); } },
+      { t: 'Age and sex', b: f => { const g = f.filter(c => BANDS.includes(c.ageBand) && sexOf(c)), ks = BANDS.filter(b => g.some(c => c.ageBand === b));
+          const cnt = s => ks.map(b => g.filter(c => sexOf(c) === s && c.ageBand === b).length);
+          return { type: 'sh', labels: ks.map(k => BAND_LABEL[k]), series: [{ label: 'Male', data: cnt('M'), color: C.blue }, { label: 'Female', data: cnt('F'), color: C.rose }], note: n(g.length, 'cases with age and sex') }; } },
+      { t: 'Patient came from', b: f => { const e = rank(tally(f, c => c.patientFrom)), d = e.reduce((s, x) => s + x[1], 0); return bars(e, { of: d, note: num(d) + ' of ' + num(f.length) + ' recorded' }); } },
+      { t: 'Pre-op Hb (g/dL)', b: f => { const g = f.filter(hbAsked), k = ['Below 7', '7–9.9', '10–12.9', '13 or more', 'Not done'];
+          const m = tally(g, c => c.preOpHb != null ? (c.preOpHb < 7 ? k[0] : c.preOpHb < 10 ? k[1] : c.preOpHb < 13 ? k[2] : k[3]) : c.preOpHbNotDone === 'Yes' ? k[4] : '');
+          return { ...ordered(m, k), type: 'v', of: g.length, colors: [C.red, C.gold, C.green, C.green, C.grey], note: g.length ? n(g.length, 'cases since v4.8') : '' }; }, e: 'Starts with the first case entered on v4.8' },
+      { t: 'Anaemic before surgery, by specialty', b: f => { const g = {}; f.filter(hbAsked).forEach(c => { const a = anaemic(c); if (a == null || !c.specialty) return; const s = g[c.specialty] = g[c.specialty] || { n: 0, a: 0 }; s.n++; if (a) s.a++; });
+          const e = Object.entries(g).filter(x => x[1].n >= 5).map(x => [x[0], pc(x[1].a, x[1].n), x[1]]).sort((a, b) => b[1] - a[1]);
+          return bars(e, { fmt: v => v + '%', color: C.red, tip: i => e[i][2].a + ' of ' + e[i][2].n, note: 'WHO cut-offs, adults; specialties with 5 or more Hb values' }); }, e: 'Needs 5 or more Hb values in a specialty' },
+      { t: 'Comorbidities', b: f => { const g = f.filter(cmbAsked); return bars(rank(tally(g, cmbs)), { of: g.length, color: C.violet, note: n(g.length, 'cases since the form asked (13 May 2026)') }); }, e: 'No comorbidities in this filter' },
+      { t: 'Comorbidities per patient', b: f => { const g = f.filter(cmbAsked); const k = ['None ticked', '1', '2', '3', '4 +']; const m = tally(g, c => k[Math.min(4, cmbs(c).length)]);
+          return { ...ordered(m, k), type: 'v', color: C.violet, of: g.length, note: n(g.length, 'cases since the form asked (13 May 2026)') }; } },
+      { t: 'Surgical approach', b: f => { const e = rank(tally(f, c => c.surgicalApproach)), d = e.reduce((s, x) => s + x[1], 0); return bars(e, { of: d, note: num(d) + ' of ' + num(f.length) + ' recorded (asked for surgical specialties)' }); } },
+      { t: 'Robotic cases by specialty', b: f => { const g = f.filter(c => c.surgicalApproach === 'Robotic'); return bars(rank(tally(g, c => c.specialty)), { of: g.length, color: C.blue, note: n(g.length, 'robotic cases') }); }, e: 'No robotic cases in this filter' },
+      { t: 'Organ donation and transplant cases', b: f => { const ms = months(); const cnt = k => ms.map(m => inMonth(f, m).filter(c => c.caseCategory === k).length);
+          return { type: 'sv', labels: ms.map(m => m.label), series: [{ label: 'Organ retrieval (donor)', data: cnt('Organ retrieval (donor)'), color: C.blue }, { label: 'Transplant recipient (any surgery)', data: cnt('Transplant (recipient)'), color: C.gold }], note: 'Case category asked since Sept 2026 · * to date' }; }, e: 'None in this filter' }
+    ] },
+
+    { id: 'technique', icon: '💉', title: 'Anaesthetic technique', charts: [
+      { t: 'Anaesthesia type', b: f => bars(rank(tally(f, c => c.anaesthesiaType)), { of: f.length, note: n(f.length, 'cases') + ' · main technique' }) },
+      { t: 'Technique by specialty', b: f => { const top = rank(tally(f, c => c.specialty)).slice(0, 10).map(e => e[0]);
+          const grp = c => c.anaesthesiaType === 'GA' ? 'GA' : isNeuraxial(c) ? 'Neuraxial (with or without GA)' : c.anaesthesiaType === 'Block' ? 'Nerve block' : c.anaesthesiaType === 'Sedation/MAC' ? 'Sedation / MAC' : 'Other';
+          const ks = [['GA', C.wine], ['Neuraxial (with or without GA)', C.gold], ['Nerve block', C.blue], ['Sedation / MAC', C.green], ['Other', C.grey]];
+          const g = top.map(s => f.filter(c => c.specialty === s));
+          return { type: 'sh', pct: true, labels: top, series: ks.map(([k, col]) => ({ label: k, color: col, data: g.map(x => x.length ? Math.round(x.filter(c => grp(c) === k).length / x.length * 1000) / 10 : 0) })), tip: i => g[i].length + ' cases', note: 'Share of each specialty’s cases · ten busiest specialties' }; } },
+      { t: 'GA technique', b: f => { const g = f.filter(gaOnly); return bars(rank(tally(g, c => gaTech(c) || 'Not recorded')), { of: g.length, greys: ['Not recorded'], note: n(g.length, 'cases with GA as the main technique') }); }, e: 'No GA cases in this filter' },
+      { t: 'Practice trends', b: f => { const ms = months(); const r = (den, num_) => ms.map(m => { const d = inMonth(f, m).filter(den); return d.length >= 5 ? Math.round(d.filter(num_).length / d.length * 1000) / 10 : null; });
+          return { type: 'l', labels: ms.map(m => m.label), unit: '%', series: [
+            { label: 'Regional or neuraxial (all cases)', color: C.wine, data: r(() => true, isRegional) },
+            { label: 'TIVA (GA cases)', color: C.gold, data: r(c => gaOnly(c) && gaTech(c), c => /TIVA/.test(gaTech(c))) },
+            { label: 'BIS / Entropy (GA cases)', color: C.blue, data: r(isGa, hasDepth) },
+            { label: 'Robotic (approach recorded)', color: C.green, data: r(c => c.surgicalApproach, c => c.surgicalApproach === 'Robotic') }], note: 'Months with 5 or more cases · * to date' }; } },
+      { t: 'Combined techniques', b: f => bars(rank(tally(f, c => { const o = [];
+            if (isGa(c) && nerveBlocks(c).length) o.push('GA + nerve block');
+            if (isNeuraxial(c) && !isGa(c) && nerveBlocks(c).length) o.push('Neuraxial + nerve block');
+            if (dual(c).includes('Spinal+GA')) o.push('Spinal + GA'); if (dual(c).includes('Epidural+GA')) o.push('Epidural + GA');
+            if ((c.addons || []).includes('IV sedation')) o.push('IV sedation added'); if ((c.addons || []).includes('Epidural top-up')) o.push('Epidural top-up'); return o; })),
+          { of: f.length, note: 'Share of all cases' }), e: 'None in this filter' },
+      { t: 'Airway devices and techniques', b: f => { const g = f.filter(isGa); return bars(rank(tally(f, c => c.airway)), { color: C.blue, note: 'Ticked when used; standard laryngoscopy is not recorded. ' + n(g.length, 'GA cases') }); }, e: 'None ticked in this filter' },
+      { t: 'One-lung ventilation per month', b: f => { const ms = months(), g = f.filter(c => (c.olv || []).length); return cols(ms.map(m => m.label), ms.map(m => inMonth(g, m).length), { color: C.blue, note: rank(tally(g, c => c.olv)).map(e => e[0] + ' ' + e[1]).join(' · ') }); }, e: 'None in this filter' },
+      { t: 'Special situations', b: f => bars(rank(tally(f, c => (c.otherSpecial || []).filter(x => x !== TIVA_TICK))), { color: C.blue, note: 'TIVA is shown under GA technique' }), e: 'None ticked in this filter' },
+      { t: 'Sedation / MAC depth', b: f => { const g = f.filter(c => c.anaesthesiaType === 'Sedation/MAC'), k = ['Monitoring only', 'Mild', 'Moderate', 'Deep', 'Not recorded'], m = tally(g, macLevel);
+          return { ...ordered(m, k), type: 'v', of: g.length, colors: [C.wine, C.wine, C.wine, C.wine, C.grey], note: n(g.length, 'sedation / MAC cases') }; }, e: 'No sedation cases in this filter' },
+      { t: 'Anaesthesia for obstetrics', b: f => { const g = f.filter(c => c.specialty === 'Obstetrics'); return bars(rank(tally(g, c => c.anaesthesiaType)), { of: g.length, color: C.rose, note: n(g.length, 'obstetric cases') }); }, e: 'No obstetric cases in this filter' }
+    ] },
+
+    { id: 'regional', icon: '🎯', title: 'Regional anaesthesia and analgesia', charts: [
+      { t: 'Blocks performed', b: f => { const m = {}; f.forEach(c => (c.blocks || []).forEach(b => m[b] = (m[b] || 0) + 1)); const g = f.filter(c => (c.blocks || []).length);
+          return bars(rank(m), { greys: [INFILTRATION], note: num(Object.values(m).reduce((a, b) => a + b, 0)) + ' blocks in ' + num(g.length) + ' cases · “old” marks block names used before October' }); }, e: 'No blocks in this filter' },
+      { t: 'Ultrasound or landmark', b: f => { const g = f.filter(c => nerveBlocks(c).length); return bars(rank(tally(g, c => c.blockGuidance || 'Not recorded')), { of: g.length, greys: ['Not recorded'], note: n(g.length, 'cases with a nerve block (surgeon infiltration excluded)') }); }, e: 'No blocks in this filter' },
+      { t: 'Block timing', b: f => { const r = blockRows(f).filter(b => b.block !== INFILTRATION), k = ['Pre-op', 'Intra-op', 'Post-op', 'Not recorded']; const cnt = t => k.map(x => r.filter(b => (b.timing || 'Not recorded') === x && b.type === t).length);
+          return { type: 'sv', labels: k, series: [{ label: 'Single-shot', data: cnt('Single-shot'), color: C.wine }, { label: 'Continuous', data: cnt('Continuous'), color: C.gold }], note: n(r.length, 'blocks with details') }; }, e: 'No block details in this filter' },
+      { t: 'Local anaesthetic and concentration', b: f => { const r = blockRows(f).filter(b => b.drug); const m = {}; r.forEach(b => { const k = String(b.drug).replace(' (plain)', '') + ' ' + (concLabel(b) || '(no strength)'); m[k] = (m[k] || 0) + 1; });
+          return bars(rank(m), { note: n(r.length, 'blocks with a drug entered') }); }, e: 'No block drugs in this filter' },
+      { t: 'Median block volume (mL)', b: f => { const g = {}; blockRows(f).forEach(b => { if (Number(b.volume) > 0) (g[b.block] = g[b.block] || []).push(Number(b.volume)); });
+          const e = Object.entries(g).filter(x => x[1].length >= 5).map(x => [x[0], median(x[1]), x[1]]).sort((a, b) => b[2].length - a[2].length);
+          return bars(e, { fmt: v => v + ' mL', tip: i => e[i][2].length + ' blocks · range ' + Math.min(...e[i][2]) + '–' + Math.max(...e[i][2]) + ' mL', note: 'Blocks with 5 or more volumes' }); }, e: 'Needs 5 or more volumes for a block' },
+      { t: 'Spinal: attempts needed', b: f => { const g = f.filter(spinalAsked), k = ['1', '2', '3', '4 +', 'Not recorded'], m = tally(g, c => { const a = Number(c.spinalDetails && c.spinalDetails.attempts); return !a ? k[4] : a >= 4 ? k[3] : String(a); });
+          return { ...ordered(m, k), type: 'v', of: g.length, colors: [C.green, C.gold, C.gold, C.red, C.grey], note: n(g.length, 'spinals and CSEs') }; }, e: 'No spinals in this filter' },
+      { t: 'Spinal needle', b: f => { const g = f.filter(spinalAsked); return bars(rank(tally(g, c => (c.spinalDetails && c.spinalDetails.needleType) || 'Not recorded')), { of: g.length, greys: ['Not recorded'], note: n(g.length, 'spinals and CSEs') }); }, e: 'No spinals in this filter' },
+      { t: 'Epidural and CSE: attempts needed', b: f => { const g = f.filter(epiduralAsked), k = ['1', '2', '3', '4 +', 'Not recorded'], m = tally(g, c => { const a = Number(c.epiduralDetails && c.epiduralDetails.attempts); return !a ? k[4] : a >= 4 ? k[3] : String(a); });
+          const lv = rank(tally(g, c => c.epiduralDetails && c.epiduralDetails.level)), lo = rank(tally(g, c => c.epiduralDetails && c.epiduralDetails.lor));
+          return { ...ordered(m, k), type: 'v', of: g.length, colors: [C.green, C.gold, C.gold, C.red, C.grey], note: n(g.length, 'cases') + (lv.length ? ' · level: ' + lv.map(e => e[0].toLowerCase() + ' ' + e[1]).join(', ') : '') + (lo.length ? ' · loss of resistance: ' + lo.map(e => e[0].toLowerCase() + ' ' + e[1]).join(', ') : '') }; }, e: 'No epidurals in this filter' },
+      { t: 'Intrathecal opioids', b: f => { const g = f.filter(c => spinalAsked(c) && !c._early); const m = tally(g, c => { const s = c.spinalDetails || {}; const M = s.itMorphineMcg > 0 || (c.specialAnalgesia || []).includes('Intrathecal morphine'), F = s.itFentanylMcg > 0; return M && F ? 'Morphine + fentanyl' : M ? 'Morphine' : F ? 'Fentanyl' : 'None recorded'; });
+          return bars(rank(m), { of: g.length, greys: ['None recorded'], note: n(g.length, 'spinals and CSEs since 13 May 2026') }); }, e: 'No spinals in this filter' },
+      { t: 'Intrathecal morphine dose', b: f => { const m = {}; f.forEach(c => { const d = Number(c.spinalDetails && c.spinalDetails.itMorphineMcg); if (d > 0) m[d] = (m[d] || 0) + 1; }); const k = Object.keys(m).map(Number).sort((a, b) => a - b);
+          return cols(k.map(x => x + ' mcg'), k.map(x => m[x]), { of: k.reduce((s, x) => s + m[x], 0), note: n(k.reduce((s, x) => s + m[x], 0), 'recorded doses') }); }, e: 'No doses recorded in this filter' },
+      { t: 'Post-operative analgesia', b: f => bars(rank(tally(f, c => c.specialAnalgesia)), { of: f.length, note: 'Share of all cases' }), e: 'None ticked in this filter' },
+      { t: 'Continuous catheters', b: f => bars(rank(tally(f, c => c.catheters)), { color: C.gold, note: n(f.filter(c => (c.catheters || []).length).length, 'cases with a catheter') }), e: 'No catheters in this filter' },
+      { t: 'Catheters per month', b: f => { const ms = months(); return cols(ms.map(m => m.label), ms.map(m => inMonth(f, m).filter(c => (c.catheters || []).length).length), { color: C.gold, note: 'Cases with a catheter · * to date' }); }, e: 'No catheters in this filter' }
+    ] },
+
+    { id: 'monitoring', icon: '🖥️', title: 'Monitoring, vascular access and blood', charts: [
+      { t: 'Advanced monitoring', b: f => bars(rank(tally(f, monitors)), { color: C.blue, note: n(f.filter(c => monitors(c).length).length, 'cases with advanced monitoring') }), e: 'None ticked in this filter' },
+      { t: 'BIS / Entropy use by GA technique', b: f => { const g = f.filter(gaOnly), cb = f.filter(c => isGa(c) && !gaOnly(c));
+          const e = [['TIVA', 'TIVA'], ['Volatile + TIVA', 'Volatile + TIVA'], ['Volatile', 'Volatile'], ['', 'Technique not recorded']].map(([t, l]) => { const x = g.filter(c => gaTech(c) === t); return [l, pc(x.filter(hasDepth).length, x.length), x]; })
+            .concat([['Spinal / epidural + GA', pc(cb.filter(hasDepth).length, cb.length), cb]]).filter(x => x[2].length);
+          return bars(e, { fmt: v => v + '%', color: C.blue, tip: i => e[i][2].filter(hasDepth).length + ' of ' + e[i][2].length + ' cases', note: e.map(x => x[0] + ' ' + x[2].filter(hasDepth).length + '/' + x[2].length).join(' · ') }); }, e: 'No GA cases in this filter' },
+      { t: 'Lines and pacing', b: f => { const g = f.filter(c => (c.lines || []).length); return bars(rank(tally(f, c => c.lines)).map(e => [e[0].replace('Arterial line — ', 'Arterial: ').replace('CVC — ', 'CVC: '), e[1]]), { color: C.blue, note: n(g.length, 'cases with a line') }); }, e: 'No lines in this filter' },
+      { t: 'Blood products given', b: f => { const g = f.filter(c => ktToArr(c.transfusionProducts).length); return bars(rank(tally(g, c => ktToArr(c.transfusionProducts))), { color: C.red, note: n(g.length, 'cases with products listed ') + SINCE_SEPT }); }, e: 'No blood products recorded in this filter' }
+    ] },
+
+    { id: 'safety', icon: '🛡️', title: 'Complications and outcome', charts: [
+      { t: 'Anaesthesia and other complications', b: f => { const g = f.filter(c => nonSurgical(c).length); return bars(rank(tally(f, nonSurgical)), { color: C.red, note: num(g.length) + ' of ' + num(f.length) + ' cases. Failed techniques are under Quality Indicators' }); }, e: 'None in this filter' },
+      { t: 'Surgical events', b: f => { const g = f.filter(c => surgical(c).length); return bars(rank(tally(f, surgical)), { color: C.gold, note: num(g.length) + ' of ' + num(f.length) + ' cases' }); }, e: 'None in this filter' },
+      { t: 'Complication and quality-flag rates', b: f => { const ms = months(); const r = (test, ok) => ms.map(m => { const d = inMonth(f, m).filter(ok || (() => true)); return d.length >= 5 ? Math.round(d.filter(test).length / d.length * 1000) / 10 : null; });
+          return { type: 'l', labels: ms.map(m => m.label), unit: '%', series: [{ label: 'Any complication', color: C.wine, data: r(c => comps(c).length > 0) },
+            { label: 'Quality flag (asked since Sept)', color: C.blue, data: r(c => (c.qiIndicators || []).length > 0, qiAsked) }], note: '% of cases that month · * to date' }; } },
+      { t: 'Complication severity', b: f => { const g = f.filter(c => isV44(c) && comps(c).length), k = ['Minor', 'Major', 'Sentinel', 'Not recorded'], m = tally(g, c => c.complicationSeverity || 'Not recorded');
+          return { ...ordered(m, k), type: 'v', of: g.length, colors: [C.green, C.gold, C.red, C.grey], note: n(g.length, 'complicated cases ') + SINCE_SEPT }; }, e: 'No complications since v4.4 in this filter' },
+      { t: 'Clavien–Dindo grade', b: f => { const g = f.filter(c => isV44(c) && surgical(c).length), m = tally(g, c => String(c.clavienDindo || 'Not graded').replace(/[ab]$/, '')), k = ['I', 'II', 'III', 'IV', 'V', 'Not graded'];
+          return { ...ordered(m, k), type: 'v', of: g.length, colors: k.map(x => x === 'Not graded' ? C.grey : C.gold), note: n(g.length, 'surgical events ') + SINCE_SEPT }; }, e: 'No surgical events since v4.4 in this filter' },
+      { t: 'Where patients went after surgery', b: f => { const g = f.filter(c => !c._early), e = rank(tally(g, dispo)), d = e.reduce((s, x) => s + x[1], 0); return bars(e, { of: d, note: num(d) + ' of ' + num(g.length) + ' recorded since 13 May 2026' }); }, e: 'None recorded in this filter' }
+    ] }
+  ];
+
+  /* ---------- drawing ---------- */
+  const open = {};      // section id → open?
+  const full = {};      // chart key → show every row
+  const LIMIT = 12;
+  const valueLabels = {
+    id: 'd2Values',
+    afterDatasetsDraw(ch, _a, o) {
+      if (!o || !o.fmt) return;
+      const ctx = ch.ctx, hor = ch.options.indexAxis === 'y';
+      ctx.save(); ctx.font = '600 11px "DM Sans", sans-serif'; ctx.fillStyle = C.ink;
+      ctx.textBaseline = hor ? 'middle' : 'bottom'; ctx.textAlign = hor ? 'left' : 'center';
+      const metas = ch.data.datasets.map((_, i) => ch.getDatasetMeta(i)).filter(m => !m.hidden);
+      ch.data.labels.forEach((_, i) => {
+        let end = null, tot = 0;
+        metas.forEach(m => { const el = m.data[i]; const v = Number(ch.data.datasets[m.index].data[i]) || 0; tot += v; if (!el) return;
+          end = end == null ? el : (hor ? (el.x > end.x ? el : end) : (el.y < end.y ? el : end)); });
+        if (!end) return;
+        const txt = o.fmt(tot, i);
+        if (txt) hor ? ctx.fillText(txt, end.x + 6, end.y) : ctx.fillText(txt, end.x, end.y - 4);
+      });
+      ctx.restore();
+    }
+  };
+  const MARKS = ['circle', 'rectRot', 'triangle', 'rect'];   // line charts: shape as well as colour
+  function draw(key, s, f) {
+    const card = document.getElementById('card_' + key);
+    if (!card) return;
+    if (charts[key]) { charts[key].destroy(); delete charts[key]; }
+    let r = null;
+    try { r = s.b(f); } catch (err) { console.error('[Dashboard] ' + s.t + ' failed:', err); }
+    const series = r ? (r.series || [{ data: r.data || [] }]) : [];
+    const has = series.some(x => (x.data || []).some(v => v > 0));
+    const wrap = card.querySelector('.chart-wrap'), empty = card.querySelector('.chart-empty'), note = card.querySelector('.chart-note'), more = card.querySelector('.chart-more');
+    card.classList.toggle('is-empty', !has);
+    empty.textContent = has ? '' : (s.e || 'No data in this filter');
+    note.textContent = has ? (r.note || '') : '';
+    more.classList.add('hidden');
+    if (!has) return;
+
+    const hor = r.type === 'h' || r.type === 'sh', stacked = r.type === 'sv' || r.type === 'sh', line = r.type === 'l';
+    let labels = r.labels.slice(), take = labels.length;
+    if (r.type === 'h' && labels.length > LIMIT + 1) {
+      more.classList.remove('hidden');
+      more.textContent = full[key] ? 'Show top ' + LIMIT : 'Show all ' + labels.length;
+      if (!full[key]) take = LIMIT;
+    }
+    labels = labels.slice(0, take);
+    const narrow = card.clientWidth < 360;
+    // Horizontal bars get a fixed height per row; the others fill the card
+    wrap.style.flex = hor ? 'none' : '1 1 235px';
+    wrap.style.height = hor ? Math.max(74, labels.length * (stacked ? 27 : 25) + (stacked ? 58 : 14)) + 'px' : '';
+    wrap.style.minHeight = hor ? '' : '235px';
+    const cut = (t, k) => { t = String(t); return t.length > k ? t.slice(0, k - 1).trimEnd() + '…' : t; };
+    const fmt = r.fmt || (v => num(v) + (r.of ? ' · ' + (v && pc(v, r.of) === 0 ? '<1' : pc(v, r.of)) + '%' : ''));
+    const colour = i => r.colors ? r.colors[i] : (r.greys && r.greys.includes(labels[i])) ? C.grey : (r.color || C.wine);
+    const datasets = line
+      ? r.series.map((x, i) => ({ label: x.label, data: x.data, borderColor: x.color, backgroundColor: x.color, borderWidth: 2, pointStyle: MARKS[i % MARKS.length], pointRadius: 4.5, pointHoverRadius: 7, tension: 0, spanGaps: true }))
+      : stacked
+        ? r.series.map(x => ({ label: x.label, data: x.data.slice(0, take), backgroundColor: x.color, borderColor: '#fff', borderWidth: hor ? { right: 1.5 } : { top: 1.5 }, maxBarThickness: 24 }))
+        : [{ data: r.data.slice(0, take), backgroundColor: labels.map((_, i) => colour(i)), borderRadius: 4, maxBarThickness: 22 }];
+    const font = { family: 'DM Sans', size: 11 };
+    const catAxis = { stacked, grid: { display: false }, border: { display: false }, ticks: { font, color: C.soft, autoSkip: false, maxRotation: 50,
+      callback: (_, i) => cut(SHORT[labels[i]] || labels[i], hor ? (narrow ? 21 : 25) : 16) } };
+    const valAxis = { stacked, beginAtZero: true, grace: hor || line ? 0 : '9%', max: r.pct ? 100 : undefined, grid: { color: C.grid, display: line || !!r.pct }, border: { display: false },
+      ticks: { display: line || !!r.pct, font, color: C.soft, precision: 0, callback: v => v + (r.pct || r.unit ? '%' : '') } };
+    charts[key] = new Chart(card.querySelector('canvas'), {
+      type: line ? 'line' : 'bar',
+      data: { labels, datasets },
+      plugins: [valueLabels],
+      options: {
+        responsive: true, maintainAspectRatio: false, indexAxis: hor ? 'y' : 'x', animation: { duration: 250 },
+        interaction: line ? { mode: 'index', intersect: false } : { mode: 'nearest', intersect: false, axis: hor ? 'y' : 'x' },
+        layout: { padding: { right: hor ? (r.pct ? 10 : r.of ? 78 : 58) : 6, top: hor || line ? 2 : 18 } },
+        plugins: {
+          legend: { display: stacked || line, position: 'top', align: 'start', labels: { font, color: C.soft, boxWidth: 10, boxHeight: 10, padding: 10, usePointStyle: line } },
+          d2Values: line || r.pct ? {} : { fmt: r.type === 'v' && r.of && labels.length > 5 ? (v => v ? num(v) : '') : (v, i) => (v || hor ? fmt(v, i) : '') },
+          tooltip: { titleFont: font, bodyFont: font, callbacks: {
+            title: it => it.length ? String(labels[it[0].dataIndex]) : '',
+            label: it => (it.dataset.label ? it.dataset.label + ': ' : '') + (line ? it.formattedValue + '%' : r.pct ? it.raw + '%' : stacked ? num(it.raw) : fmt(it.raw, it.dataIndex)),
+            afterBody: it => r.tip && it.length ? r.tip(it[0].dataIndex) : '' } }
+        },
+        scales: hor ? { x: valAxis, y: catAxis } : { x: catAxis, y: valAxis }
+      }
+    });
+  }
+
+  const key = (s, i) => 'd2_' + s.id + '_' + i;
+  function build() {
+    const host = document.getElementById('dashSections');
+    if (!host || host.dataset.built) return;
+    host.dataset.built = '1';
+    const phone = window.matchMedia('(max-width: 799px)').matches;
+    let k = 0;
+    host.innerHTML = SECTIONS.map((s, si) => {
+      open[s.id] = !phone || si === 0;
+      return `<section class="d2-sec${open[s.id] ? '' : ' closed'}" id="sec_${s.id}">
+        <button type="button" class="d2-head" aria-expanded="${open[s.id]}" data-sec="${s.id}"><span>${s.icon} ${escapeHtml(s.title)}</span><span class="d2-count">${s.charts.length} charts</span><span class="d2-chev">▾</span></button>
+        <div class="chart-grid">${s.charts.map((c, i) => `<div class="chart-card" id="card_${key(s, i)}"><h3><span class="d2-num">${++k}</span>${escapeHtml(c.t)}</h3>
+          <div class="chart-wrap"><canvas role="img" aria-label="${escapeAttr(c.t)}"></canvas></div><div class="chart-empty"></div>
+          <button type="button" class="chart-more hidden" data-sec="${s.id}" data-i="${i}"></button><div class="chart-note"></div></div>`).join('')}</div></section>`;
+    }).join('');
+    host.addEventListener('click', e => {
+      const h = e.target.closest('.d2-head'), m = e.target.closest('.chart-more');
+      if (h) toggle(h.dataset.sec, !open[h.dataset.sec]);
+      if (m) { const s = SECTIONS.find(x => x.id === m.dataset.sec), i = +m.dataset.i; full[key(s, i)] = !full[key(s, i)]; draw(key(s, i), s.charts[i], filteredCases || []); }
+    });
+    const jump = document.getElementById('dashJump');
+    jump.innerHTML = SECTIONS.map(s => `<button type="button" data-go="sec_${s.id}">${s.icon} ${escapeHtml(s.title.split(/,| and /)[0])}</button>`).join('') +
+      '<button type="button" data-go="ktPanel">🫘 Transplant</button><button type="button" data-go="qualityPanel">✅ Quality</button><button type="button" data-go="dataPanel">📋 Is the data coming?</button><button type="button" data-go="checksCard">🔎 Records to check</button><button type="button" data-go="allCasesCard">☰ All cases</button>';
+    jump.addEventListener('click', e => {
+      const b = e.target.closest('button'); if (!b) return;
+      const el = document.getElementById(b.dataset.go); if (!el) return;
+      const id = b.dataset.go.replace('sec_', ''); if (id in open) toggle(id, true);
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  }
+  function toggle(id, on) {
+    open[id] = on;
+    const el = document.getElementById('sec_' + id);
+    el.classList.toggle('closed', !on);
+    el.querySelector('.d2-head').setAttribute('aria-expanded', on ? 'true' : 'false');
+    if (on) renderSection(SECTIONS.find(s => s.id === id));
+  }
+  const renderSection = s => s.charts.forEach((c, i) => draw(key(s, i), c, filteredCases || []));
+  function render() { build(); SECTIONS.forEach(s => { if (open[s.id]) renderSection(s); }); }
+  function openAll() { build(); SECTIONS.forEach(s => toggle(s.id, true)); }
+
+  /* ---------- headline cards ---------- */
+  function cards() {
+    const host = document.getElementById('summaryGrid');
+    if (!host) return;
+    const f = filteredCases || [], N = f.length, now = new Date(), mk = iso(now).slice(0, 7);
+    const share = (a, d) => d ? [pc(a, d) + '<span class="stat-suffix">%</span>', num(a) + ' of ' + num(d)] : ['—', 'no cases'];
+    const sum = (g, fn) => g.reduce((s, c) => s + fn(c), 0);
+    const count = fn => f.filter(fn).length;
+    const mon = f.filter(c => String(c.date || '').startsWith(mk)), ga = f.filter(isGa), gaT = f.filter(c => gaOnly(c) && gaTech(c));
+    const cmb = f.filter(cmbAsked), v44 = f.filter(isV44), hb = f.filter(hbAsked), sp = f.filter(c => spinalAsked(c) && c.spinalDetails && c.spinalDetails.attempts);
+    const disp = f.filter(dispo), lag = f.map(lagDays).filter(x => x != null), comp = count(c => comps(c).length), fl = v44.filter(c => (c.qiIndicators || []).length).length;
+    const anj = hb.map(anaemic).filter(x => x != null), infil = sum(f, c => (c.blocks || []).length - nerveBlocks(c).length), blk = sum(f, c => nerveBlocks(c).length);
+    const dates = f.map(c => c.date).filter(Boolean).sort();
+    const list = [
+      ['Total cases', num(N), dates.length ? 'since ' + formatDate(dates[0]) : '', 'navy'],
+      ['This month', num(mon.length), 'to date'],
+      ['Hours this month', num(Math.round(sum(mon, c => Number(c.durationMin) || 0) / 60)), 'to date'],
+      ['Emergency share', ...share(count(c => c.electiveEmergency === 'Emergency'), N)],
+      ['Median duration', dur(median(f.map(c => Number(c.durationMin)).filter(x => x > 0))), 'per case'],
+      ['Entered same day', ...share(lag.filter(x => x <= 0).length, lag.length)],
+      ['Regional / neuraxial', ...share(count(isRegional), N)],
+      ['Nerve blocks', num(blk), infil ? 'plus ' + num(infil) + ' surgeon infiltrations' : 'performed'],
+      ['TIVA share of GA', ...share(gaT.filter(c => /TIVA/.test(gaTech(c))).length, gaT.length)],
+      ['BIS / Entropy in GA', ...share(ga.filter(hasDepth).length, ga.length)],
+      ['Spinal, first attempt', ...share(sp.filter(c => Number(c.spinalDetails.attempts) === 1).length, sp.length)],
+      ['Lines placed', num(sum(f, c => (c.lines || []).length)), 'in ' + num(count(c => (c.lines || []).length)) + ' cases'],
+      ['Two or more comorbidities', ...share(cmb.filter(c => cmbs(c).length >= 2).length, cmb.length)],
+      ['Aged 65 or over', ...share(count(c => years(c) >= 65), count(c => years(c) != null))],
+      ['Children under 12', num(count(c => ['Neonate', 'Infant', 'Child'].includes(c.ageBand))), 'cases'],
+      ['Diabetic patients', ...share(cmb.filter(c => cmbs(c).includes('Diabetes Mellitus')).length, cmb.length)],
+      ['Pre-op Hb available', ...(hb.length ? share(hb.filter(c => c.preOpHb != null).length, hb.length) : ['—', 'starts with v4.8 cases'])],
+      ['Anaemic before surgery', ...(anj.length ? [share(anj.filter(Boolean).length, anj.length)[0], anj.filter(Boolean).length + ' of ' + anj.length + ' adults'] : ['—', 'starts with v4.8 cases'])],
+      ['Complications', N ? (comp / N * 100).toFixed(1) + '<span class="stat-suffix">%</span>' : '—', num(comp) + ' cases · ' + num(count(diffAirway)) + ' difficult airway', 'red'],
+      ['Quality flags', v44.length ? (fl / v44.length * 100).toFixed(1) + '<span class="stat-suffix">%</span>' : '—', num(fl) + ' of ' + num(v44.length) + ' since Sept', 'red'],
+      ['To ICU after surgery', ...share(disp.filter(c => /ICU/.test(dispo(c))).length, disp.length)],
+      ['Transfused cases', num(count(transfused)), 'needed blood products'],
+      ['Robotic cases', num(count(c => c.surgicalApproach === 'Robotic')), 'recorded'],
+      ['Kidney transplants', num(count(ktIsImplant)), 'recipients', 'navy']
+    ];
+    host.innerHTML = list.map(([l, v, s, cls]) => `<div class="stat-card ${cls || ''}"><div class="stat-label">${escapeHtml(l)}</div><div class="stat-value">${v}</div><div class="stat-sub">${escapeHtml(s || '')}</div></div>`).join('');
+  }
+
+  /* ---------- is the data coming? ---------- */
+  function completeness() {
+    const host = document.querySelector('#completenessTable tbody');
+    if (!host) return;
+    const f = filteredCases || [], from = iso(new Date(Date.now() - 30 * DAY));
+    const filled = v => !(v == null || v === '' || (Array.isArray(v) && !v.length));
+    const any = () => true, has = k => c => filled(c[k]), sub = (o, k) => c => !!(c[o] && filled(c[o][k]));
+    const blk = c => nerveBlocks(c).length > 0, tx = c => ktIsImplant(c) && ktAsked(c), past7 = c => { const p = ktPod(c.date, iso(new Date())); return p != null && p >= 7; };
+    const bd = k => c => { const r = (c.blockDetails || []).filter(b => b && b.block !== INFILTRATION); return r.length > 0 && r.every(b => filled(b[k])); };
+    const donor = c => isV44(c) && c.caseCategory === 'Organ retrieval (donor)';
+    const items = [
+      ['Every case'],
+      ['Procedure name', any, has('procedure')], ['ASA grade', any, has('asaGrade')], ['Age', any, c => c.ageDays != null], ['Sex', any, c => !!sexOf(c) || c.patientSex === 'Other'],
+      ['Patient came from', any, has('patientFrom')], ['Surgical approach (surgical specialties)', c => SURGICAL_SPECIALTIES.includes(c.specialty), has('surgicalApproach')],
+      ['Pre-op Hb or “Not done” (v4.8 on)', hbAsked, c => c.preOpHb != null || c.preOpHbNotDone === 'Yes'],
+      ['Post-op disposition (since 13 May)', c => !c._early, c => !!dispo(c)],
+      ['Technique'],
+      ['GA technique (GA as main technique)', gaOnly, c => !!gaTech(c)], ['Sedation depth (sedation / MAC)', c => c.anaesthesiaType === 'Sedation/MAC', c => macLevel(c) !== 'Not recorded'],
+      ['Spinal / CSE: attempts', spinalAsked, sub('spinalDetails', 'attempts')], ['Spinal / CSE: needle', spinalAsked, sub('spinalDetails', 'needleType')],
+      ['Intrathecal morphine dose (when ticked)', c => spinalAsked(c) && !c._early && (c.specialAnalgesia || []).includes('Intrathecal morphine'), c => !!(c.spinalDetails && c.spinalDetails.itMorphineMcg > 0)],
+      ['Epidural / CSE: attempts', epiduralAsked, sub('epiduralDetails', 'attempts')], ['Epidural / CSE: level', epiduralAsked, sub('epiduralDetails', 'level')],
+      ['Block: drug', blk, bd('drug')], ['Block: volume', blk, bd('volume')], ['Block: concentration', blk, bd('conc')], ['Block: side', blk, bd('side')], ['Block: timing', blk, bd('timing')],
+      ['Block: ultrasound or landmark', blk, has('blockGuidance')],
+      ['Linked to an event'],
+      ['Complication severity (v4.4 on)', c => isV44(c) && comps(c).length > 0, has('complicationSeverity')], ['Clavien–Dindo (surgical events, v4.4 on)', c => isV44(c) && surgical(c).length > 0, has('clavienDindo')],
+      ['Blood products listed (when blood was needed, v4.4 on)', c => isV44(c) && needsBlood(c), c => ktToArr(c.transfusionProducts).length > 0],
+      ['Donor type (organ retrieval, v4.4 on)', donor, has('donorType')], ['Organs retrieved (organ retrieval, v4.4 on)', donor, c => ktToArr(c.organs).length > 0],
+      ['Kidney transplant (since Section T, v4.7 on)'],
+      ['Donor type', tx, has('ktDonorType')], ['Cold ischaemia time', tx, c => c.ktCitMin != null], ['Anastomosis time', tx, c => c.ktWit2Min != null],
+      ['Creatinine on day 5 (past day 7)', c => tx(c) && past7(c), c => ktClassifyGraft(c).cls !== 'pend'], ['Any graft follow-up entry (past day 7)', c => tx(c) && past7(c), c => ktFuFor(c).length > 0]
+    ];
+    host.innerHTML = items.map(([label, app, rec]) => {
+      if (!app) return `<tr class="cmp-group"><td colspan="5">${escapeHtml(label)}</td></tr>`;
+      const all = f.filter(app), rc = all.filter(c => c.date >= from), a = all.filter(rec).length, b = rc.filter(rec).length;
+      const p = pc(a, all.length), q = pc(b, rc.length), use = rc.length >= 5 ? q : all.length >= 5 ? p : null;
+      const [word, col] = !all.length ? ['No cases yet', '#7A6A6E'] : use == null ? ['Too few to judge', '#7A6A6E'] : use >= 80 ? ['✓ Coming', '#2E7D32'] : use >= 30 ? ['• Partly', '#A35F00'] : ['✕ Not coming', '#C62828'];
+      return `<tr><td>${escapeHtml(label)}</td><td style="color:${col};font-weight:700;white-space:nowrap;">${word}</td>
+        <td style="min-width:90px;"><div class="cmp-bar"><div style="width:${use == null ? (p || 0) : use}%;background:${col};"></div></div></td>
+        <td class="mono">${rc.length ? num(b) + ' / ' + num(rc.length) + ' · ' + q + '%' : '—'}</td><td class="mono">${all.length ? num(a) + ' / ' + num(all.length) + ' · ' + p + '%' : '—'}</td></tr>`;
+    }).join('');
+  }
+
+  /* ---------- records that need a second look ---------- */
+  function checks() {
+    const host = document.getElementById('dataChecks');
+    if (!host) return;
+    const f = filteredCases || [], out = [];
+    const link = c => `<button type="button" class="chk-link" data-id="${escapeAttr(c.id)}">${escapeHtml(formatDate(c.date))}${c.ktRef ? ' · ' + escapeHtml(c.ktRef) : ''} · ${escapeHtml(shortDoc(c.doctor))}</button>`;
+    const add = (title, why, list) => { if (list.length) out.push(`<div class="chk-item"><strong>${title}</strong> <span class="chk-n">${list.length}</span><div class="chk-why">${why}</div><div>${list.slice(0, 12).map(link).join('')}${list.length > 12 ? '<span class="chk-why">and ' + (list.length - 12) + ' more</span>' : ''}</div></div>`); };
+    const tx = f.filter(ktIsImplant), ref = {};
+    tx.forEach(c => ref[ktKey(c)] = c);
+    const seen = {};
+    (allGraftFu || []).forEach(e => { if (e.creatinine == null || e.urineOutput24h == null) return; const k = [e.date, e.urineOutput24h, e.creatinine].join('|'); (seen[k] = seen[k] || new Set()).add(e.ktRef); });
+    Object.entries(seen).filter(x => x[1].size > 1).forEach(([k, s]) => { const [d, u, cr] = k.split('|');
+      add('Same follow-up values under two patients', `${escapeHtml(formatDate(d))}: urine ${escapeHtml(u)} mL and creatinine ${escapeHtml(cr)} mg/dL are entered for ${escapeHtml(Array.from(s).join(' and '))}. One is probably under the wrong reference, and it can change the graft-function result.`, Array.from(s).map(r => ref[r]).filter(Boolean)); });
+    add('Transplant saved without Section T', 'No donor type, ischaemia times or KT reference. Choose “Transplant (recipient)” and “Kidney” under Case category so that Section T opens.', tx.filter(c => ktAsked(c) && !c.ktDonorType));
+    add('Transplant past day 7 without a day-5 creatinine', 'Graft function cannot be classified. Only cases with a KT reference are listed.', tx.filter(c => c.ktRef && (ktPod(c.date, iso(new Date())) || 0) >= 7 && ktClassifyGraft(c).cls === 'pend'));
+    add('ASA VI, but not marked as an organ retrieval', 'ASA VI means a brain-dead organ donor. Without the “Organ retrieval” category (on the form since Sept 2026) the case is missing from the retrieval counts.', f.filter(c => c.asaGrade === 'VI' && c.caseCategory !== 'Organ retrieval (donor)'));
+    add('Duration of 16 hours or more', 'Genuine marathon cases belong here too; check that the hours were typed correctly.', f.filter(c => Number(c.durationMin) >= 960));
+    const twin = {};
+    f.forEach(c => { if (!c.procedure || !c.durationMin || c.ageDays == null) return; const k = [c.date, c.durationMin, String(c.procedure).trim().toLowerCase(), c.ageDays, sexOf(c)].join('|'); (twin[k] = twin[k] || []).push(c); });
+    add('Possible double entry', 'Same date, procedure, duration, age and sex. Often the first and second anaesthetist have each logged the case.', [].concat(...Object.values(twin).filter(l => l.length > 1)));
+    add('Local anaesthetic strength looks wrong', 'Ropivacaine above 1%, bupivacaine above 0.75%, or zero.', f.filter(c => (c.blockDetails || []).some(b => { const v = parseFloat(concLabel(b)); return !isNaN(v) && (v === 0 || (/Ropi/.test(b.drug || '') && v > 1) || (/Bupi/.test(b.drug || '') && v > 0.75)); })));
+    add('Intrathecal morphine dose outside 50–300 mcg', 'Check the dose and the units. If the dose is right, the case may be worth a departmental look.', f.filter(c => { const d = Number(c.spinalDetails && c.spinalDetails.itMorphineMcg); return d > 0 && (d < 50 || d > 300); }));
+    const from = iso(new Date(Date.now() - 30 * DAY));
+    add('GA in the last 30 days without a technique', 'Volatile or TIVA was not chosen.', f.filter(c => c.date >= from && gaOnly(c) && !gaTech(c)));
+    host.innerHTML = out.join('') || '<div class="chk-why" style="padding:6px 0;">Nothing to check in this filter.</div>';
+    host.querySelectorAll('.chk-link').forEach(b => b.addEventListener('click', () => openCaseModal(b.dataset.id)));
+  }
+
+  return { render, cards, completeness, checks, openAll, SECTIONS };
+})();
+
+function renderCharts() { D2.render(); renderQiCharts(); }
+function renderSummary() { D2.cards(); }
+
+/* ============================================================
+   INIT
+   ============================================================ */
 document.addEventListener('DOMContentLoaded', async () => {
   populateDoctorSelect();
   initForm();
@@ -9747,6 +9811,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   // v4: initialize on-call form
   initOnCallForm();
   initTransplantModule(); // v4.7
+  initHb(); // v4.8
 
   const us = document.querySelector('[data-group="bguidance"] [data-val="Ultrasound"]');
   if (us) us.classList.add('on');
