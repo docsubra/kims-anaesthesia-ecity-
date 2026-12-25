@@ -2584,6 +2584,9 @@ table.data-table {
 .nf-inc { border-left: 4px solid var(--danger); background: #FFF6F5; border-radius: 0 8px 8px 0; padding: 12px 14px 1px; margin-top: 14px; }
 .nf-inc > b { display: block; margin-bottom: 10px; color: var(--danger); }
 .nf-link { display: block; margin-top: 8px; padding: 4px 0; font-size: 13px; font-weight: 600; color: #8A1534; text-decoration: underline; text-align: left; }
+/* v5.4: reminder on the OT Case form */
+.nf-ask { margin-top: 10px; padding: 10px 12px; border-left: 4px solid #A35F00; border-radius: 0 8px 8px 0; background: #FFF6E5; font-size: 13.5px; line-height: 1.45; color: #3B2A08; }
+.nf-ask .nf-link { margin-top: 4px; }
 .nr-hero { background: linear-gradient(120deg, #5C0A22 0%, #9B1B3B 55%, #8A5A10 100%); color: #fff; border-radius: 14px; padding: 18px; margin-bottom: 14px; }
 .nr-hero h2 { font: 700 20px/1.25 'DM Sans', sans-serif; color: #fff; }
 .nr-hero p { font-size: 13.5px; color: rgba(255,255,255,0.92); margin: 4px 0 14px; }
@@ -2732,7 +2735,7 @@ table.data-table {
     <div class="login-logo">⚕</div>
     <div class="login-hospital">KIMS Hospital · Electronic City</div>
     <h1>Anaesthesia Department</h1>
-    <p class="sub">Case Registry &amp; Statistics <span style="opacity:0.6;">· v5.3</span></p>
+    <p class="sub">Case Registry &amp; Statistics <span style="opacity:0.6;">· v5.4</span></p>
     <label for="doctorSelect">Select your name</label>
     <select id="doctorSelect">
       <option value="">-- Choose doctor --</option>
@@ -2767,7 +2770,7 @@ table.data-table {
         <span class="nav-brand-icon">⚕</span>
         <div class="nav-brand-text">
           <span class="nav-brand-hospital">KIMS Ecity</span>
-          <span class="nav-brand-name">Anaesthesia Registry <span style="opacity:0.55;font-weight:400;">v5.3</span></span>
+          <span class="nav-brand-name">Anaesthesia Registry <span style="opacity:0.55;font-weight:400;">v5.4</span></span>
         </div>
       </div>
       <button class="nav-btn" data-view="entry">✎ <span class="lbl-long">OT Case</span></button>
@@ -2873,13 +2876,7 @@ table.data-table {
                   <option>Onco Surgery</option>
                 </optgroup>
                 <optgroup label="Medical / Procedural">
-                  <option>Cardiology</option>
-                  <option>Interventional Cardiology</option>
-                  <option>Interventional Radiology</option>
-                  <option>Radiology</option>
                   <option>Pulmonology</option>
-                  <option>Gastroenterology</option>
-                  <option>Interventional Neurology</option>
                   <option>Neurology</option>
                   <option>Chronic Pain</option>
                   <option>Medical Oncology</option>
@@ -2917,31 +2914,18 @@ table.data-table {
                 </optgroup>
                 <optgroup label="Obstetrics">
                   <option>OB 1</option><option>OB 2</option>
-                  <option>Labour Room</option>
                 </optgroup>
-                <optgroup label="Intensive Care">
-                  <option>MICU</option><option>SICU</option><option>CCU</option>
-                  <option>PICU</option><option>NICU</option>
-                </optgroup>
-                <optgroup label="Diagnostics &amp; Procedures">
-                  <option>MRI</option><option>MRI + BERA</option>
-                  <option>CT</option><option>Cath Lab</option>
-                  <option>Bronchoscopy</option><option>Endoscopy</option>
-                  <option>IVF OT</option>
-                </optgroup>
-                <optgroup label="Other Clinical Areas">
+                <optgroup label="Other">
                   <option>Preoperative Bay / PACU</option>
-                  <option>ER</option>
-                  <option>Ward</option>
-                  <option>Other</option>
                 </optgroup>
               </select>
-              <button type="button" class="nf-link" data-go-nora>Cath lab, MRI, labour epidural, IVF OT or other work outside the theatres? Use the NORA tab</button>
+              <button type="button" class="nf-link" data-go-nora>MRI, CT, cath lab, bronchoscopy, endoscopy, labour room, IVF OT, ICU, ER or ward? Use the NORA tab</button>
             </div>
 
             <div class="field">
               <label class="field-label">Procedure <span class="opt">(optional)</span></label>
               <input type="text" class="input" id="f_procedure" placeholder="e.g. Lap cholecystectomy" maxlength="120" />
+              <div class="nf-ask hidden" id="noraAskProc" role="status"></div>
             </div>
 
             <!-- v3: Patient came from -->
@@ -3084,6 +3068,7 @@ table.data-table {
                 <button type="button" class="pill" data-val="Local+Monitoring">Local+Monitoring</button>
                 <button type="button" class="pill" data-val="Awake">Awake</button>
               </div>
+              <div class="nf-ask hidden" id="noraAskType" role="status"></div>
             </div>
 
             <!-- GA sub-technique (shows only when GA selected) -->
@@ -6106,6 +6091,24 @@ const PLAN_WHY = ['Patient moving / not tolerating', 'Airway or breathing proble
 const labMix = c => [c.noraLA && c.noraLA !== 'None' ? c.noraLA + ' ' + c.noraLAConc + '%' : '', c.noraOpioid && c.noraOpioid !== 'None' ? c.noraOpioid.toLowerCase() + (c.noraOpioidConc ? ' ' + c.noraOpioidConc + ' mcg/mL' : c.noraOpioidDose ? ' ' + c.noraOpioidDose + ' mcg' : '') : ''].filter(Boolean).join(' + ');
 // How it ended, counting a resite
 const labEnd = c => { const x = c.noraResited === 'Yes' ? c.noraResiteResult : c.noraWorked; return x === 'Worked well' ? (c.noraResited === 'Yes' ? 'Worked after resiting' : 'Worked first time') : x === 'Partly' ? 'Only partly worked' : x ? 'Did not work' : ''; };
+// v5.4: specialties offered only on the NORA form (the OT Case list no longer has them)
+const NORA_SPECIALTIES = ['Cardiology', 'Interventional Cardiology', 'Interventional Radiology', 'Radiology', 'Gastroenterology', 'Interventional Neurology'];
+// v5.4: on the OT Case form, a reminder when the entry looks like NORA work. It never stops a save.
+const NORA_LABOUR = /labou?r\s*(epidural|analges)|epidural.*labou?r/i;   // as in noraSite()
+function noraAsk() {
+  const proc = document.getElementById('f_procedure').value, loc = document.getElementById('f_location').value;
+  const ask = (id, site, text) => {
+    const x = document.getElementById(id), was = x.dataset.site || '';
+    x.classList.toggle('hidden', !site);
+    if (site === was) return;
+    x.dataset.site = site;
+    x.innerHTML = site ? `${text} <button type="button" class="nf-link" data-nora-site="${site}">Open the ${NORA[site].name} form</button>` : '';
+  };
+  const byName = NORA_LABOUR.test(proc) ? 'labour' : NORA_OVUM.test(proc) ? 'ivf' : '';
+  ask('noraAskProc', byName, byName === 'ivf' ? 'Ovum retrieval belongs on the NORA form, under IVF OT, even when it is done in a theatre.' : 'Labour analgesia belongs on the NORA form.');
+  const surgery = /caesar|cesar|\blscs\b|\bc.?section/i.test(proc);
+  ask('noraAskType', !byName && !surgery && /^OB \d/.test(loc) && getGroupValue('atype') === 'Epidural' ? 'labour' : '', 'Is this labour analgesia? If so, please use the NORA form.');
+}
 const NF = (() => {
   const TECH = [['Sedation/MAC', 'Sedation / MAC'], ['GA', 'GA'], ['Spinal', 'Spinal'], ['Epidural', 'Epidural'], ['CSE', 'CSE'], ['Block', 'Nerve block'], ['Local+Monitoring', 'Monitoring only']];
   const AIRWAYS = ['Own airway', 'Face mask', 'Supraglottic airway (LMA)', 'Endotracheal tube', 'Tracheostomy'];
@@ -6135,7 +6138,7 @@ const NF = (() => {
   const press = (g, v) => document.querySelectorAll(`#noraForm [data-ng="${g}"] button`).forEach(b => { const on = b.dataset.v === v; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
 
   function build() {
-    const specs = [...new Set([...document.querySelectorAll('#f_specialty option')].map(o => o.value).filter(v => v && v !== 'Other'))].sort();
+    const specs = [...new Set([...document.querySelectorAll('#f_specialty option')].map(o => o.value).filter(v => v && v !== 'Other').concat(NORA_SPECIALTIES))].sort();
     $('noraForm').innerHTML = `
       <div class="nf-sites" role="group" aria-label="Where was this case?">${Object.keys(NORA).map(k => `<button type="button" data-site="${k}" aria-pressed="false" style="--nc:${NORA[k].col};--nb:${NORA[k].bg}"><span aria-hidden="true">${NORA[k].icon}</span>${NORA[k].name}</button>`).join('')}</div>
       <div class="nf-pick" id="nfPick">Tap the site to start.</div>
@@ -6313,7 +6316,7 @@ const NF = (() => {
       noraWorked: worked, noraProblem: /Partly|not/.test(worked) ? ticked('prob') : [], noraResited: sp ? '' : val('resite'), noraResiteResult: resited ? val('resiteOk') : '',
       noraLA: la, noraLAConc: laC, noraOpioid: op, noraOpioidConc: opC, noraOpioidDose: opD, noraSolution: sp ? '' : val('base'), noraMode: sp || !lab ? [] : ticked('mode'), noraPump: sp ? '' : val('pump'),
       noraPlanChange: plan, noraPlanReason: plan && plan !== 'No' ? val('planWhy') : '',
-      registryVersion: 'v5.3', createdAt: new Date().toISOString()
+      registryVersion: 'v5.4', createdAt: new Date().toISOString()
     } };
   }
 
@@ -6377,6 +6380,16 @@ const NF = (() => {
     ['n_date', 'n_tin', 'n_tout', 'n_tunknown'].forEach(id => ['input', 'change'].forEach(x => $(id).addEventListener(x, () => ttSync('n_'))));
     f.addEventListener('submit', save);
     document.querySelectorAll('[data-go-nora]').forEach(b => b.addEventListener('click', () => setView('nora')));
+    // v5.4
+    const ot = $('view-entry');
+    ['input', 'change', 'click'].forEach(x => ot.addEventListener(x, () => setTimeout(noraAsk, 0)));
+    ot.addEventListener('click', ev => {
+      const b = ev.target.closest('[data-nora-site]');
+      if (!b) return;
+      setView('nora');
+      if (site !== b.dataset.noraSite) pick(b.dataset.noraSite);
+      window.scrollTo(0, 0);
+    });
   }
   const sync2 = ev => { if (site && ev.target.matches('[data-nc]')) sync(); };
   return { init, open: () => fill(false) };
@@ -6621,7 +6634,7 @@ async function submitCase(e) {
     // v5.0
     patientInitials: initials, theatreTimes: tt.text, hba1c: a1c.value, hba1cNotDone: a1c.notDone ? 'Yes' : '',
     ...ci.fields,   // v5.1
-    registryVersion: 'v5.3',
+    registryVersion: 'v5.4',
     createdAt: new Date().toISOString()
   };
 
@@ -6728,6 +6741,7 @@ function resetForm() {
   document.querySelectorAll('.accordion').forEach(a => a.classList.remove('open'));
   document.querySelector('[data-section="basics"]').classList.add('open');
   CI.reset('f');   // v5.1
+  noraAsk();   // v5.4
 }
 
 function showToast(msg, isError = false) {
@@ -9940,7 +9954,7 @@ async function ktSubmitFollowup(e) {
     complications: Array.from(document.querySelectorAll('[data-cat="fu_ev"]:checked')).map(x => x.value),
     notes: document.getElementById('fu_notes').value.trim(),
     enteredBy: currentUser ? currentUser.name : '',
-    registryVersion: 'v5.3'
+    registryVersion: 'v5.4'
   };
   const btn = document.getElementById('fu_saveBtn');
   btn.disabled = true;
