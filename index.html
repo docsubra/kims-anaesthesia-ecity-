@@ -2735,7 +2735,7 @@ table.data-table {
     <div class="login-logo">⚕</div>
     <div class="login-hospital">KIMS Hospital · Electronic City</div>
     <h1>Anaesthesia Department</h1>
-    <p class="sub">Case Registry &amp; Statistics <span style="opacity:0.6;">· v5.4</span></p>
+    <p class="sub">Case Registry &amp; Statistics <span style="opacity:0.6;">· v5.5</span></p>
     <label for="doctorSelect">Select your name</label>
     <select id="doctorSelect">
       <option value="">-- Choose doctor --</option>
@@ -2770,7 +2770,7 @@ table.data-table {
         <span class="nav-brand-icon">⚕</span>
         <div class="nav-brand-text">
           <span class="nav-brand-hospital">KIMS Ecity</span>
-          <span class="nav-brand-name">Anaesthesia Registry <span style="opacity:0.55;font-weight:400;">v5.4</span></span>
+          <span class="nav-brand-name">Anaesthesia Registry <span style="opacity:0.55;font-weight:400;">v5.5</span></span>
         </div>
       </div>
       <button class="nav-btn" data-view="entry">✎ <span class="lbl-long">OT Case</span></button>
@@ -4916,8 +4916,37 @@ function getPendingQueue() {
 function setPendingQueue(arr) {
   try { localStorage.setItem(PENDING_KEY, JSON.stringify(arr)); } catch {}
 }
+// Unsent Outside OT calls. Both centres' pages share one browser store, so each centre keeps its own names.
+const OC_PENDING_KEY = 'kims_ecity_oncall_pending', OC_CACHE_KEY = 'kims_ecity_oncall_cache';
+// Calls saved by older versions wait under a name both centres used. Take only this centre's; leave the rest for the other page.
+const ocAsked = new Set();
+function adoptOldCalls() {
+  try {
+    localStorage.removeItem('kims_oncall_cache');
+    const old = JSON.parse(localStorage.getItem('kims_oncall_pending') || '[]');
+    if (!old.length) return;
+    const names = DOCTORS.concat(FORMER_DOCTORS).map(d => d.name), leave = [], take = [];
+    old.forEach(e => {
+      let here = names.includes(e.doctor);
+      if (here && e.doctor === 'Dr Subramanyam Mahankali') {   // works at both centres, so ask once
+        here = false;
+        if (currentUser && currentUser.name === e.doctor && !ocAsked.has(e.id)) {
+          ocAsked.add(e.id);
+          here = confirm('An Outside OT call is waiting to be sent: ' + [e.date, e.callTime, e.location, e.specificActivity].filter(Boolean).join(', ') + '.\n\nWas this call at Electronic City? Press OK for yes. Press Cancel to keep it waiting for the other centre.');
+        }
+      }
+      (here ? take : leave).push(e);
+    });
+    if (!take.length) return;
+    const mine = JSON.parse(localStorage.getItem(OC_PENDING_KEY) || '[]');
+    take.forEach(e => { if (!mine.some(x => x.id === e.id)) mine.push(e); });
+    localStorage.setItem(OC_PENDING_KEY, JSON.stringify(mine));
+    if (leave.length) localStorage.setItem('kims_oncall_pending', JSON.stringify(leave)); else localStorage.removeItem('kims_oncall_pending');
+  } catch (err) { console.warn('Older unsent calls could not be read:', err); }
+}
 async function flushPendingQueue() {
   if (!isConfigured()) return;
+  adoptOldCalls();
   const pending = getPendingQueue();
   if (pending.length > 0) {
     const remaining = [];
@@ -4930,13 +4959,13 @@ async function flushPendingQueue() {
     }
   }
   // v4: flush on-call pending queue
-  const ocPending = JSON.parse(localStorage.getItem('kims_oncall_pending') || '[]');
+  const ocPending = JSON.parse(localStorage.getItem(OC_PENDING_KEY) || '[]');
   if (ocPending.length > 0) {
     const remaining = [];
     for (const e of ocPending) {
       try { await apiAddOnCall(e); } catch { remaining.push(e); }
     }
-    localStorage.setItem('kims_oncall_pending', JSON.stringify(remaining));
+    localStorage.setItem(OC_PENDING_KEY, JSON.stringify(remaining));
     if (ocPending.length > remaining.length) {
       showToast(`Synced ${ocPending.length - remaining.length} pending Outside OT entry(s) ✓`);
     }
@@ -5031,7 +5060,7 @@ function loginShowStep(step) {
 // Copies of case data kept on this device. Entries still waiting to be sent are never touched.
 function clearCachedData() {
   deptSummary = null;
-  [LOCAL_KEY, 'kims_oncall_cache', KT_FU_CACHE_KEY, SUMMARY_KEY].forEach(k => { try { localStorage.removeItem(k); } catch {} });
+  [LOCAL_KEY, OC_CACHE_KEY, KT_FU_CACHE_KEY, SUMMARY_KEY].forEach(k => { try { localStorage.removeItem(k); } catch {} });
 }
 const SESSION_KEY = 'kims_ecity_session';
 function readSession() {
@@ -6316,7 +6345,7 @@ const NF = (() => {
       noraWorked: worked, noraProblem: /Partly|not/.test(worked) ? ticked('prob') : [], noraResited: sp ? '' : val('resite'), noraResiteResult: resited ? val('resiteOk') : '',
       noraLA: la, noraLAConc: laC, noraOpioid: op, noraOpioidConc: opC, noraOpioidDose: opD, noraSolution: sp ? '' : val('base'), noraMode: sp || !lab ? [] : ticked('mode'), noraPump: sp ? '' : val('pump'),
       noraPlanChange: plan, noraPlanReason: plan && plan !== 'No' ? val('planWhy') : '',
-      registryVersion: 'v5.4', createdAt: new Date().toISOString()
+      registryVersion: 'v5.5', createdAt: new Date().toISOString()
     } };
   }
 
@@ -6634,7 +6663,7 @@ async function submitCase(e) {
     // v5.0
     patientInitials: initials, theatreTimes: tt.text, hba1c: a1c.value, hba1cNotDone: a1c.notDone ? 'Yes' : '',
     ...ci.fields,   // v5.1
-    registryVersion: 'v5.4',
+    registryVersion: 'v5.5',
     createdAt: new Date().toISOString()
   };
 
@@ -7305,18 +7334,18 @@ async function submitOnCall(e) {
       setTimeout(() => saveBtn.classList.remove('saved'), 600);
     } else {
       // Queue locally if offline / unconfigured
-      const pending = JSON.parse(localStorage.getItem('kims_oncall_pending') || '[]');
+      const pending = JSON.parse(localStorage.getItem(OC_PENDING_KEY) || '[]');
       pending.push(entry);
-      localStorage.setItem('kims_oncall_pending', JSON.stringify(pending));
+      localStorage.setItem(OC_PENDING_KEY, JSON.stringify(pending));
       allOnCallEntries.unshift(entry);
       showToast('Saved locally (will sync later)', 'warn');
     }
     resetOnCallForm();
   } catch (err) {
     console.error(err);
-    const pending = JSON.parse(localStorage.getItem('kims_oncall_pending') || '[]');
+    const pending = JSON.parse(localStorage.getItem(OC_PENDING_KEY) || '[]');
     pending.push(entry);
-    localStorage.setItem('kims_oncall_pending', JSON.stringify(pending));
+    localStorage.setItem(OC_PENDING_KEY, JSON.stringify(pending));
     allOnCallEntries.unshift(entry);
     showToast('Saved locally (server unreachable)', 'warn');
     resetOnCallForm();
@@ -7344,13 +7373,14 @@ function resetOnCallForm() {
 
 // --- Load all on-call entries from sheet ---
 async function loadAllOnCall() {
+  adoptOldCalls();
   // Load from local first
-  const cached = localStorage.getItem('kims_oncall_cache');
+  const cached = localStorage.getItem(OC_CACHE_KEY);
   if (cached) {
     try { allOnCallEntries = JSON.parse(cached); } catch { allOnCallEntries = []; }
   }
   // Local pending
-  const pending = JSON.parse(localStorage.getItem('kims_oncall_pending') || '[]');
+  const pending = JSON.parse(localStorage.getItem(OC_PENDING_KEY) || '[]');
 
   if (isConfigured()) {
     try {
@@ -7363,7 +7393,7 @@ async function loadAllOnCall() {
       pending.forEach(p => {
         if (!allOnCallEntries.some(x => x.id === p.id)) allOnCallEntries.push(p);
       });
-      localStorage.setItem('kims_oncall_cache', JSON.stringify(allOnCallEntries));
+      localStorage.setItem(OC_CACHE_KEY, JSON.stringify(allOnCallEntries));
     } catch (err) {
       console.warn('On-call load fallback to cache:', err);
     }
@@ -9954,7 +9984,7 @@ async function ktSubmitFollowup(e) {
     complications: Array.from(document.querySelectorAll('[data-cat="fu_ev"]:checked')).map(x => x.value),
     notes: document.getElementById('fu_notes').value.trim(),
     enteredBy: currentUser ? currentUser.name : '',
-    registryVersion: 'v5.4'
+    registryVersion: 'v5.5'
   };
   const btn = document.getElementById('fu_saveBtn');
   btn.disabled = true;
