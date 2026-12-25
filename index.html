@@ -2644,6 +2644,10 @@ table.data-table {
   .au-bar { order: 1; } .au-figs { order: 2; } .au-st { order: 3; } .au-row .chart-more, .au-all { order: 4; } .cl-box { order: 5; }
 }
 @media print { .au-all, .md-periods { display: none !important; } }
+/* v5.3: department view for everyone (from MDP v9.15) */
+.md-now { background: linear-gradient(135deg, #FFF4DC 0%, #FBE9EC 100%); border: 1px solid #F0DDC0; border-radius: var(--radius-lg); padding: 16px; margin-bottom: 18px; }
+.md-now .md-figs4 { margin: 10px 0; }
+.md-now .md-note { color: #4A3B2A; }
 /* v5.2: personal mini dashboard (My Cases page) */
 .md-periods { display: flex; gap: 6px; margin-bottom: 12px; }
 .md-periods button { flex: 1; max-width: 150px; min-height: 40px; border-radius: 999px; border: 1px solid var(--border); background: #fff; color: var(--navy);
@@ -2728,7 +2732,7 @@ table.data-table {
     <div class="login-logo">⚕</div>
     <div class="login-hospital">KIMS Hospital · Electronic City</div>
     <h1>Anaesthesia Department</h1>
-    <p class="sub">Case Registry &amp; Statistics <span style="opacity:0.6;">· v5.2</span></p>
+    <p class="sub">Case Registry &amp; Statistics <span style="opacity:0.6;">· v5.3</span></p>
     <label for="doctorSelect">Select your name</label>
     <select id="doctorSelect">
       <option value="">-- Choose doctor --</option>
@@ -2763,7 +2767,7 @@ table.data-table {
         <span class="nav-brand-icon">⚕</span>
         <div class="nav-brand-text">
           <span class="nav-brand-hospital">KIMS Ecity</span>
-          <span class="nav-brand-name">Anaesthesia Registry <span style="opacity:0.55;font-weight:400;">v5.2</span></span>
+          <span class="nav-brand-name">Anaesthesia Registry <span style="opacity:0.55;font-weight:400;">v5.3</span></span>
         </div>
       </div>
       <button class="nav-btn" data-view="entry">✎ <span class="lbl-long">OT Case</span></button>
@@ -6309,7 +6313,7 @@ const NF = (() => {
       noraWorked: worked, noraProblem: /Partly|not/.test(worked) ? ticked('prob') : [], noraResited: sp ? '' : val('resite'), noraResiteResult: resited ? val('resiteOk') : '',
       noraLA: la, noraLAConc: laC, noraOpioid: op, noraOpioidConc: opC, noraOpioidDose: opD, noraSolution: sp ? '' : val('base'), noraMode: sp || !lab ? [] : ticked('mode'), noraPump: sp ? '' : val('pump'),
       noraPlanChange: plan, noraPlanReason: plan && plan !== 'No' ? val('planWhy') : '',
-      registryVersion: 'v5.2', createdAt: new Date().toISOString()
+      registryVersion: 'v5.3', createdAt: new Date().toISOString()
     } };
   }
 
@@ -6617,7 +6621,7 @@ async function submitCase(e) {
     // v5.0
     patientInitials: initials, theatreTimes: tt.text, hba1c: a1c.value, hba1cNotDone: a1c.notDone ? 'Yes' : '',
     ...ci.fields,   // v5.1
-    registryVersion: 'v5.2',
+    registryVersion: 'v5.3',
     createdAt: new Date().toISOString()
   };
 
@@ -9936,7 +9940,7 @@ async function ktSubmitFollowup(e) {
     complications: Array.from(document.querySelectorAll('[data-cat="fu_ev"]:checked')).map(x => x.value),
     notes: document.getElementById('fu_notes').value.trim(),
     enteredBy: currentUser ? currentUser.name : '',
-    registryVersion: 'v5.2'
+    registryVersion: 'v5.3'
   };
   const btn = document.getElementById('fu_saveBtn');
   btn.disabled = true;
@@ -11153,6 +11157,17 @@ const D2 = (() => {
      The department figure is all cases in the same period; no colleague is named.
      Complications are deliberately not shown here. */
   let minePeriod = '3m';
+  // v5.3: [counts in, was met]. Same definitions as authMore_() in Auth.gs: change both together
+  const RATES = {
+    nora: [() => true, c => !!noraSite(c)], lab: [c => !!c.noraWorked, c => labEnd(c) === 'Worked first time'],
+    resite: [c => !!c.noraResited, c => c.noraResited === 'Yes'], toGA: [c => !!c.noraPlanChange, c => c.noraPlanChange === 'Sedation to GA'],
+    ooh: [c => !!ttSpan(c), c => ttCallIsOoh({ date: c.date, callTime: c.theatreTimes })],
+    hb: [hbAsked, c => c.preOpHb != null], a1c: [c => a1cAsked(c) && c.electiveEmergency === 'Elective', c => c.hba1c != null],
+    bis: [c => isGa(c) && depthAsked(c) && /TIVA/.test(gaTech(c)), hasDepth], comp: [isV44, c => comps(c).length > 0]
+  };
+  const fillOf = c => { if (!isV44(c) || c.noraSite) return null;
+    const v = [!!c.procedure, !!c.asaGrade, !!c.postopDispo]; if (gaOnly(c)) v.push(!!gaTech(c)); if (nerveBlocks(c).length) v.push(!!c.blockGuidance);
+    return [v.filter(Boolean).length, v.length]; };
   function mine() {
     const host = document.getElementById('myDash');
     if (!host || !currentUser) return;
@@ -11232,11 +11247,33 @@ const D2 = (() => {
     const figs = [['Cases', num(T)], ['Theatre hours', num(Math.round(dep.min / 60))], ['Emergencies', dep.emerOf ? pc(dep.emer, dep.emerOf) + '%' : '—'],
       ['Outside-OT calls', num(dep.calls)], ['Robotic', num(dep.robotic)], ['Kidney transplants', num((allCases || []).filter(c => inP(c) && ktIsImplant(c)).length)]];
     const parts = [['GA', 'GA', C.wine], ['Spinal / epidural', 'Spinal / epidural', C.gold], ['Nerve block', 'Nerve block', C.blue], ['Sedation / MAC', 'Sedation / MAC', C.green], ['Other', 'Other', '#78909C']].filter(p => dt[p[0]]);
+    // v5.3: my figures beside the department's. The server leaves out any percentage with fewer than 10 cases behind it
+    const newest = Object.keys(deptSummary || {}).sort().pop(), got = newest && deptSummary[newest].more, more = got && got.asOf === ms[2].key ? got : null, D = more && more[minePeriod];
+    const beside = (key, label, goal) => { const own = key === 'fill', all = own ? f.filter(c => c.doctor === me) : f, r = RATES[key], g = own ? all.map(fillOf).filter(Boolean) : all.filter(r[0]);
+      const x = own ? g.reduce((t, y) => t + y[0], 0) : g.filter(r[1]).length, y = own ? g.reduce((t, z) => t + z[1], 0) : g.length, ok = g.length >= 10, d = D.rates[key], p = pc(x, y), dp = d ? pc(d[0], d[1]) : null;
+      return `<div class="md-row"><div class="md-top"><span>${label}</span><b>${ok ? p + '%' : g.length ? num(x) + ' of ' + num(y) : '—'}</b></div>
+        <div class="md-bar"><i style="width:${ok ? p : 0}%"></i>${d ? `<u style="left:${dp}%"></u>` : ''}</div>
+        <div class="md-dept">${ok ? 'Me: ' + num(x) + ' of ' + num(y) : g.length ? 'Me: too few for a percentage' : 'Me: none yet'} · ${d ? 'department ' + dp + '%' : 'department: too few yet'}${goal ? ' · goal ' + goal + '%' : ''}</div></div>`; };
+    const sites = D ? Object.keys(NORA).filter(k => D.sites[k]) : [], critTxt = v => v === 'few' ? 'under 5' : num(v), cr = D && D.rates.comp;
+    const moreHtml = !D ? '' : `${sites.length ? `<div class="md-sub">NORA by site, including outside-OT calls</div><div class="md-key">${sites.map(k => `<span><span aria-hidden="true">${NORA[k].icon}</span> ${NORA[k].name} <b>${num(D.sites[k])}</b></span>`).join('')}</div>` : ''}
+      <div class="md-sub">Safety</div><div class="md-key"><span>Critically ill patients <b>${critTxt(D.crit)}</b> (mine ${num(f.filter(isCrit).length)}), recorded since v5.1</span>${cr ? `<span>Cases with a complication recorded <b>${(cr[0] / cr[1] * 100).toFixed(1)}%</b> (whole department only)</span>` : ''}</div>
+      <div class="md-sub">Me and the department</div><div class="md-note">The dark line is the department. Case mix differs, so this is for learning, not for ranking anyone. Percentages need 10 cases.</div>
+      <div class="md-grid md-three" id="mdBeside" style="margin:10px 0 0;">
+        ${card('NORA and labour analgesia', 'Primary or assisting anaesthetist', beside('nora', 'NORA, share of cases') + beside('lab', 'Labour analgesia worked first time') + beside('resite', 'Labour analgesia resited') + beside('toGA', 'NORA: sedation changed to GA'), '#6A3FA0')}
+        ${card('Audit goals', 'Goals are proposals', beside('hb', 'Pre-op Hb recorded', 95) + beside('a1c', 'HbA1c recorded, elective diabetic patients', 90) + beside('bis', 'BIS or Entropy during TIVA', 90), '#00796B')}
+        ${card('Hours and records', 'Cases with wheel-in and wheel-out times; my own entries', beside('ooh', 'Cases started out of hours') + beside('fill', 'Key details filled in'), '#B45309')}
+      </div>`;
+    // This month in our department: always the current month, whatever period is chosen
+    const nowM = (deptSummary || {})[ms[2].key], ever1 = Object.values(deptSummary || {}).reduce((t, x) => t + (x.n || 0), 0), goalN = (Math.floor(ever1 / 500) + 1) * 500, M1 = more && more['1m'];
+    const nowHtml = !ever1 ? '' : `<section class="md-now" id="mdNow"><h2 class="md-sec">✨ This month in our department</h2><div class="md-figs md-figs4">${[['Cases', num(nowM ? nowM.n : 0)],
+      ['Theatre hours', num(Math.round((nowM ? nowM.min : 0) / 60))], M1 ? ['NORA, all sites', num(Object.values(M1.sites).reduce((x, y) => x + y, 0))] : ['Outside-OT calls', num(nowM ? nowM.calls : 0)],
+      M1 ? ['Critically ill', critTxt(M1.crit)] : ['Emergencies', num(nowM ? nowM.emer : 0)]].map(([l, v]) => `<div><b>${v}</b>${l}</div>`).join('')}</div>
+      <div class="md-note"><b>${num(ever1)}</b> cases recorded by all of us so far. Only ${num(goalN - ever1)} more to reach ${num(goalN)}. Thank you!</div></section>`;
     const depHtml = !T ? '' : `<section class="md-dep"><h2 class="md-sec">🏥 Our department</h2><div class="md-note">Everyone’s work together, same period</div>
       <div class="md-figs">${figs.map(([l, v]) => `<div><b>${v}</b>${l}</div>`).join('')}</div>
       ${tN ? `<div class="md-sub">Main technique</div><div class="md-strip" aria-hidden="true">${parts.map(p => `<span style="flex:${dt[p[0]]} 0 0;background:${p[2]}"></span>`).join('')}</div>
       <div class="md-key">${parts.map(p => `<span><i style="background:${p[2]}"></i>${p[1]} <b>${pc(dt[p[0]], tN) || '<1'}%</b></span>`).join('')}</div>
-      <div class="md-sub">Busiest specialties</div><div class="md-key">${rank(dep.spec).slice(0, 3).map(([l, v]) => `<span>${escapeHtml(SHORT[l] || l)} <b>${num(v)}</b></span>`).join('')}</div>` : ''}</section>`;
+      <div class="md-sub">Busiest specialties</div><div class="md-key">${rank(dep.spec).slice(0, 3).map(([l, v]) => `<span>${escapeHtml(SHORT[l] || l)} <b>${num(v)}</b></span>`).join('')}</div>` : ''}${moreHtml}</section>`;
     // my outside-OT work. Entries are logged under the name of the person who took the call
     const allCalls = (allOnCallEntries || []).filter(e => e.doctor === me);
     const cnt = (k, order) => { const m = {}; calls.forEach(e => { const v = e[k] || 'Not recorded'; m[v] = (m[v] || 0) + 1; });
@@ -11295,6 +11332,7 @@ const D2 = (() => {
     const names = { '1m': 'This month', '3m': '3 months', all: 'All' };
     const span = { '1m': 'This month to date', '3m': 'Since 1 ' + ms[0].label.replace(/ (\d\d)$/, ' 20$1'), all: 'All registry cases' }[minePeriod];
     host.innerHTML = `<div class="md-hero"><h1>Welcome, ${escapeHtml(me)}</h1><p>${ever.length ? `You have been part of <b>${num(everMine.length)}</b> recorded cases${allCalls.length ? ` and logged <b>${num(allCalls.length)}</b> outside-OT ${allCalls.length === 1 ? 'call' : 'calls'}` : ''} since ${escapeHtml(formatDate(ever[0]))}.` : 'Your cases will appear here as you enter them.'}</p></div>
+      ${nowHtml}
       <div class="md-periods" role="group" aria-label="Period">${Object.keys(names).map(k => `<button type="button" data-p="${k}" aria-pressed="${k === minePeriod}">${names[k]}</button>`).join('')}</div>
       <div class="md-note">${escapeHtml(span)} · includes cases as primary or assisting anaesthetist</div>
       <div class="md-tiles">${tiles.map(([l, v, s], i) => `<div class="stat-card"><span class="md-ico" aria-hidden="true">${icons[i]}</span><div class="stat-label">${l}</div><div class="stat-value">${v}</div><div class="stat-sub">${s}</div></div>`).join('')}</div>
@@ -11325,7 +11363,7 @@ const D2 = (() => {
     host.querySelectorAll('[data-p]').forEach(b => b.addEventListener('click', () => { minePeriod = b.dataset.p; mine(); host.querySelector(`[data-p="${minePeriod}"]`).focus(); }));
   }
 
-  return { render, cards, completeness, checks, openAll, mine, SECTIONS };
+  return { render, cards, completeness, checks, openAll, mine, SECTIONS, RATES, fillOf };
 })();
 
 function renderCharts() { D2.render(); renderQiCharts(); }
