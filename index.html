@@ -2655,6 +2655,25 @@ table.data-table {
 /* v5.3: department view for everyone (from MDP v9.15) */
 .md-now { background: linear-gradient(135deg, #FFF4DC 0%, #FBE9EC 100%); border: 1px solid #F0DDC0; border-radius: var(--radius-lg); padding: 16px; margin-bottom: 18px; }
 .md-now .md-figs4 { margin: 10px 0; }
+/* v5.6: my entries, last 24 hours */
+.saved-box { position: fixed; z-index: 900; top: 66px; left: 50%; transform: translateX(-50%); width: min(560px, calc(100vw - 24px)); display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-radius: 14px; background: #1B6E3A; color: #fff; box-shadow: 0 10px 30px rgba(10,35,66,0.28); }
+.saved-box.wait { background: #8A5200; }
+.saved-box.hidden { display: none; }
+.saved-box > div { flex: 1; min-width: 0; font-size: 15px; overflow-wrap: anywhere; }
+.saved-box small { display: block; font-size: 12.5px; margin-top: 2px; }
+.saved-box button { min-height: 44px; min-width: 40px; border: 1px solid rgba(255,255,255,0.6); border-radius: 10px; background: transparent; color: #fff; font: inherit; font-size: 13.5px; font-weight: 600; padding: 0 10px; cursor: pointer; }
+.saved-box button[data-close] { border: 0; padding: 0; }
+.md-new { background: #fff; border: 1px solid var(--border); border-left: 5px solid #00897B; border-radius: var(--radius-lg); padding: 14px 16px; margin-bottom: 18px; box-shadow: var(--shadow-sm); }
+.md-new-h { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 4px; }
+.md-new-n { background: #E0F2F1; color: #00695C; border-radius: 999px; padding: 1px 10px; font-size: 14px; }
+.md-new-row { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 48px; padding: 9px 0; background: none; border: 0; border-top: 1px solid var(--border); font: inherit; text-align: left; color: var(--text); cursor: pointer; }
+.md-new-t { flex: 0 0 68px; font-size: 12px; color: var(--text-muted); }
+.md-new-b { flex: 1; min-width: 0; font-size: 13.5px; overflow-wrap: anywhere; }
+.md-new-b small { display: block; font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+.md-new-s { flex: none; font-size: 12px; font-weight: 600; color: #2E7D32; }
+.md-new-s.wait { color: #A35F00; max-width: 84px; }
+.md-new .md-note { margin: 8px 0 0; }
+.md-new .md-new-w { color: #A35F00; font-weight: 600; }
 .md-now .md-note { color: #4A3B2A; }
 /* v5.2: personal mini dashboard (My Cases page) */
 .md-periods { display: flex; gap: 6px; margin-bottom: 12px; }
@@ -2740,7 +2759,7 @@ table.data-table {
     <div class="login-logo">⚕</div>
     <div class="login-hospital">KIMS Hospital · Electronic City</div>
     <h1>Anaesthesia Department</h1>
-    <p class="sub">Case Registry &amp; Statistics <span style="opacity:0.6;">· v5.5</span></p>
+    <p class="sub">Case Registry &amp; Statistics <span style="opacity:0.6;">· v5.6</span></p>
     <label for="doctorSelect">Select your name</label>
     <select id="doctorSelect">
       <option value="">-- Choose doctor --</option>
@@ -2775,7 +2794,7 @@ table.data-table {
         <span class="nav-brand-icon">⚕</span>
         <div class="nav-brand-text">
           <span class="nav-brand-hospital">KIMS Ecity</span>
-          <span class="nav-brand-name">Anaesthesia Registry <span style="opacity:0.55;font-weight:400;">v5.5</span></span>
+          <span class="nav-brand-name">Anaesthesia Registry <span style="opacity:0.55;font-weight:400;">v5.6</span></span>
         </div>
       </div>
       <button class="nav-btn" data-view="entry">✎ <span class="lbl-long">OT Case</span></button>
@@ -4257,6 +4276,7 @@ table.data-table {
         <span class="dash-welcome-stat"><strong id="dws_month">0</strong> this month</span>
         <span class="dash-welcome-stat"><strong id="dws_doctors">0</strong> active doctors</span>
       </div>
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:10px;"><button type="button" class="chart-more" id="last24Sync">↻ Update</button><span id="last24At" role="status" style="font-size:12.5px;"></span></div>
     </div>
 
     <!-- v5 Ecity: 24-hour shift summary -->
@@ -4500,6 +4520,7 @@ table.data-table {
   </div>
 </div>
 
+<div id="savedBox" class="saved-box hidden" role="status" aria-live="polite"></div>
 <div class="toast" id="toast">Case saved ✓</div>
 
 <script>
@@ -4903,7 +4924,9 @@ async function apiGetCases() {
 }
 
 async function saveCaseToSheet(c) {
-  return await apiPost({ action: 'add', case: c });
+  addWaiting(PENDING_KEY, c); sending.add(c.id);   // v5.6: closing the page during a save no longer loses the case
+  try { const res = await apiPost({ action: 'add', case: c }); dropWaiting(PENDING_KEY, c.id); return res; }
+  finally { sending.delete(c.id); }
 }
 
 /* ============================================================
@@ -4919,8 +4942,105 @@ function getPendingQueue() {
   try { return JSON.parse(localStorage.getItem(PENDING_KEY) || '[]'); } catch { return []; }
 }
 function setPendingQueue(arr) {
-  try { localStorage.setItem(PENDING_KEY, JSON.stringify(arr)); } catch {}
+  try { localStorage.setItem(PENDING_KEY, JSON.stringify(arr)); }
+  catch { try { localStorage.removeItem(LOCAL_KEY); localStorage.setItem(PENDING_KEY, JSON.stringify(arr)); } catch {} }   // v5.6: an unsent entry matters more than the cached copy
 }
+// v5.6: a new entry shows at once, in its place in the list, and a load already under way cannot drop it
+let justSaved = [], dataState = 'loading', lastSync = 0, syncing = null;   // dataState: loading | ok | offline
+const savedSince = (kind, t) => justSaved.filter(x => x.kind === kind && x.t >= t).map(x => x.r);
+const newestFirst = (a, b) => (b.date || '').localeCompare(a.date || '') || (b.createdAt || '').localeCompare(a.createdAt || '');
+const onMyCases = () => currentUser && !document.getElementById('view-mycases').classList.contains('hidden');
+// Every entry is kept on this device before it is sent, and leaves the list only when the Sheet has it
+const sending = new Set(), NOT_KEPT = 'NOT SAVED: no connection, and this device has no storage left. Please keep the form open and press Save again.';
+function addWaiting(key, rec) {
+  const read = () => { try { return JSON.parse(localStorage.getItem(key) || '[]'); } catch { return []; } };
+  const list = JSON.stringify(read().filter(x => x.id !== rec.id).concat(rec));
+  try { localStorage.setItem(key, list); return true; }
+  catch { try { localStorage.removeItem(LOCAL_KEY); localStorage.setItem(key, list); return true; } catch { return false; } }
+}
+// After a load: an entry just saved must be in what the Sheet sent back. If it is not, it goes back on the waiting list
+function checkArrived(kind, key, list, started) {
+  justSaved.filter(x => x.kind === kind && !x.ok && x.t < started).forEach(x => { if (list.some(y => y.id === x.r.id)) x.ok = true; else if (!sending.has(x.r.id)) { x.ok = true; addWaiting(key, x.r); } });
+}
+// The department figures count a saved entry at once; the Sheet's own totals follow a few seconds later
+function countInDept(kind, r) {
+  const k = String(r.date || '').slice(0, 7);
+  if (!deptSummary || !/^\d{4}-\d\d$/.test(k)) return;
+  const m = deptSummary[k] || (deptSummary[k] = { n: 0, min: 0, emer: 0, emerOf: 0, calls: 0, robotic: 0, tech: {}, spec: {}, reg: [0, 0], tiva: [0, 0], bis: [0, 0] });
+  if (kind === 'call') { m.calls++; return; }
+  m.n++; m.min += Number(r.durationMin) || 0;
+  if (r.electiveEmergency) m.emerOf = (m.emerOf || 0) + 1;
+  if (r.electiveEmergency === 'Emergency') m.emer++;
+  if (r.surgicalApproach === 'Robotic') m.robotic++;
+}
+const closeWaitNote = () => { const b = document.getElementById('savedBox'); if (b.classList.contains('wait') && !getPendingQueue().length && !getWaitingCalls().length) b.classList.add('hidden'); };
+const isWaiting = id => getPendingQueue().concat(getWaitingCalls()).some(x => x.id === id);
+// A clear message that stays until it is closed, or the next entry is saved
+function showSaved(kind, r) {
+  const w = isWaiting(r.id), box = document.getElementById('savedBox'), what = kind === 'call' ? (r.specificActivity === 'Other' ? r.activityOther : r.specificActivity) : r.procedure || r.specialty;
+  box.className = 'saved-box' + (w ? ' wait' : '');
+  box.innerHTML = `<div><b>${w ? '⏳ Kept on this device, not yet in the Sheet' : '✓ Saved in the registry'}</b><small>${escapeHtml([what, r.location, formatDate(r.date)].filter(Boolean).join(' · '))}${w ? '. It will be sent when the connection returns. Please do not enter it again.' : ''}</small></div>
+    <button type="button" data-see="1">See it</button><button type="button" aria-label="Close" data-close="1">✕</button>`;
+  box.querySelector('[data-close]').onclick = () => box.classList.add('hidden');
+  box.querySelector('[data-see]').onclick = () => { box.classList.add('hidden'); setView('mycases'); };
+}
+function afterSave(kind, r) {
+  try { if (!isWaiting(r.id)) countInDept(kind, r); showSaved(kind, r); } catch (err) { console.error(err); }
+  // Read the Sheet back, so that the entry and the department figures come from the Sheet itself
+  if (!isWaiting(r.id)) (syncing || Promise.resolve()).then(() => syncNow());
+}
+function showNewCase(r) {
+  justSaved.push({ kind: 'case', r, t: Date.now() });
+  // Nothing here may fail, or a case already in the Sheet would be put on the waiting list
+  try { allCases = ktDedupeById([v48Canonicalise(ktCanonicalise(canonicaliseCaseBlocks(r)))].concat(allCases)).sort(newestFirst); if (onMyCases()) renderMyCases(); }
+  catch (err) { console.error(err); if (!allCases.some(x => x.id === r.id)) allCases.unshift(r); }
+  afterSave('case', r);
+}
+function showNewCall(e) {
+  justSaved.push({ kind: 'call', r: e, t: Date.now() });
+  allOnCallEntries = [e].concat(allOnCallEntries.filter(x => x.id !== e.id));
+  try { if (onMyCases()) renderMyCases(); } catch (err) { console.error(err); }
+  afterSave('call', e);
+}
+function getWaitingCalls() { try { return JSON.parse(localStorage.getItem(OC_PENDING_KEY) || '[]'); } catch { return []; } }
+// Takes one sent entry off a waiting list, leaving anything added meanwhile
+function dropWaiting(key, id) {
+  try { localStorage.setItem(key, JSON.stringify(JSON.parse(localStorage.getItem(key) || '[]').filter(x => x.id !== id))); } catch {}
+}
+// Reads the Sheet again and sends anything waiting. The list is read first, so an entry that did arrive is not sent twice
+function syncNow() {
+  if (syncing) return syncing;
+  if (!currentUser || !isConfigured()) return Promise.resolve(false);
+  syncing = (async () => {
+    const sig = () => JSON.stringify([dataState, allCases.map(c => c.id), allOnCallEntries.map(e => e.id), getPendingQueue().length, getWaitingCalls().length]);
+    const before = sig();
+    const ok = await loadAllCases(), okCalls = await loadAllOnCall();
+    dataState = ok && okCalls ? 'ok' : 'offline';
+    if (ok && okCalls) {
+      lastSync = Date.now();
+      const n = getPendingQueue().length + getWaitingCalls().length;
+      if (n) { await flushPendingQueue(); if (getPendingQueue().length + getWaitingCalls().length < n) { await loadAllCases(); await loadAllOnCall(); closeWaitNote(); } }
+    }
+    return [ok && okCalls, before !== sig()];
+  })().then(([ok, changed]) => { syncing = null; if (onMyCases()) { if (changed) renderMyCases(); else D2.mine(); } showUpdated(changed); return ok; },
+    err => { syncing = null; showUpdated(false); console.warn('Update failed:', err); return false; });
+  if (onMyCases()) D2.mine();
+  showUpdated(false);
+  return syncing;
+}
+// The department dashboards: redrawn, with the filters kept, only when something new has arrived
+const isOpen = v => !document.getElementById('view-' + v).classList.contains('hidden');
+function showUpdated(changed) {
+  if (changed && isOpen('dashboard')) renderDashboard();
+  if (changed && isOpen('oncalldash')) renderOnCallDashboard();
+  const b = document.getElementById('last24Sync'), at = document.getElementById('last24At');
+  if (!b || !at) return;
+  b.disabled = !!syncing; b.textContent = syncing ? 'Updating…' : '↻ Update';
+  at.textContent = dataState === 'offline' ? 'Could not reach the Sheet. Showing the last copy.' : lastSync ? 'Checked ' + new Date(lastSync).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }) : 'Getting the entries…';
+}
+const syncIfDue = ms => { if (currentUser && dataState !== 'loading' && (Date.now() - lastSync > ms || getPendingQueue().length || getWaitingCalls().length)) syncNow(); };
+window.addEventListener('online', () => syncIfDue(0));
+document.addEventListener('visibilitychange', () => { if (!document.hidden) syncIfDue(5 * 60000); });
 // Unsent Outside OT calls. Both centres' pages share one browser store, so each centre keeps its own names.
 const OC_PENDING_KEY = 'kims_ecity_oncall_pending', OC_CACHE_KEY = 'kims_ecity_oncall_cache';
 // Calls saved by older versions wait under a name both centres used. Take only this centre's; leave the rest for the other page.
@@ -4952,25 +5072,23 @@ function adoptOldCalls() {
 async function flushPendingQueue() {
   if (!isConfigured()) return;
   adoptOldCalls();
-  const pending = getPendingQueue();
+  const pending = getPendingQueue().filter(c => !sending.has(c.id));
   if (pending.length > 0) {
     const remaining = [];
     for (const c of pending) {
-      try { await saveCaseToSheet(c); } catch { remaining.push(c); }
+      try { await saveCaseToSheet(c); dropWaiting(PENDING_KEY, c.id); } catch { remaining.push(c); }
     }
-    setPendingQueue(remaining);
     if (pending.length > remaining.length) {
       showToast(`Synced ${pending.length - remaining.length} pending case(s) ✓`);
     }
   }
   // v4: flush on-call pending queue
-  const ocPending = JSON.parse(localStorage.getItem(OC_PENDING_KEY) || '[]');
+  const ocPending = getWaitingCalls().filter(e => !sending.has(e.id));
   if (ocPending.length > 0) {
     const remaining = [];
     for (const e of ocPending) {
-      try { await apiAddOnCall(e); } catch { remaining.push(e); }
+      try { await apiAddOnCall(e); dropWaiting(OC_PENDING_KEY, e.id); } catch { remaining.push(e); }
     }
-    localStorage.setItem(OC_PENDING_KEY, JSON.stringify(remaining));
     if (ocPending.length > remaining.length) {
       showToast(`Synced ${ocPending.length - remaining.length} pending Outside OT entry(s) ✓`);
     }
@@ -5046,8 +5164,20 @@ function showApp() {
   }
   setView('entry');
   const redraw = () => { const b = document.querySelector('.nav-btn.active'), v = b && b.getAttribute('data-view'); if (v === 'mycases') renderMyCases(); if (v === 'dashboard') renderDashboard(); if (v === 'oncalldash') renderOnCallDashboard(); };
-  Promise.all([loadAllCases(), loadAllOnCall()]).then(redraw);   // v5.0: a view opened before the data arrived
-  flushPendingQueue();
+  // v5.6: the Sheet is read first, then anything waiting is sent, so an entry that did arrive is not sent twice
+  let done, ok = false;
+  syncing = new Promise(r => { done = r; });
+  (async () => {
+    try {
+      checkConnection();
+      const got = await Promise.all([loadAllCases(), loadAllOnCall()]);
+      ok = got[0] && got[1];
+      dataState = ok ? 'ok' : 'offline';
+      if (ok) lastSync = Date.now();
+      redraw();   // v5.0: a view opened before the data arrived
+      if (ok && getPendingQueue().length + getWaitingCalls().length) { await flushPendingQueue(); await loadAllCases(); await loadAllOnCall(); }
+    } finally { if (dataState === 'loading') dataState = 'offline'; syncing = null; done(ok); redraw(); showUpdated(false); }
+  })();
 }
 
 /* ---------- v5.0: PIN sign-in (checked by Auth.gs, never by this page) ---------- */
@@ -5196,9 +5326,10 @@ function setView(view) {
   if (view === 'entry' && typeof updateOtWelcomeBanner === 'function') updateOtWelcomeBanner();
   if (view === 'oncall' && typeof updateOnCallWelcomeBanner === 'function') updateOnCallWelcomeBanner();
   if (view === 'nora') NF.open();
-  if (view === 'mycases') renderMyCases();
+  if (view === 'mycases') { renderMyCases(); syncIfDue(2 * 60000); }   // v5.6: shows what is here, then checks the Sheet
   if (view === 'dashboard') renderDashboard();
   if (view === 'oncalldash') renderOnCallDashboard();
+  if (view === 'dashboard' || view === 'oncalldash') { showUpdated(false); syncIfDue(2 * 60000); }   // v5.6: colleagues' new entries
   if (view === 'graftfu') renderGraftFuView(); // v4.7
   window.scrollTo({ top: 0, behavior: 'instant' });
 }
@@ -6350,7 +6481,7 @@ const NF = (() => {
       noraWorked: worked, noraProblem: /Partly|not/.test(worked) ? ticked('prob') : [], noraResited: sp ? '' : val('resite'), noraResiteResult: resited ? val('resiteOk') : '',
       noraLA: la, noraLAConc: laC, noraOpioid: op, noraOpioidConc: opC, noraOpioidDose: opD, noraSolution: sp ? '' : val('base'), noraMode: sp || !lab ? [] : ticked('mode'), noraPump: sp ? '' : val('pump'),
       noraPlanChange: plan, noraPlanReason: plan && plan !== 'No' ? val('planWhy') : '',
-      registryVersion: 'v5.5', createdAt: new Date().toISOString()
+      registryVersion: 'v5.6', createdAt: new Date().toISOString()
     } };
   }
 
@@ -6369,11 +6500,11 @@ const NF = (() => {
       showToast(isConfigured() ? NORA[site].name + ' case saved to Google Sheets ✓' + (r.noraOutcome === 'Caesarean' ? ' Now enter the LSCS in OT Case.' : '') : 'Saved locally (Google Sheets not configured)');
     } catch (err) {
       console.error(err);
-      const p = getPendingQueue(); p.push(r); setPendingQueue(p);
+      if (!addWaiting(PENDING_KEY, r)) { setSyncDot('error'); showToast(NOT_KEPT, true); btn.disabled = false; btn.textContent = 'SAVE NORA CASE'; return; }
       setSyncDot('error'); showToast('Could not reach Google Sheets — saved locally, will retry.', true);
     }
     const cache = getLocalCache(); cache.push(r); setLocalCache(cache);
-    allCases.push(r);
+    showNewCase(r);
     btn.disabled = false; btn.textContent = 'SAVE NORA CASE';
     reset();
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -6668,7 +6799,7 @@ async function submitCase(e) {
     // v5.0
     patientInitials: initials, theatreTimes: tt.text, hba1c: a1c.value, hba1cNotDone: a1c.notDone ? 'Yes' : '',
     ...ci.fields,   // v5.1
-    registryVersion: 'v5.5',
+    registryVersion: 'v5.6',
     createdAt: new Date().toISOString()
   };
 
@@ -6691,18 +6822,16 @@ async function submitCase(e) {
     const cache = getLocalCache();
     cache.push(record);
     setLocalCache(cache);
-    allCases.push(record);
+    showNewCase(record);
     resetForm();
   } catch (err) {
     console.error(err);
     // Save to pending queue so it's not lost
-    const pending = getPendingQueue();
-    pending.push(record);
-    setPendingQueue(pending);
+    if (!addWaiting(PENDING_KEY, record)) { setSyncDot('error'); showToast(NOT_KEPT, true); return; }
     const cache = getLocalCache();
     cache.push(record);
     setLocalCache(cache);
-    allCases.push(record);
+    showNewCase(record);
     setSyncDot('error');
     showToast('Could not reach Google Sheets — saved locally, will retry.', true);
     resetForm();
@@ -6961,8 +7090,10 @@ function mapLegacyFields(c) {
 
 async function loadAllCases() {
   setSyncDot('syncing');
-  // Start with local cache for instant UI
-  allCases = getLocalCache();
+  const started = Date.now();
+  let ok = false;
+  // Start with local cache for instant UI; a later refresh keeps what is on screen
+  if (!allCases.length) allCases = getLocalCache();
   if (isConfigured()) {
     try {
       const remote = await apiGetCases();
@@ -7064,24 +7195,31 @@ async function loadAllCases() {
           pcaWeeks: c.pcaWeeks === '' || c.pcaWeeks == null ? null : Number(c.pcaWeeks)
         };
       });
-      // Merge in any pending that haven't synced yet
-      const pending = getPendingQueue();
+      // Merge in any pending that haven't synced yet. v5.6: one that did arrive leaves the waiting list
+      getPendingQueue().filter(p => allCases.some(x => x.id === p.id)).forEach(p => dropWaiting(PENDING_KEY, p.id));
+      checkArrived('case', PENDING_KEY, allCases, started);
+      savedSince('case', started).filter(x => !isWaiting(x.id) && !allCases.some(y => y.id === x.id)).forEach(x => countInDept('case', x));
+      const pending = getPendingQueue().concat(savedSince('case', started));
       pending.forEach(p => { if (!allCases.some(x => x.id === p.id)) allCases.push(p); });
       setLocalCache(allCases);
       setSyncDot('ok');
+      ok = true;
     } catch (err) {
       console.warn('Falling back to local cache:', err);
       setSyncDot('error');
     }
   }
+  // v5.6: cases waiting on this device show even when the Sheet cannot be reached
+  if (!ok) allCases = getPendingQueue().concat(allCases);
   // v4.6: show and count past cases under the current standard block names
   // (display only — the Sheet is never rewritten).
   allCases = allCases.map(canonicaliseCaseBlocks);
   // v4.7: drop exact repeats of the same case id (offline-retry duplicates) and
   // recognise transplant rows logged before Section T. Display only.
   allCases = ktDedupeById(allCases).map(ktCanonicalise).map(v48Canonicalise); // v4.8: Hb, hand-typed specialties
-  allCases.sort((a,b) => (b.date || '').localeCompare(a.date || '') || (b.createdAt || '').localeCompare(a.createdAt || ''));
+  allCases.sort(newestFirst);
   ktAfterCasesLoaded(); // v4.7
+  return ok;
 }
 
 /* ============================================================
@@ -7090,7 +7228,9 @@ async function loadAllCases() {
 
 // --- API for on-call ---
 async function apiAddOnCall(entry) {
-  return (await apiPost({ action: 'addOnCall', entry })).result;
+  addWaiting(OC_PENDING_KEY, entry); sending.add(entry.id);
+  try { const res = (await apiPost({ action: 'addOnCall', entry })).result; dropWaiting(OC_PENDING_KEY, entry.id); return res; }
+  finally { sending.delete(entry.id); }
 }
 
 async function apiListOnCall() {
@@ -7333,25 +7473,21 @@ async function submitOnCall(e) {
   try {
     if (isConfigured()) {
       await apiAddOnCall(entry);
-      allOnCallEntries.unshift(entry);
+      showNewCall(entry);
       showToast('Outside OT log saved ✓');
       saveBtn.classList.add('saved');
       setTimeout(() => saveBtn.classList.remove('saved'), 600);
     } else {
       // Queue locally if offline / unconfigured
-      const pending = JSON.parse(localStorage.getItem(OC_PENDING_KEY) || '[]');
-      pending.push(entry);
-      localStorage.setItem(OC_PENDING_KEY, JSON.stringify(pending));
-      allOnCallEntries.unshift(entry);
+      addWaiting(OC_PENDING_KEY, entry);
+      showNewCall(entry);
       showToast('Saved locally (will sync later)', 'warn');
     }
     resetOnCallForm();
   } catch (err) {
     console.error(err);
-    const pending = JSON.parse(localStorage.getItem(OC_PENDING_KEY) || '[]');
-    pending.push(entry);
-    localStorage.setItem(OC_PENDING_KEY, JSON.stringify(pending));
-    allOnCallEntries.unshift(entry);
+    if (!addWaiting(OC_PENDING_KEY, entry)) { showToast(NOT_KEPT, true); return; }
+    showNewCall(entry);
     showToast('Saved locally (server unreachable)', 'warn');
     resetOnCallForm();
   } finally {
@@ -7381,11 +7517,11 @@ async function loadAllOnCall() {
   adoptOldCalls();
   // Load from local first
   const cached = localStorage.getItem(OC_CACHE_KEY);
-  if (cached) {
+  if (cached && !allOnCallEntries.length) {   // v5.6: a refresh keeps what is on screen
     try { allOnCallEntries = JSON.parse(cached); } catch { allOnCallEntries = []; }
   }
-  // Local pending
-  const pending = JSON.parse(localStorage.getItem(OC_PENDING_KEY) || '[]');
+  const started = Date.now();
+  let ok = false;
 
   if (isConfigured()) {
     try {
@@ -7395,7 +7531,10 @@ async function loadAllOnCall() {
         patientAge: e.patientAge === '' || e.patientAge == null ? null : Number(e.patientAge)
       }));
       // Merge pending that haven't synced
-      pending.forEach(p => {
+      getWaitingCalls().filter(p => allOnCallEntries.some(x => x.id === p.id)).forEach(p => dropWaiting(OC_PENDING_KEY, p.id));
+      ok = true;
+      checkArrived('call', OC_PENDING_KEY, allOnCallEntries, started);
+      getWaitingCalls().concat(savedSince('call', started)).forEach(p => {
         if (!allOnCallEntries.some(x => x.id === p.id)) allOnCallEntries.push(p);
       });
       localStorage.setItem(OC_CACHE_KEY, JSON.stringify(allOnCallEntries));
@@ -7403,11 +7542,14 @@ async function loadAllOnCall() {
       console.warn('On-call load fallback to cache:', err);
     }
   }
+  // Calls waiting on this device show even when the Sheet cannot be reached
+  getWaitingCalls().forEach(p => { if (!allOnCallEntries.some(x => x.id === p.id)) allOnCallEntries.push(p); });
   allOnCallEntries.sort((a,b) => {
     const dt = (b.date || '').localeCompare(a.date || '');
     if (dt !== 0) return dt;
     return (b.callTime || '').localeCompare(a.callTime || '');
   });
+  return ok;
 }
 
 // --- Render My On-Call list ---
@@ -8114,11 +8256,11 @@ function renderMyCases() {
   if (rows.length === 0) {
     const msg = myRoleTab === 'secondary'
       ? 'You haven\u2019t been logged as a second anaesthetist yet.'
-      : 'No cases yet. Enter your first case to see it here.';
+      : 'No cases yet. Enter your first case to see it here.', loading = dataState === 'loading';
     list.innerHTML = `<div class="empty-state">
       <div class="empty-state-icon">\u25D4</div>
-      <div style="font-weight:600;color:var(--navy);margin-bottom:4px;">Nothing to show</div>
-      <div>${msg}</div>
+      <div style="font-weight:600;color:var(--navy);margin-bottom:4px;">${loading ? 'Getting your cases…' : 'Nothing to show'}</div>
+      <div>${loading ? 'They will appear here in a moment.' : msg}</div>
     </div>`;
     return;
   }
@@ -8495,10 +8637,11 @@ function initDashboardFilters() {
     });
     renderDashboard();
   });
+  document.getElementById('last24Sync').addEventListener('click', () => syncNow());
   document.getElementById('refreshBtn').addEventListener('click', async () => {
-    await loadAllCases();
+    const ok = await syncNow();
     renderDashboard();
-    showToast('Refreshed from Google Sheets ✓');
+    showToast(ok ? 'Refreshed from Google Sheets ✓' : 'Could not reach Google Sheets. Showing the last copy.', !ok);
   });
 }
 
@@ -9989,7 +10132,7 @@ async function ktSubmitFollowup(e) {
     complications: Array.from(document.querySelectorAll('[data-cat="fu_ev"]:checked')).map(x => x.value),
     notes: document.getElementById('fu_notes').value.trim(),
     enteredBy: currentUser ? currentUser.name : '',
-    registryVersion: 'v5.5'
+    registryVersion: 'v5.6'
   };
   const btn = document.getElementById('fu_saveBtn');
   btn.disabled = true;
@@ -11377,10 +11520,27 @@ const D2 = (() => {
       (cOoh ? `<div class="md-note">Also ${num(cOoh)} out-of-hours outside-OT ${cOoh === 1 ? 'call' : 'calls'}, about ${cMin >= 60 ? hrText(h1(cMin)) : cMin + ' min'} (an estimate from the time-spent range).</div>` : '');
     const ever = everMine.map(c => c.date).concat(allCalls.map(e => e.date)).filter(Boolean).sort();
 
+    // v5.6: what I entered in the last 24 hours, by time of entry, whatever period is chosen
+    const now = Date.now(), fresh = x => { const t = Date.parse(x.createdAt); return !isBackfill(x) && x.doctor === me && t >= now - DAY && t <= now + 600000; };
+    const wait = new Set(getPendingQueue().concat(getWaitingCalls()).filter(x => x.doctor === me).map(x => x.id));
+    const new24 = (allCases || []).filter(fresh).map(r => ({ r })).concat(allCalls.filter(fresh).map(r => ({ r, call: true }))).sort((a, b) => Date.parse(b.r.createdAt) - Date.parse(a.r.createdAt));
+    const clock = t => { const d = new Date(t); return (d.toDateString() === new Date().toDateString() ? 'Today ' : 'Yesterday ') + String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'); };
+    const row24 = ({ r, call }) => { const st = !call && noraSite(r), w = wait.has(r.id);
+      return `<button type="button" class="md-new-row" data-new="${escapeAttr(r.id)}"${call ? ' data-call="1"' : ''}><span class="md-new-t">${clock(r.createdAt)}</span>
+        <span class="md-new-b"><b>${escapeHtml(call ? act(r) : r.procedure || r.specialty || '')}</b><small>${escapeHtml((call ? ['Outside OT', r.location, r.urgency] : [st ? 'NORA' : '', r.location, r.anaesthesiaType, formatDuration(r.durationMin)]).concat(r.date !== iso(new Date(r.createdAt)) ? 'done on ' + formatDate(r.date) : '').filter(Boolean).join(' · '))}</small></span>
+        <span class="md-new-s${w ? ' wait' : ''}">${w ? '⏳ Waiting to send' : '✓ Saved'}</span></button>`; };
+    const older = wait.size - new24.filter(x => wait.has(x.r.id)).length;
+    const newHtml = `<section class="md-new" id="mdNew"><div class="md-new-h"><h2 class="md-sec">🕐 My entries, last 24 hours <span class="md-new-n">${num(new24.length)}</span></h2>
+      <button type="button" class="chart-more" data-sync="1"${syncing ? ' disabled' : ''}>${syncing ? 'Updating…' : wait.size ? '↻ Send now' : '↻ Update'}</button></div>
+      ${new24.map(row24).join('') || `<div class="md-note">${dataState === 'loading' ? 'Getting your entries from the Sheet…' : 'Nothing entered in the last 24 hours. A new entry shows here as soon as you save it.'}</div>`}
+      ${older > 0 ? `<div class="md-note md-new-w">⏳ ${num(older)} older ${older === 1 ? 'entry is' : 'entries are'} still waiting to be sent from this device.</div>` : ''}
+      ${dataState === 'offline' ? '<div class="md-note md-new-w">Could not reach the Sheet. Showing what is on this device.</div>' : ''}</section>`;
+
     const none = '<div class="md-row">No cases in this period.</div>';
     const names = { '1m': 'This month', '3m': '3 months', all: 'All' };
     const span = { '1m': 'This month to date', '3m': 'Since 1 ' + ms[0].label.replace(/ (\d\d)$/, ' 20$1'), all: 'All registry cases' }[minePeriod];
-    host.innerHTML = `<div class="md-hero"><h1>Welcome, ${escapeHtml(me)}</h1><p>${ever.length ? `You have been part of <b>${num(everMine.length)}</b> recorded cases${allCalls.length ? ` and logged <b>${num(allCalls.length)}</b> outside-OT ${allCalls.length === 1 ? 'call' : 'calls'}` : ''} since ${escapeHtml(formatDate(ever[0]))}.` : 'Your cases will appear here as you enter them.'}</p></div>
+    host.innerHTML = `<div class="md-hero"><h1>Welcome, ${escapeHtml(me)}</h1><p>${ever.length ? `You have been part of <b>${num(everMine.length)}</b> recorded cases${allCalls.length ? ` and logged <b>${num(allCalls.length)}</b> outside-OT ${allCalls.length === 1 ? 'call' : 'calls'}` : ''} since ${escapeHtml(formatDate(ever[0]))}.` : dataState === 'loading' ? 'Getting your cases…' : 'Your cases will appear here as you enter them.'}</p></div>
+      ${newHtml}
       ${nowHtml}
       <div class="md-periods" role="group" aria-label="Period">${Object.keys(names).map(k => `<button type="button" data-p="${k}" aria-pressed="${k === minePeriod}">${names[k]}</button>`).join('')}</div>
       <div class="md-note">${escapeHtml(span)} · includes cases as primary or assisting anaesthetist</div>
@@ -11401,6 +11561,12 @@ const D2 = (() => {
         ${card('My practice beside the department', 'The dark line is the department figure. Case mix differs, so this is not a target.', compare, '#00796B')}
         ${card('Fields I often leave blank', 'Cases you entered as primary, last 30 days', gapHtml, '#AD1457')}
       </div>`;
+    host.querySelectorAll('[data-new]').forEach(b => b.addEventListener('click', () => {
+      if (!b.dataset.call) { openCaseModal(b.dataset.new); return; }
+      showMyTab('oncall'); document.querySelector('.md-list-title').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }));
+    host.querySelector('[data-sync]').addEventListener('click', async () => { const ok = await syncNow(), left = getPendingQueue().length + getWaitingCalls().length;
+      showToast(!ok ? 'Could not reach Google Sheets. Your entries are safe on this device.' : left ? 'Some entries could not be sent. They are safe on this device.' : 'Up to date ✓', !ok || left > 0); });
     host.querySelectorAll('[data-nora]').forEach(b => b.addEventListener('click', () => {
       if (b.dataset.nora === 'all') { minePeriod = 'all'; mine(); document.getElementById('mdNora').scrollIntoView({ block: 'center' }); return; }
       showMyTab('nora'); document.querySelector('.md-list-title').scrollIntoView({ behavior: 'smooth', block: 'center' });
