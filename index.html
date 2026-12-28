@@ -2703,6 +2703,25 @@ table.data-table {
 /* v5.3: department view for everyone (from MDP v9.15) */
 .md-now { background: linear-gradient(135deg, #FFF4DC 0%, #FBE9EC 100%); border: 1px solid #F0DDC0; border-radius: var(--radius-lg); padding: 16px; margin-bottom: 18px; }
 .md-now .md-figs4 { margin: 10px 0; }
+/* v5.10 (from MDP): last-24-hours panel */
+.last24-card { border-top: 4px solid var(--teal); margin-bottom: 16px; }
+.last24-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; flex-wrap: wrap; }
+.last24-window { font-size: 12px; color: var(--text-muted); margin-top: 3px; }
+.last24-toggle { gap: 6px; }
+.last24-kpis { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; padding: 12px 16px 4px; }
+@media (max-width: 760px) { .last24-kpis { grid-template-columns: repeat(2, 1fr); } }
+.l24-kpi { border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; background: #fff; }
+.l24-kpi b { display: block; font-size: 22px; line-height: 1.1; color: var(--text); }
+.l24-kpi span { font-size: 11px; color: var(--text-muted); text-transform: uppercase; letter-spacing: .03em; }
+.l24-kpi.navy { background: var(--navy); border-color: var(--navy); }
+.l24-kpi.navy b, .l24-kpi.navy span { color: #fff; }
+.l24-kpi.red b { color: var(--danger); }
+.l24-chip { display: inline-block; padding: 2px 7px; border-radius: 999px; font-size: 11px; font-weight: 700; margin: 1px 2px 1px 0; white-space: nowrap; }
+#last24Table tbody tr { cursor: pointer; }
+#last24Table tbody tr:hover { background: #FBF3F5; }
+.last24-who { padding: 4px 16px 14px; }
+.last24-who summary { cursor: pointer; font-size: 13px; font-weight: 600; color: var(--teal-dark); padding: 8px 0; }
+
 /* v5.6: my entries, last 24 hours */
 .saved-box { position: fixed; z-index: 900; top: 66px; left: 50%; transform: translateX(-50%); width: min(560px, calc(100vw - 24px)); display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-radius: 14px; background: #1B6E3A; color: #fff; box-shadow: 0 10px 30px rgba(10,35,66,0.28); }
 .saved-box.wait { background: #8A5200; }
@@ -2763,6 +2782,7 @@ table.data-table {
 .md-tiles .stat-card:nth-child(4) { background: linear-gradient(135deg, #7B1FA2, #4A148C); }
 .md-tiles .stat-card:nth-child(5) { background: linear-gradient(135deg, #B45309, #8A3D06); }
 .md-tiles .stat-card:nth-child(6) { background: linear-gradient(135deg, #AD1457, #7D0E3F); }
+.md-tiles .stat-card:nth-child(7) { background: linear-gradient(135deg, #37474F, #1C313A); grid-column: 1 / -1; }   /* v5.10: robotic */
 .md-card { border-top: 4px solid var(--mc, var(--teal)); box-shadow: var(--shadow-sm); }
 .md-card .md-bar i, .md-card .md-months i { background: var(--mc, var(--teal)); }
 .md-sec { display: flex; align-items: center; gap: 8px; font-size: 17px; font-weight: 700; color: var(--navy); margin: 4px 0 3px; }
@@ -2808,7 +2828,7 @@ table.data-table {
     <div class="login-logo">⚕</div>
     <div class="login-hospital">KIMS Hospital · Electronic City</div>
     <h1>Anaesthesia Department</h1>
-    <p class="sub">Case Registry &amp; Statistics <span style="opacity:0.6;">· v5.9</span></p>
+    <p class="sub">Case Registry &amp; Statistics <span style="opacity:0.6;">· v5.10</span></p>
     <label for="doctorSelect">Select your name</label>
     <select id="doctorSelect">
       <option value="">-- Choose doctor --</option>
@@ -2843,7 +2863,7 @@ table.data-table {
         <span class="nav-brand-icon">⚕</span>
         <div class="nav-brand-text">
           <span class="nav-brand-hospital">KIMS Ecity</span>
-          <span class="nav-brand-name">Anaesthesia Registry <span style="opacity:0.55;font-weight:400;">v5.9</span></span>
+          <span class="nav-brand-name">Anaesthesia Registry <span style="opacity:0.55;font-weight:400;">v5.10</span></span>
         </div>
       </div>
       <button class="nav-btn" data-view="entry">✎ <span class="lbl-long">OT Case</span></button>
@@ -4332,29 +4352,39 @@ table.data-table {
       <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:10px;"><button type="button" class="chart-more" id="last24Sync">↻ Update</button><span id="last24At" role="status" style="font-size:12.5px;"></span></div>
     </div>
 
-    <!-- v5 Ecity: 24-hour shift summary -->
-    <div class="table-card" id="shift24Card" style="margin-bottom:14px;">
-      <div class="table-head" style="display:flex;justify-content:space-between;align-items:center;">
-        <h3>🕒 Last 24 hours — shift summary</h3>
-        <div style="font-size:12px;color:var(--text-muted);" id="shift24Window"></div>
+    <!-- v5.10: cases entered in the last 24 hours (from MDP), with the shift summary under it; ignores the filters -->
+    <div class="table-card last24-card" id="last24Card">
+      <div class="table-head last24-head">
+        <div>
+          <h3>🕒 Cases entered in the last 24 hours</h3>
+          <div class="last24-window" id="last24Window"></div>
+        </div>
+        <div class="pill-grid last24-toggle" data-group="last24Mode">
+          <button type="button" class="pill small on" data-val="rolling">Rolling 24 h</button>
+          <button type="button" class="pill small" data-val="handover">Since 08:00 handover</button>
+        </div>
       </div>
-      <div style="padding:10px 16px;font-size:13px;color:var(--text-muted);" id="shift24Meta"></div>
+      <div class="last24-kpis" id="last24Kpis"></div>
       <div class="table-wrap">
-        <table class="data-table" id="shift24Table">
+        <table class="data-table" id="last24Table">
           <thead>
             <tr>
-              <th>Anaesthetist</th>
-              <th>Total Cases</th>
-              <th>As 1st</th>
-              <th>As 2nd</th>
-              <th>As 3rd</th>
-              <th>Emergencies</th>
-              <th>Hours</th>
+              <th>Entered</th><th>Case date</th><th>Anaesthetist</th><th>Specialty</th><th>Procedure</th>
+              <th>Anaesthesia</th><th>ASA</th><th>E/E</th><th>Duration</th><th>Flags</th>
             </tr>
           </thead>
           <tbody></tbody>
         </table>
       </div>
+      <details class="last24-who" open>
+        <summary>Per-anaesthetist summary for this window</summary>
+        <div class="table-wrap">
+          <table class="data-table" id="last24WhoTable">
+            <thead><tr><th>Anaesthetist</th><th>Total</th><th>As 1st</th><th>As 2nd</th><th>As 3rd</th><th>Emergencies</th><th>Hours</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </details>
     </div>
 
     <div class="filter-bar open" id="filterBar">
@@ -6583,7 +6613,7 @@ const NF = (() => {
       noraWorked: worked, noraProblem: /Partly|not/.test(worked) ? ticked('prob') : [], noraResited: sp ? '' : val('resite'), noraResiteResult: resited ? val('resiteOk') : '',
       noraLA: la, noraLAConc: laC, noraOpioid: op, noraOpioidConc: opC, noraOpioidDose: opD, noraSolution: sp ? '' : val('base'), noraMode: sp || !lab ? [] : ticked('mode'), noraPump: sp ? '' : val('pump'),
       noraPlanChange: plan, noraPlanReason: plan && plan !== 'No' ? val('planWhy') : '', noraResult: res,
-      registryVersion: 'v5.9', createdAt: new Date().toISOString()
+      registryVersion: 'v5.10', createdAt: new Date().toISOString()
     } };
   }
 
@@ -6905,7 +6935,7 @@ async function submitCase(e) {
     // v5.0
     patientInitials: initials, theatreTimes: tt.text, hba1c: a1c.value, hba1cNotDone: a1c.notDone ? 'Yes' : '',
     ...ci.fields,   // v5.1
-    registryVersion: 'v5.9',
+    registryVersion: 'v5.10',
     createdAt: new Date().toISOString()
   };
 
@@ -8373,76 +8403,112 @@ function showMyTab(tab) {
 }
 
 // --- Second anaesthetist panel on OT dashboard ---
-// v5 Ecity: 24-hour shift summary — rolls over at 08:00
-function renderShift24() {
-  const tbody = document.querySelector('#shift24Table tbody');
-  const meta = document.getElementById('shift24Meta');
-  const win = document.getElementById('shift24Window');
-  if (!tbody) return;
-
-  // Cutoff: last 08:00 (today at 08:00, or yesterday at 08:00 if now < 08:00)
+// v5.10 (from MDP): cases entered in the last 24 hours, or since the 08:00 handover
+function v9EnteredAt(c) {
+  if (!c || !c.createdAt) return null;
+  const t = new Date(c.createdAt);
+  return isNaN(t) ? null : t;
+}
+function v9Last24Window() {
+  const mode = getGroupValue('last24Mode') || 'rolling';
   const now = new Date();
-  const cutoff = new Date(now);
-  cutoff.setHours(8, 0, 0, 0);
-  if (now.getHours() < 8) cutoff.setDate(cutoff.getDate() - 1);
+  let from;
+  if (mode === 'handover') {
+    from = new Date(now); from.setHours(8, 0, 0, 0);
+    if (now.getHours() < 8) from.setDate(from.getDate() - 1);
+  } else {
+    from = new Date(now.getTime() - 24 * 3600 * 1000);
+  }
+  return { from, now, mode };
+}
+function v9Chip(txt, bg, fg, title) {
+  return `<span class="l24-chip" style="background:${bg};color:${fg};"${title ? ' title="' + escapeAttr(title) + '"' : ''}>${txt}</span>`;
+}
+function renderLast24() {
+  const card = document.getElementById('last24Card');
+  if (!card) return;
+  const { from, now, mode } = v9Last24Window();
+  const upper = new Date(now.getTime() + 10 * 60000);   // small allowance for device clock drift
+  const fmt = d => d.toLocaleString('en-GB', { weekday: 'short', day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit', hour12: false });
+  document.getElementById('last24Window').textContent =
+    (mode === 'handover' ? 'Since the 08:00 handover · ' : 'Rolling 24 hours · ') + fmt(from) + ' → now · not affected by the filters';
 
-  const fmt = d => d.toLocaleString('en-GB', {
-    day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit', hour12: false
-  });
-  if (win) win.textContent = fmt(cutoff) + ' → now';
+  const rows = (allCases || []).map(c => ({ c, t: v9EnteredAt(c) }))
+    .filter(x => x.t && !isBackfill(x.c) && x.t >= from && x.t <= upper)
+    .sort((a, b) => b.t - a.t);
+  const cases = rows.map(r => r.c);
 
-  // Filter cases logged since cutoff. We use createdAt timestamp.
-  const inWindow = allCases.filter(c => {
-    if (!c.createdAt || isBackfill(c)) return false;   // v5.0
-    const t = new Date(c.createdAt);
-    return !isNaN(t) && t >= cutoff;
-  });
+  const oc = (typeof allOnCallEntries !== 'undefined' ? allOnCallEntries : []).filter(e => {
+    const t = v9EnteredAt(e); return t && t >= from && t <= upper;
+  }).length;
+  const hours = cases.reduce((s, c) => s + (Number(c.durationMin) || 0), 0) / 60;
+  const people = new Set();
+  cases.forEach(c => { if (c.doctor) people.add(c.doctor); if (c.secondAnaesthetist) people.add(c.secondAnaesthetist); if (c.thirdAnaesthetist) people.add(c.thirdAnaesthetist); });
+  const kpi = (v, l, cls) => `<div class="l24-kpi${cls ? ' ' + cls : ''}"><b>${v}</b><span>${l}</span></div>`;
+  document.getElementById('last24Kpis').innerHTML = [
+    kpi(cases.length, 'cases entered', 'navy'),
+    kpi(cases.filter(c => c.electiveEmergency === 'Emergency').length, 'emergencies', 'red'),
+    kpi(hours.toFixed(1), 'anaesthesia hours'),
+    kpi(people.size, 'anaesthetists'),
+    kpi(cases.filter(D2.isRegional).length, 'regional / neuraxial'),
+    kpi(cases.filter(c => (c.complications || []).length).length, 'with complications', 'red'),
+    kpi(cases.filter(D2.incident).length, 'critical incidents', 'red'),
+    kpi(cases.filter(c => (c.qiIndicators || []).length).length, 'quality flags'),
+    kpi(cases.filter(ktIsImplant).length, 'kidney transplants'),
+    kpi(oc, 'outside-OT calls')
+  ].join('');
 
-  if (meta) {
-    meta.textContent = inWindow.length + ' case(s) logged since 08:00 rollover.';
+  const tbody = document.querySelector('#last24Table tbody');
+  if (!cases.length) {
+    tbody.innerHTML = '<tr><td colspan="10" style="text-align:center;padding:22px;color:var(--text-muted);">No cases entered in this window.</td></tr>';
+  } else {
+    const today = new Date().toDateString();
+    const short = n => String(n || '').replace(/^Dr\s+/, '');
+    tbody.innerHTML = rows.map(({ c, t }) => {
+      const when = (t.toDateString() === today ? '' : t.toLocaleDateString('en-GB', { weekday: 'short' }) + ' ') +
+                   String(t.getHours()).padStart(2, '0') + ':' + String(t.getMinutes()).padStart(2, '0');
+      const tech = [c.anaesthesiaType || ''];
+      if (c.gaTechnique) tech.push(c.gaTechnique);
+      const dual = ktToArr(c.dualTechnique);
+      if (dual.length) tech.push('+ GA');
+      const flags = [];
+      const nComp = (c.complications || []).length;
+      if (nComp) flags.push(v9Chip('⚠ ' + nComp, '#FFEBEE', '#C62828', (c.complications || []).join(', ')));
+      if (D2.incident(c)) flags.push(v9Chip('🚨 incident', '#C62828', '#fff'));
+      const nQi = (c.qiIndicators || []).length;
+      if (nQi) flags.push(v9Chip('🎯 ' + nQi, '#E8F5E9', '#2E7D32', (c.qiIndicators || []).join(', ')));
+      if (ktIsImplant(c)) flags.push(v9Chip('🫘 ' + escapeHtml(ktKey(c)), '#FCE4EC', '#880E4F'));
+      if (ktToArr(c.transfusionProducts).length) flags.push(v9Chip('🩸', '#FFF3E0', '#E65100', ktToArr(c.transfusionProducts).join(', ')));
+      if (c.hba1c != null && c.hba1c >= 8.5) flags.push(v9Chip('HbA1c ' + c.hba1c + '%', '#FFF8E1', '#8A6A00'));
+      return `<tr data-id="${escapeAttr(c.id)}">
+        <td class="mono">${when}</td>
+        <td class="mono">${formatDate(c.date)}</td>
+        <td><strong>${escapeHtml(short(c.doctor))}</strong>${c.secondAnaesthetist ? '<div style="font-size:11px;color:var(--text-muted);">with ' + escapeHtml(short(c.secondAnaesthetist)) + '</div>' : ''}</td>
+        <td>${escapeHtml(c.specialty || '')}</td>
+        <td>${escapeHtml(c.procedure || '—')}</td>
+        <td>${escapeHtml(tech.filter(Boolean).join(' · '))}</td>
+        <td>${escapeHtml(c.asaGrade || '—')}</td>
+        <td>${c.electiveEmergency === 'Emergency' ? '<span class="badge badge-emergency">Em</span>' : c.electiveEmergency ? '<span class="badge badge-elective">El</span>' : '—'}</td>
+        <td class="mono">${formatDuration(c.durationMin)}</td>
+        <td>${flags.join(' ') || '—'}</td>
+      </tr>`;
+    }).join('');
+    tbody.querySelectorAll('tr[data-id]').forEach(tr => tr.addEventListener('click', () => openCaseModal(tr.getAttribute('data-id'))));
   }
 
-  if (inWindow.length === 0) {
-    tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;padding:20px;color:var(--text-muted);">No cases logged in the last 24 hours.</td></tr>';
-    return;
-  }
-
-  // Per-anaesthetist aggregation: credit A1, A2, A3
+  // Per-anaesthetist summary
   const agg = {};
-  inWindow.forEach(c => {
-    const dur = c.durationMin || 0;
-    const emrg = c.electiveEmergency === 'Emergency' ? 1 : 0;
-    if (c.doctor) {
-      if (!agg[c.doctor]) agg[c.doctor] = { p:0, s:0, t:0, e:0, m:0 };
-      agg[c.doctor].p += 1; agg[c.doctor].e += emrg; agg[c.doctor].m += dur;
-    }
-    if (c.secondAnaesthetist) {
-      const n = c.secondAnaesthetist;
-      if (!agg[n]) agg[n] = { p:0, s:0, t:0, e:0, m:0 };
-      agg[n].s += 1; agg[n].m += dur;
-    }
-    if (c.thirdAnaesthetist) {
-      const n = c.thirdAnaesthetist;
-      if (!agg[n]) agg[n] = { p:0, s:0, t:0, e:0, m:0 };
-      agg[n].t += 1; agg[n].m += dur;
-    }
+  const add = n => (agg[n] = agg[n] || { p: 0, s: 0, x: 0, e: 0, m: 0 });
+  cases.forEach(c => {
+    const dur = Number(c.durationMin) || 0;
+    if (c.doctor) { const a = add(c.doctor); a.p++; a.m += dur; if (c.electiveEmergency === 'Emergency') a.e++; }
+    if (c.secondAnaesthetist) { const a = add(c.secondAnaesthetist); a.s++; a.m += dur; }
+    if (c.thirdAnaesthetist) { const a = add(c.thirdAnaesthetist); a.x++; a.m += dur; }
   });
-
-  const rows = Object.entries(agg)
-    .map(([name, a]) => ({ name, total: a.p + a.s + a.t, ...a }))
-    .sort((x, y) => y.total - x.total);
-
-  tbody.innerHTML = rows.map(r => `
-    <tr>
-      <td><strong>${escapeHtml(r.name)}</strong></td>
-      <td>${r.total}</td>
-      <td>${r.p}</td>
-      <td>${r.s}</td>
-      <td>${r.t}</td>
-      <td>${r.e ? `<span class="badge badge-emergency">${r.e}</span>` : '0'}</td>
-      <td>${(r.m / 60).toFixed(1)}</td>
-    </tr>
-  `).join('');
+  const who = Object.entries(agg).map(([n, a]) => ({ n, ...a, t: a.p + a.s + a.x })).sort((x, y) => y.t - x.t || y.m - x.m);
+  document.querySelector('#last24WhoTable tbody').innerHTML = who.length
+    ? who.map(r => `<tr><td><strong>${escapeHtml(r.n)}</strong></td><td>${r.t}</td><td>${r.p}</td><td>${r.s}</td><td>${r.x}</td><td>${r.e}</td><td>${(r.m / 60).toFixed(1)}</td></tr>`).join('')
+    : '<tr><td colspan="7" style="text-align:center;padding:16px;color:var(--text-muted);">—</td></tr>';
 }
 
 function renderSecondAnaesthetistPanel() {
@@ -8921,6 +8987,7 @@ function initDashboardFilters() {
     renderDashboard();
   });
   document.getElementById('last24Sync').addEventListener('click', () => syncNow());
+  document.querySelector('[data-group="last24Mode"]').addEventListener('click', () => setTimeout(renderLast24, 0));
   document.getElementById('refreshBtn').addEventListener('click', async () => {
     const ok = await syncNow();
     renderDashboard();
@@ -8964,7 +9031,7 @@ function renderDashboard() {
   // The completeness table and checks need the graft follow-ups, which the transplant panel loads
   step('transplant panel',   () => { Promise.resolve(renderKtPanel()).catch(err => console.error('[Dashboard] transplant panel failed:', err))
     .then(() => { step('data completeness', () => D2.completeness()); step('records to check', () => D2.checks()); }); });
-  step('24-hour summary',    () => renderShift24());                  // v5 Ecity
+  step('last 24 hours',      () => renderLast24());                   // v5.10
   step('welcome stats',      () => updateDashWelcomeStats());         // v4.2
 
   const now = new Date();
@@ -10415,7 +10482,7 @@ async function ktSubmitFollowup(e) {
     complications: Array.from(document.querySelectorAll('[data-cat="fu_ev"]:checked')).map(x => x.value),
     notes: document.getElementById('fu_notes').value.trim(),
     enteredBy: currentUser ? currentUser.name : '',
-    registryVersion: 'v5.9'
+    registryVersion: 'v5.10'
   };
   const btn = document.getElementById('fu_saveBtn');
   btn.disabled = true;
@@ -10875,7 +10942,7 @@ function registryMonths() {
      the "+ GA" box ticked.
    • GA technique: asked only when the type is GA. The "TIVA"
      tick under special techniques is used if it was left blank.
-   • Depth monitoring: BIS or Entropy.
+   • Depth monitoring: BIS, Entropy or EEG monitoring.
    • Spinal and epidural details: asked when the type is Spinal,
      Epidural or CSE.
    • Comorbidity figures: cases entered since 13 May 2026, when
@@ -10924,7 +10991,7 @@ const D2 = (() => {
   const isNeuraxial = c => isSpinal(c) || isEpidural(c);
   const nerveBlocks = c => (c.blocks || []).filter(b => b !== INFILTRATION);
   const isRegional = c => isNeuraxial(c) || nerveBlocks(c).length > 0 || c.anaesthesiaType === 'Block';
-  const hasDepth = c => (c.monitoring || []).some(x => /^(BIS|Entropy)$/i.test(x));
+  const hasDepth = c => (c.monitoring || []).some(x => /^(BIS|Entropy|EEG monitoring)$/i.test(x));   // v5.10: EEG added
   const monitors = c => (c.monitoring || []).filter(x => !/^(Standard ASA|ETCO2|Temperature|IBP)$/i.test(x));
   const cmbs = c => uniq((c.comorbidities || []).map(x => x === 'DM' ? 'Diabetes Mellitus' : x));
   const cmbAsked = c => (!c._early && !isBackfill(c)) || cmbs(c).length > 0;
@@ -11210,7 +11277,7 @@ const D2 = (() => {
           return { type: 'l', labels: ms.map(m => m.label), unit: '%', series: [
             { label: 'Regional or neuraxial (all cases)', color: C.wine, data: r(() => true, isRegional) },
             { label: 'TIVA (GA cases)', color: C.gold, data: r(c => gaOnly(c) && gaTech(c), c => /TIVA/.test(gaTech(c))) },
-            { label: 'BIS / Entropy (GA cases)', color: C.blue, data: r(c => isGa(c) && depthAsked(c), hasDepth) },
+            { label: 'BIS / Entropy / EEG (GA cases)', color: C.blue, data: r(c => isGa(c) && depthAsked(c), hasDepth) },
             { label: 'Robotic (approach recorded)', color: C.green, data: r(c => c.surgicalApproach, c => c.surgicalApproach === 'Robotic') }], note: 'Months with 5 or more cases · * to date' }; } },
       { t: 'Combined techniques', b: f => bars(rank(tally(f, c => { const o = [];
             if (isGa(c) && nerveBlocks(c).length) o.push('GA + nerve block');
@@ -11268,7 +11335,7 @@ const D2 = (() => {
 
     { id: 'monitoring', icon: '🖥️', title: 'Monitoring, vascular access and blood', charts: [
       { t: 'Advanced monitoring', b: f => bars(rank(tally(f, monitors)), { color: C.blue, note: n(f.filter(c => monitors(c).length).length, 'cases with advanced monitoring') }), e: 'None ticked in this filter' },
-      { t: 'BIS / Entropy use by GA technique', b: f => { const a = f.filter(depthAsked), g = a.filter(gaOnly), cb = a.filter(c => isGa(c) && !gaOnly(c));
+      { t: 'BIS / Entropy / EEG use by GA technique', b: f => { const a = f.filter(depthAsked), g = a.filter(gaOnly), cb = a.filter(c => isGa(c) && !gaOnly(c));
           const e = [['TIVA', 'TIVA'], ['Volatile + TIVA', 'Volatile + TIVA'], ['Volatile', 'Volatile'], ['', 'Technique not recorded']].map(([t, l]) => { const x = g.filter(c => gaTech(c) === t); return [l, pc(x.filter(hasDepth).length, x.length), x]; })
             .concat([['Spinal / epidural + GA', pc(cb.filter(hasDepth).length, cb.length), cb]]).filter(x => x[2].length);
           return bars(e, { fmt: v => v + '%', color: C.blue, tip: i => e[i][2].filter(hasDepth).length + ' of ' + e[i][2].length + ' cases', note: e.map(x => x[0] + ' ' + x[2].filter(hasDepth).length + '/' + x[2].length).join(' · ') }); }, e: 'No GA cases in this filter' },
@@ -11516,7 +11583,7 @@ const D2 = (() => {
     { t: 'HbA1c available', why: 'Elective diabetic patients since v5.0 (UK CPOC: within 3 months)', goal: 90, den: c => a1cAsked(c) && elective(c), ok: c => c.hba1c != null },
     { t: 'HbA1c below 8.5%', why: 'Elective diabetic patients with a value (UK CPOC limit; ADA suggests below 8%)', goal: 90, den: c => isDiabetic(c) && elective(c) && c.hba1c != null, ok: c => c.hba1c < A1C_CUT.high, show: c => 'HbA1c ' + d1(c.hba1c) + '%' },
     ['Anaesthetic practice'],
-    { t: 'BIS or Entropy during TIVA', why: 'Theatre GA cases with TIVA or volatile + TIVA', goal: 90, den: c => isGa(c) && depthAsked(c) && /TIVA/.test(gaTech(c)), ok: hasDepth },
+    { t: 'BIS, Entropy or EEG during TIVA', why: 'Theatre GA cases with TIVA or volatile + TIVA', goal: 90, den: c => isGa(c) && depthAsked(c) && /TIVA/.test(gaTech(c)), ok: hasDepth },
     { t: 'Ultrasound for nerve blocks', why: 'Cases with a block and the guidance recorded', goal: null, den: c => nerveBlocks(c).length > 0 && !!c.blockGuidance, ok: c => /ultrasound/i.test(c.blockGuidance) },
     { t: 'Spinal in at the first attempt', why: 'Spinals and CSEs with attempts recorded', goal: null, den: c => spinalAsked(c) && !!(c.spinalDetails && c.spinalDetails.attempts), ok: c => Number(c.spinalDetails.attempts) === 1 },
     ['Outcome'],
@@ -11637,7 +11704,7 @@ const D2 = (() => {
       ['Regional / neuraxial', ...share(live.filter(isRegional).length, live.length)],
       ['Nerve blocks', num(blk), infil ? 'plus ' + num(infil) + ' surgeon infiltrations' : 'performed'],
       ['TIVA share of GA', ...share(gaT.filter(c => /TIVA/.test(gaTech(c))).length, gaT.length)],
-      ['BIS / Entropy in GA', ...share(ga.filter(hasDepth).length, ga.length)],
+      ['BIS / Entropy / EEG in GA', ...share(ga.filter(hasDepth).length, ga.length)],
       ['Spinal, first attempt', ...share(sp.filter(c => Number(c.spinalDetails.attempts) === 1).length, sp.length)],
       ['Lines placed', num(sum(f, c => (c.lines || []).length)), 'in ' + num(count(c => (c.lines || []).length)) + ' cases'],
       ['Two or more comorbidities', ...share(cmb.filter(c => cmbs(c).length >= 2).length, cmb.length)],
@@ -11776,16 +11843,19 @@ const D2 = (() => {
     const blocks = [].concat(...f.map(nerveBlocks));
     const kids = f.filter(c => years(c) != null && years(c) < 12).length;
 
+    // v5.10: my robotic cases, where the surgical approach was recorded as Robotic
+    const isRob = c => c.surgicalApproach === 'Robotic', rbAll = everMine.filter(isRob), rbNow = f.filter(isRob);
     const tiles = [
       ['Cases', num(N), num(first) + ' as primary · ' + num(N - first) + ' as secondary'],
       ['Theatre hours', num(Math.round(hrs)), 'total case duration'],
       ['Emergencies', num(emer), N ? pc(emer, N) + '% of my cases' : ''],
       ['Outside-OT calls', num(calls.length), num(calls.filter(e => e.urgency === 'Emergency').length) + ' emergency'],
       ['Nerve blocks', num(blocks.length), 'in ' + num(f.filter(c => nerveBlocks(c).length).length) + ' cases'],
-      ['Children under 12', num(kids), 'cases']
+      ['Children under 12', num(kids), 'cases'],
+      ['Robotic cases', num(rbNow.length), N ? pc(rbNow.length, N) + '% of my cases · ' + num(rbAll.length) + ' in all periods' : num(rbAll.length) + ' in all periods']
     ];
 
-    const icons = ['🩺', '⏱', '🚨', '☎', '🎯', '🧒'];
+    const icons = ['🩺', '⏱', '🚨', '☎', '🎯', '🧒', '🤖'];
 
     // Horizontal bars, share of my cases
     const list = (entries, of) => entries.map(([l, v]) => `<div class="md-row"><div class="md-top"><span>${escapeHtml(SHORT[l] || l)}</span><b>${num(v)}</b></div>
@@ -11798,7 +11868,7 @@ const D2 = (() => {
     const compare = [
       ['Regional or neuraxial', 'cases', live, isRegional, dep.reg],
       ['TIVA', 'GA cases with a technique', c => gaOnly(c) && !!gaTech(c), c => /TIVA/.test(gaTech(c)), dep.tiva],
-      ['BIS / Entropy', 'theatre GA cases', c => isGa(c) && depthAsked(c), hasDepth, dep.bis]
+      ['BIS / Entropy / EEG', 'theatre GA cases', c => isGa(c) && depthAsked(c), hasDepth, dep.bis]
     ].map(([label, base, den, hit, d]) => {
       const a = f.filter(den), x = a.filter(hit).length, dp = pc(d[0], d[1]), ok = a.length >= 5, p = pc(x, a.length);
       return `<div class="md-row"><div class="md-top"><span>${label}</span><b>${ok ? p + '%' : a.length ? num(x) + ' of ' + num(a.length) : '—'}</b></div>
@@ -11845,7 +11915,7 @@ const D2 = (() => {
       <div class="md-sub">Me and the department</div><div class="md-note">The dark line is the department. Case mix differs, so this is for learning, not for ranking anyone. Percentages need 10 cases.</div>
       <div class="md-grid md-three" id="mdBeside" style="margin:10px 0 0;">
         ${card('NORA and labour analgesia', 'Primary or assisting anaesthetist', beside('nora', 'NORA, share of cases') + beside('lab', 'Labour analgesia worked first time') + beside('resite', 'Labour analgesia resited') + beside('toGA', 'NORA: sedation changed to GA'), '#6A3FA0')}
-        ${card('Audit goals', 'Goals are proposals', beside('hb', 'Pre-op Hb recorded', 95) + beside('a1c', 'HbA1c recorded, elective diabetic patients', 90) + beside('bis', 'BIS or Entropy during TIVA', 90), '#00796B')}
+        ${card('Audit goals', 'Goals are proposals', beside('hb', 'Pre-op Hb recorded', 95) + beside('a1c', 'HbA1c recorded, elective diabetic patients', 90) + beside('bis', 'BIS, Entropy or EEG during TIVA', 90), '#00796B')}
         ${card('Hours and records', 'Cases with wheel-in and wheel-out times; my own entries', beside('ooh', 'Cases started out of hours') + beside('fill', 'Key details filled in'), '#B45309')}
       </div>`;
     // This month in our department: always the current month, whatever period is chosen
@@ -11934,6 +12004,14 @@ const D2 = (() => {
       ${older > 0 ? `<div class="md-note md-new-w">⏳ ${num(older)} older ${older === 1 ? 'entry is' : 'entries are'} still waiting to be sent from this device.</div>` : ''}
       ${dataState === 'offline' ? '<div class="md-note md-new-w">Could not reach the Sheet. Showing what is on this device.</div>' : ''}</section>`;
 
+    // v5.10: robotic cases by month and specialty; shown once there is one
+    const rbM = six.map(m => rbAll.filter(c => String(c.date || '').startsWith(m.key)).length), rbX = Math.max(1, ...rbM), rbHr = rbNow.reduce((t, c) => t + (Number(c.durationMin) || 0), 0) / 60;
+    const robHtml = !rbAll.length ? '' : `<h2 class="md-sec" id="mdRobotic">🤖 My robotic cases</h2><div class="md-note">Same period, as primary or assisting anaesthetist${rbNow.length ? ': ' + num(rbNow.length) + (rbNow.length === 1 ? ' case, ' : ' cases, ') + hrText(rbHr) : ''}. Counted when the surgical approach is recorded as Robotic.</div>
+      <div class="md-grid md-three">
+        ${card('Robotic cases per month', 'Last 6 months; the current month is to date', `<div class="md-months">${six.map((m, i) => `<div><b>${num(rbM[i])}</b><i style="height:${Math.max(2, Math.round(rbM[i] / rbX * 80))}px"></i>${escapeHtml(m.label)}</div>`).join('')}</div>`, '#37474F')}
+        ${card('By specialty', 'Share of my robotic cases', rbNow.length ? list(top(tally(rbNow, c => c.specialty)), rbNow.length) : '<div class="md-row">None in this period.</div>', '#1565C0')}
+        ${card('Latest', 'Newest first', rbNow.length ? rbNow.slice().sort((a, b) => String(b.date).localeCompare(String(a.date))).slice(0, 4).map(c => `<div class="md-row"><b>${escapeHtml(c.procedure || c.specialty || '')}</b><div class="md-dept">${escapeHtml([formatDate(c.date), c.location, formatDuration(c.durationMin)].filter(Boolean).join(' · '))}</div></div>`).join('') : '<div class="md-row">None in this period.</div>', '#AD1457')}
+      </div>`;
     const none = '<div class="md-row">No cases in this period.</div>';
     const names = { '1m': 'This month', '3m': '3 months', all: 'All' };
     const span = { '1m': 'This month to date', '3m': 'Since 1 ' + ms[0].label.replace(/ (\d\d)$/, ' 20$1'), all: 'All registry cases' }[minePeriod];
@@ -11948,6 +12026,7 @@ const D2 = (() => {
         ${card('My case mix', 'Top specialties', N ? list(top(tally(f, c => c.specialty)), N) + `<div class="md-sub">ASA grade</div>` + list(asaE, asaN) : none, '#7B1FA2')}
         ${card('My techniques', 'Main technique', N ? list(rank(tally(f, grp)), N) + `<div class="md-sub">Most frequent nerve blocks</div>` + (blocks.length ? list(top(blocks.reduce((m, b) => (m[b] = (m[b] || 0) + 1, m), {})), blocks.length) : '<div class="md-row">None in this period.</div>') : none, '#B45309')}
       </div>
+      ${robHtml}
       ${noraHtml}
       ${critHtml}
       ${csaHtml}
@@ -11977,7 +12056,7 @@ const D2 = (() => {
     host.querySelectorAll('[data-p]').forEach(b => b.addEventListener('click', () => { minePeriod = b.dataset.p; mine(); host.querySelector(`[data-p="${minePeriod}"]`).focus(); }));
   }
 
-  return { render, cards, completeness, checks, openAll, mine, SECTIONS, RATES, fillOf };
+  return { render, cards, completeness, checks, openAll, mine, isRegional, incident, SECTIONS, RATES, fillOf };
 })();
 
 function renderCharts() { D2.render(); renderQiCharts(); }
