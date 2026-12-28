@@ -1931,6 +1931,24 @@ table.data-table {
   border-color: #5C0017;
 }
 
+/* v5.9: continuous spinal (catheter) */
+.csa-btn { width: 100%; min-height: 46px; margin-top: 14px; padding: 10px 12px; border: 1.5px solid #1E5A9F; border-radius: 10px; background: #fff; color: #1E5A9F; font: 700 14px/1.3 'DM Sans', sans-serif; cursor: pointer; text-align: left; }
+.csa-btn small { display: block; font-weight: 400; font-size: 12px; } .csa-btn.on { background: #1E5A9F; color: #fff; }
+.csa-btn::before { content: '○ '; } .csa-btn.on::before { content: '✓ '; }
+#csaPanel_f { margin-top: 10px; padding: 12px; background: #EAF2FC; border: 1.5px solid #B9D2F0; border-radius: 10px; }
+.csa-f { margin-top: 12px; } .csa-f:first-child { margin-top: 0; }
+.csa-l { display: block; font-size: 13px; font-weight: 600; color: #1A2B42; margin-bottom: 6px; } .csa-l .opt { font-weight: 400; font-size: 11px; color: #4A5A70; background: none; } .csa-l .req, .csa-label .req { color: #B3261E; }
+.csa-h { margin: 16px 0 8px; padding-top: 12px; border-top: 1px solid #B9D2F0; font-size: 13.5px; font-weight: 700; color: #1E5A9F; }
+.csa-2 { margin-top: 12px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; align-items: end; } .csa-2 .input { width: 100%; } .csa-gap { margin-top: 8px; }
+#view-entry #csaPanel_f .pill { min-height: 40px; } #view-entry #csaPanel_f .pill.on { background: #1E5A9F; border-color: #1E5A9F; color: #fff; }
+.csa-out { margin-top: 8px; padding: 9px 11px; border-radius: 8px; background: #fff; font-size: 13px; color: #1A2B42; } .csa-out b { font-size: 16px; } .csa-out.warn { background: #FFF0D6; color: #6B3F00; }
+.csa-hint { margin-top: 8px; font-size: 12px; color: #4A5A70; }
+.csa-label { display: flex; gap: 10px; align-items: flex-start; margin-top: 10px; padding: 11px; border-radius: 8px; background: #FFF0D6; font-size: 13.5px; color: #4E2F00; } .csa-label input { width: 22px; height: 22px; flex: none; }
+.csa-more { margin-top: 14px; min-height: 42px; border: 0; background: none; color: #1E5A9F; font: 700 13.5px 'DM Sans', sans-serif; cursor: pointer; padding: 0; }
+.csa-miss { outline: 2px solid #B3261E; outline-offset: 5px; border-radius: 6px; }
+.csa-label.hidden, #csaPanel_f.hidden, #csaRow.hidden, #csaPanel_f .hidden { display: none; }
+#csaPanel .nr-hero { background: linear-gradient(120deg, #0F2F5C 0%, #1E5A9F 60%, #0B7270 100%); }
+
 /* Epidural level / LOR pills */
 #view-entry [data-group="epiduralLevel"] .pill.on,
 #view-entry [data-group="epiduralLor"] .pill.on {
@@ -2790,7 +2808,7 @@ table.data-table {
     <div class="login-logo">⚕</div>
     <div class="login-hospital">KIMS Hospital · Electronic City</div>
     <h1>Anaesthesia Department</h1>
-    <p class="sub">Case Registry &amp; Statistics <span style="opacity:0.6;">· v5.8</span></p>
+    <p class="sub">Case Registry &amp; Statistics <span style="opacity:0.6;">· v5.9</span></p>
     <label for="doctorSelect">Select your name</label>
     <select id="doctorSelect">
       <option value="">-- Choose doctor --</option>
@@ -2825,7 +2843,7 @@ table.data-table {
         <span class="nav-brand-icon">⚕</span>
         <div class="nav-brand-text">
           <span class="nav-brand-hospital">KIMS Ecity</span>
-          <span class="nav-brand-name">Anaesthesia Registry <span style="opacity:0.55;font-weight:400;">v5.8</span></span>
+          <span class="nav-brand-name">Anaesthesia Registry <span style="opacity:0.55;font-weight:400;">v5.9</span></span>
         </div>
       </div>
       <button class="nav-btn" data-view="entry">✎ <span class="lbl-long">OT Case</span></button>
@@ -3155,6 +3173,7 @@ table.data-table {
                   <div class="pill-grid" data-group="spinalNeedle">
                     <button type="button" class="pill small" data-val="Whitacre (pencil point)">Whitacre (pencil point)</button>
                     <button type="button" class="pill small" data-val="Quincke (cutting)">Quincke (cutting)</button>
+                    <button type="button" class="pill small" data-val="Sprotte (pencil point)">Sprotte (pencil point)</button>
                   </div>
                 </div>
                 <!-- v5 Ecity: Intrathecal opioid audit -->
@@ -3171,6 +3190,9 @@ table.data-table {
                     </div>
                   </div>
                 </div>
+                <!-- v5.9: continuous spinal (catheter), see CSA -->
+                <div id="csaRow" class="hidden"><button type="button" class="csa-btn" id="csaBtn" aria-pressed="false">Catheter technique (continuous spinal)<small>Tap if a spinal catheter was used or tried</small></button>
+                <div id="csaPanel_f" class="hidden"></div></div>
               </div>
             </div>
 
@@ -3352,7 +3374,7 @@ table.data-table {
             </div>
 
             <div class="chk-group">
-              <div class="chk-group-title">Other Special</div>
+              <div class="chk-group-title">Special anaesthesia techniques and other</div>
               <div class="chk-grid" id="grp-other"></div>
             </div>
           </div>
@@ -4837,7 +4859,7 @@ const AIRWAY = ['Video Laryngoscopy','McCoy Laryngoscope blade','Fibreoptic Bron
 const OLV = ['Double-Lumen ETT (left)','Double-Lumen ETT (right)','Bronchial Blocker','One-lung ventilation (other)'];
 const LINES = ['Arterial line — Radial','Arterial line — Femoral/other','CVC — Internal Jugular','CVC — Subclavian','CVC — Femoral','PICC','Introducer/Cordis sheath','Pulmonary Artery Catheter (PAC/Swan-Ganz)','Pacing wire','Intraosseous (IO) access'];
 const MONITORING = ['Intraoperative TOE/TEE','BIS','Entropy','EEG monitoring','SSEP/MEP neuromonitoring','NIRS / Cerebral oximetry','Continuous Cardiac Output (PiCCO/LiDCO/FloTrac)','Train-of-Four (TOF)'];
-const OTHER_SPECIAL = ['Cell salvage (intraop)','Deliberate hypotension','Awake craniotomy','Total IV Anaesthesia (TIVA)','High-frequency jet ventilation','Prone positioning (planned)'];
+const OTHER_SPECIAL = ['Cell salvage (intraop)','Deliberate hypotension','Awake craniotomy','Total IV Anaesthesia (TIVA)','High-frequency jet ventilation','Prone positioning (planned)','Continuous spinal (catheter)'];
 // v4.4 — anaesthesia-related complications.
 // Four former entries (Failed spinal / Failed epidural / Failed block /
 // Change of anaesthesia plan) were promoted to the Quality Indicators
@@ -5764,6 +5786,7 @@ function initForm() {
     });
   }
 
+  setTimeout(CSA.init, 0);   // v5.9
   // Show/hide anaesthesia-type-specific sub-fields
   const atypeGrp = document.querySelector('[data-group="atype"]');
   atypeGrp.addEventListener('click', () => {
@@ -6560,7 +6583,7 @@ const NF = (() => {
       noraWorked: worked, noraProblem: /Partly|not/.test(worked) ? ticked('prob') : [], noraResited: sp ? '' : val('resite'), noraResiteResult: resited ? val('resiteOk') : '',
       noraLA: la, noraLAConc: laC, noraOpioid: op, noraOpioidConc: opC, noraOpioidDose: opD, noraSolution: sp ? '' : val('base'), noraMode: sp || !lab ? [] : ticked('mode'), noraPump: sp ? '' : val('pump'),
       noraPlanChange: plan, noraPlanReason: plan && plan !== 'No' ? val('planWhy') : '', noraResult: res,
-      registryVersion: 'v5.8', createdAt: new Date().toISOString()
+      registryVersion: 'v5.9', createdAt: new Date().toISOString()
     } };
   }
 
@@ -6695,9 +6718,11 @@ async function submitCase(e) {
   // v5.1: critical illness, and the organs of a deceased donor
   const ci = CI.collect('f'), noOrgan = formIsDonor() && !document.querySelector('[data-cat="organ"]:checked');
   missing.push(...ci.missing);
+  const csa = CSA.collect(); missing.push(...csa.missing);   // v5.9
   if (noOrgan) missing.push('Organs retrieved');
 
   if (missing.length) {
+    if (csa.missing.length === missing.length) { showToast('Missing: ' + missing.slice(0, 3).join(', ') + (missing.length > 3 ? ' and ' + (missing.length - 3) + ' more' : ''), true); CSA.show(csa.first); return; }
     showToast('Missing: ' + missing.join(', '), true);
     const basics = document.querySelector('[data-section="basics"]');
     if (!basics.classList.contains('open')) basics.querySelector('.accordion-head').click();
@@ -6713,6 +6738,7 @@ async function submitCase(e) {
   }
   if (hb.error) { showToast(hb.error, true); hbShowProblem(hb.error, true); return; }
   if (a1c.error) { showToast(a1c.error, true); a1cProblem(a1c.error, true); return; }
+  if (csa.error) { showToast(csa.error, true); CSA.show(csa.first); return; }
   if (ci.error) { showToast(ci.error, true); CI.show('f'); return; }   // v5.1
   // v5.0: an unusual time is asked about once; pressing Save again accepts it
   if (tt.odd && ttAccepted !== tt.key) {
@@ -6799,13 +6825,14 @@ async function submitCase(e) {
     // v5 Ecity: intrathecal opioids
     const itm = parseInt(document.getElementById('f_it_morphine_mcg').value, 10);
     const itf = parseInt(document.getElementById('f_it_fentanyl_mcg').value, 10);
-    if (sa || ss || sn || !isNaN(itm) || !isNaN(itf)) {
+    if (sa || ss || sn || !isNaN(itm) || !isNaN(itf) || csa.data) {
       spinalDetails = {
         attempts: isNaN(sa) ? null : sa,
         spaces: isNaN(ss) ? null : ss,
         needleType: sn || null,
         itMorphineMcg: isNaN(itm) ? null : itm,
-        itFentanylMcg: isNaN(itf) ? null : itf
+        itFentanylMcg: isNaN(itf) ? null : itf,
+        ...(csa.data ? { csa: csa.data } : {})
       };
     }
   }
@@ -6878,7 +6905,7 @@ async function submitCase(e) {
     // v5.0
     patientInitials: initials, theatreTimes: tt.text, hba1c: a1c.value, hba1cNotDone: a1c.notDone ? 'Yes' : '',
     ...ci.fields,   // v5.1
-    registryVersion: 'v5.8',
+    registryVersion: 'v5.9',
     createdAt: new Date().toISOString()
   };
 
@@ -6920,7 +6947,183 @@ async function submitCase(e) {
   }
 }
 
+/* ============================================================
+   CONTINUOUS SPINAL (CATHETER) — v5.9 (Dec 2026). Same code at both sites.
+   Opened by the "Catheter technique" button in Spinal details, or by the
+   "Continuous spinal (catheter)" tick under Special anaesthesia techniques.
+   Kept inside the existing spinalDetails column, as spinalDetails.csa:
+   no new Sheet column. What happens after recovery (headache, nerve check,
+   infection, removal date) belongs in the pain service app, not here.
+   ============================================================ */
+const CSA_TICK = 'Continuous spinal (catheter)', CSA_CATH = 'Spinal catheter', CSA_KIT = 'Pajunk IntraLong 21G / 25G';
+const CSA = (() => {
+  const Q = {
+    placed: ['Yes', 'Could not be placed'],
+    reasons: ['Severe aortic stenosis', 'Low ejection fraction', 'Pulmonary hypertension', 'Severe lung disease', 'Frail elderly', 'Difficult airway', 'Long surgery', 'Accidental dural puncture', 'Other'],
+    kit: [CSA_KIT, 'Epidural set used', 'Other'],
+    level: ['L1–L2', 'L2–L3', 'L3–L4', 'L4–L5', 'L5–S1', 'Thoracic'],
+    drug: ['Bupivacaine', 'Levobupivacaine', 'Ropivacaine', 'Chloroprocaine'],
+    baricity: ['Heavy', 'Plain'], topBaricity: ['Same', 'Heavy', 'Plain'],
+    block: ['T4 or higher', 'T5–T6', 'T7–T8', 'T9–T10', 'T11–T12', 'L1 or lower'],
+    vaso: ['None', 'Bolus only', 'Infusion'],
+    result: ['Worked well', 'Needed supplement', 'Converted to GA'],
+    end: ['Removed in theatre', 'Left in'],
+    csf: ['Yes', 'No'], paraes: ['None', 'Brief', 'Persistent']
+  };
+  const STRENGTH = { Bupivacaine: 0.5, Levobupivacaine: 0.5, Ropivacaine: 0.75, Chloroprocaine: 1 };
+  const $ = id => document.getElementById(id), box = () => $('csaPanel_f');
+  const r2 = v => Math.round(v * 100) / 100;
+  const nv = id => { const v = $(id).value.trim(); return v === '' || isNaN(Number(v)) ? null : Number(v); };
+  const val = k => { const b = box().querySelector(`[data-csa="${k}"] .on`); return b ? b.dataset.val : ''; };
+  const vals = k => [...box().querySelectorAll(`[data-csa="${k}"] .on`)].map(b => b.dataset.val);
+  const set = (k, v) => box().querySelectorAll(`[data-csa="${k}"] .pill`).forEach(b => press(b, b.dataset.val === v));
+  const press = (b, on) => { b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); };
+  const tick = () => document.querySelector(`[data-cat="other"][value="${CSA_TICK}"]`);
+  const cath = () => document.querySelector(`[data-cat="catheters"][value="${CSA_CATH}"]`);
+  const isSpinal = () => getGroupValue('atype') === 'Spinal';
+  const isOn = () => $('csaBtn').classList.contains('on') && isSpinal();
+  const pills = k => `<div class="pill-grid" data-csa="${k}">${Q[k].map(v => `<button type="button" class="pill small" aria-pressed="false" data-val="${v}">${v}</button>`).join('')}</div>`;
+  const f = (k, label, body, cls) => `<div class="csa-f${cls ? ' ' + cls : ''}" id="csa_${k}F"><div class="csa-l">${label}</div>${body}</div>`;
+  const numb = (id, label, ph, step, max) => `<div><label class="csa-l" for="${id}">${label}</label><input type="number" inputmode="decimal" class="input" id="${id}" min="0" max="${max}" step="${step}" placeholder="${ph}"></div>`;
+  const REQ = ' <span class="req">*</span>', OPT = ' <span class="opt">optional</span>';
+
+  function init() {
+    box().innerHTML =
+      f('placed', 'Catheter placed?' + REQ, pills('placed')) +
+      f('reasons', 'Why a catheter? Tick all that apply' + REQ, pills('reasons')) +
+      f('kit', 'Make' + REQ, pills('kit') + '<input type="text" class="input csa-gap hidden" id="csa_kitOther" maxlength="60" aria-label="Make and gauge" placeholder="Make and gauge, e.g. 18G needle, 20G catheter">') +
+      f('level', 'Space used' + REQ, pills('level')) +
+      `<div id="csa_in">
+        <div class="csa-h">Length in the spinal space</div>
+        <div class="csa-2" id="csa_depthF">${numb('csa_toCsf', 'Skin to CSF (cm)' + REQ, 'e.g. 5', 0.5, 20)}${numb('csa_atSkin', 'Mark at skin (cm)' + REQ, 'e.g. 8', 0.5, 40)}</div>
+        <div class="csa-out" id="csa_spaceOut" aria-live="polite"></div>
+        <div class="csa-h">First dose</div>
+        ${f('drug', 'Drug' + REQ, pills('drug'))}
+        ${f('baricity', 'Heavy or plain' + REQ, pills('baricity'))}
+        <div class="csa-2" id="csa_doseF">${numb('csa_conc', 'Strength (%)' + REQ, '0.5', 0.05, 5)}${numb('csa_firstMl', 'First dose (ml)' + REQ, 'e.g. 1', 0.1, 10)}</div>
+        <div class="csa-h">Top-ups through the catheter</div>
+        <div class="csa-2" id="csa_topF">${numb('csa_topN', 'How many' + REQ, '0 if none', 1, 40)}${numb('csa_topMl', 'All top-ups together (ml)', 'e.g. 1.5', 0.1, 40)}</div>
+        ${f('topBaricity', 'Top-up solution, same drug and strength' + OPT, pills('topBaricity'))}
+        <div class="csa-out" id="csa_doseOut" aria-live="polite"></div>
+        <div class="csa-hint">Count only what reached the patient; leave out the ml used to fill the catheter and filter. Opioid doses go under Intrathecal opioids above.</div>
+        <div class="csa-h">How it went</div>
+        ${f('block', 'Highest block before incision' + REQ, pills('block'))}
+        ${f('vaso', 'Vasopressor' + REQ, pills('vaso'))}
+        ${f('result', 'Result' + REQ, pills('result'))}
+        ${f('end', 'Catheter at the end' + REQ, pills('end'))}
+        <label class="csa-label hidden" id="csa_labelF"><input type="checkbox" id="csa_label"> <span>Catheter labelled <b>SPINAL, not epidural</b>, and told to the receiving team${REQ}</span></label>
+        <button type="button" class="csa-more" id="csa_more" aria-expanded="false">＋ More details (optional)</button>
+        <div id="csa_opt" class="hidden">
+          ${f('csf', 'CSF drawn back through the catheter', pills('csf'))}
+          ${f('paraes', 'Paraesthesia', pills('paraes'))}
+          <div class="csa-2">${numb('csa_lowMap', 'Lowest MAP (mmHg)', 'e.g. 62', 1, 200)}${numb('csa_firstTop', 'First top-up after (min)', 'e.g. 20', 1, 600)}</div>
+        </div>
+      </div>`;
+    $('csaBtn').addEventListener('click', () => turn(!$('csaBtn').classList.contains('on')));
+    box().addEventListener('click', e => {
+      const b = e.target.closest('.pill'); if (!b) return;
+      const k = b.parentElement.dataset.csa, was = b.classList.contains('on');
+      if (k === 'reasons') press(b, !was); else { set(k, null); if (!was) press(b, true); }
+      if (k === 'drug' && !was) $('csa_conc').value = STRENGTH[b.dataset.val];
+      if (k === 'kit' && val('kit') === CSA_KIT && !getGroupValue('spinalNeedle')) setGroupValue('spinalNeedle', 'Sprotte (pencil point)');
+      if (k === 'end' && cath()) cath().checked = val('end') === 'Left in';
+      mark(k, false); sync();
+    });
+    box().addEventListener('input', e => { const w = e.target.closest('.csa-2, .csa-f, .csa-label'); if (w) w.classList.remove('csa-miss'); sync(); });
+    $('csa_more').addEventListener('click', () => { const on = $('csa_opt').classList.toggle('hidden'); $('csa_more').setAttribute('aria-expanded', on ? 'false' : 'true'); });
+    // the tick under special techniques opens the same questions
+    if (tick()) tick().addEventListener('change', () => {
+      if (tick().checked && !isSpinal()) { const p = document.querySelector('[data-group="atype"] [data-val="Spinal"]'); if (p) p.click(); }
+      turn(tick().checked);
+      if (tick().checked) setTimeout(() => $('csaBtn').scrollIntoView({ behavior: 'smooth', block: 'center' }), 60);
+    });
+    document.querySelector('[data-group="atype"]').addEventListener('click', () => setTimeout(() => { if (!isSpinal()) turn(false); sync(); }, 1));
+    sync();
+  }
+  function turn(on) {
+    const was = $('csaBtn').classList.contains('on');
+    $('csaBtn').classList.toggle('on', on); $('csaBtn').setAttribute('aria-pressed', on ? 'true' : 'false');
+    if (tick()) tick().checked = on;
+    if (was && !on) clear();
+    sync();
+  }
+  function clear() {
+    if (val('end') === 'Left in' && cath()) cath().checked = false;
+    box().querySelectorAll('.pill').forEach(b => press(b, false));
+    box().querySelectorAll('input').forEach(i => { if (i.type === 'checkbox') i.checked = false; else i.value = ''; });
+    box().querySelectorAll('.csa-miss').forEach(x => x.classList.remove('csa-miss'));
+    $('csa_opt').classList.add('hidden'); $('csa_more').setAttribute('aria-expanded', 'false');
+  }
+  function reset() { turn(false); clear(); sync(); }
+  function numbers() {
+    const a = nv('csa_toCsf'), b = nv('csa_atSkin'), conc = nv('csa_conc'), first = nv('csa_firstMl'), n = nv('csa_topN'), top = n === 0 ? 0 : nv('csa_topMl');
+    const mg = ml => conc == null || ml == null ? null : r2(ml * conc * 10);
+    const total = first == null || top == null ? null : r2(first + top);
+    return { a, b, space: a == null || b == null ? null : r2(b - a), conc, first, n, top, firstMg: mg(first), total, totalMg: mg(total) };
+  }
+  function sync() {
+    $('csaRow').classList.toggle('hidden', !isSpinal());
+    box().classList.toggle('hidden', !isOn());
+    $('csa_in').classList.toggle('hidden', val('placed') !== 'Yes');
+    $('csa_kitOther').classList.toggle('hidden', !val('kit') || val('kit') === CSA_KIT);
+    $('csa_labelF').classList.toggle('hidden', val('end') !== 'Left in');
+    const x = numbers(), s = $('csa_spaceOut'), d = $('csa_doseOut');
+    s.className = 'csa-out' + (x.space != null && (x.space < 2.5 || x.space > 5) ? ' warn' : '');
+    s.innerHTML = x.space == null ? 'Length in the space is worked out for you' : x.space <= 0 ? 'The mark at skin must be more than the skin-to-CSF depth'
+      : `<b>${x.space} cm</b> in the spinal space` + (x.space < 2.5 ? '. Short: the side holes take up the first 2.2 cm of the IntraLong catheter' : x.space > 5 ? '. Longer than usual: please check' : '');
+    d.innerHTML = x.firstMg == null ? 'Doses in mg are worked out for you' : `First dose <b>${x.firstMg} mg</b>` + (x.totalMg == null ? '' : ` · total <b>${x.totalMg} mg</b> in ${x.total} ml`);
+  }
+  const mark = (k, on) => { const e = $('csa_' + k + 'F'); if (e) e.classList.toggle('csa-miss', on); };
+  // { on, missing: [names], error, first: field to show, data }
+  function collect() {
+    if (!isOn()) return { on: false, missing: [], data: null };
+    const miss = [], keys = [], need = (bad, name, k) => { if (bad) { miss.push('Spinal catheter: ' + name); keys.push(k); } mark(k, !!bad); };
+    const placed = val('placed'), yes = placed === 'Yes', x = numbers(), kit = val('kit'), other = $('csa_kitOther').value.trim();
+    need(!placed, 'placed or not', 'placed'); need(!vals('reasons').length, 'reason', 'reasons'); need(!kit || (kit === 'Other' && !other), 'make', 'kit'); need(!val('level'), 'space used', 'level');
+    if (yes) {
+      need(x.a == null || x.b == null, 'depths', 'depth'); need(!val('drug'), 'drug', 'drug'); need(!val('baricity'), 'heavy or plain', 'baricity');
+      need(!x.conc || !x.first, 'first dose', 'dose'); need(x.n == null || (x.n > 0 && !x.top), 'top-ups (0 if none)', 'top');
+      need(!val('block'), 'highest block', 'block'); need(!val('vaso'), 'vasopressor', 'vaso'); need(!val('result'), 'result', 'result'); need(!val('end'), 'removed or left in', 'end');
+      need(val('end') === 'Left in' && !$('csa_label').checked, 'label check', 'label');
+    }
+    let error = '', first = keys[0];
+    if (!miss.length && yes) {
+      if (x.space <= 0) { error = 'Spinal catheter: the mark at skin must be more than the skin-to-CSF depth.'; first = 'depth'; }
+      else if (x.space > 15) { error = 'Spinal catheter: ' + x.space + ' cm in the space cannot be right. Please check the two depths.'; first = 'depth'; }
+      else if (x.conc > 5 || x.first > 10) { error = 'Spinal catheter: please check the strength and the first dose.'; first = 'dose'; }
+      else if (x.n % 1 || x.top > 40) { error = 'Spinal catheter: please check the top-ups.'; first = 'top'; }
+      if (error) mark(first, true);
+    }
+    const data = { placed: yes, reasons: vals('reasons'), kit: kit === CSA_KIT ? kit : [kit, other].filter(Boolean).join(': '), level: val('level') || null };
+    if (yes) Object.assign(data, { toCsfCm: x.a, atSkinCm: x.b, inSpaceCm: x.space, drug: val('drug'), baricity: val('baricity'), concPct: x.conc, firstMl: x.first, firstMg: x.firstMg,
+      topUps: x.n, topUpMl: x.top, topUpBaricity: x.n > 0 ? (val('topBaricity') || 'Same') : null, totalMl: x.total, totalMg: x.totalMg,
+      block: val('block'), vasopressor: val('vaso'), result: val('result'), atEnd: val('end'), labelled: val('end') === 'Left in' ? $('csa_label').checked : null,
+      csfAspirated: val('csf') || null, paraesthesia: val('paraes') || null, lowestMap: nv('csa_lowMap'), firstTopUpMin: nv('csa_firstTop') });
+    return { on: true, missing: miss, error, first, data };
+  }
+  function show(k) {
+    const s = document.querySelector('[data-section="anaesth"]'); if (s && !s.classList.contains('open')) s.querySelector('.accordion-head').click();
+    setTimeout(() => { const e = $('csa_' + k + 'F'); if (e) e.scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 80);
+  }
+  // One case in one line, and in full
+  const of = c => (c.spinalDetails && c.spinalDetails.csa) || null;
+  const outcome = d => !d.placed ? 'Could not be placed' : d.result;
+  const line = c => { const d = of(c); if (!d) return c.procedure || 'Spinal catheter ticked, no details';
+    return [c.procedure, d.level, ...(d.placed ? [d.inSpaceCm + ' cm in space', d.firstMl + ' ml, then ' + (d.topUps ? d.topUps + ' top-up' + (d.topUps > 1 ? 's' : '') : 'no top-ups') + ', ' + d.totalMg + ' mg in all', d.vasopressor === 'None' ? 'no vasopressor' : 'vasopressor ' + d.vasopressor.toLowerCase()] : []), outcome(d)].filter(Boolean).join(' · '); };
+  const rows = c => { const d = of(c); if (!d) return [];
+    const j = a => escapeHtml(a.filter(Boolean).join(' · ')), out = [['Continuous spinal', j([outcome(d), d.reasons.join(', ')])], ['Spinal catheter', j([d.kit, d.level])]];
+    if (!d.placed) return out;
+    out.push(['Catheter length', j([d.inSpaceCm + ' cm in the space', 'CSF at ' + d.toCsfCm + ' cm', d.atSkinCm + ' cm at skin'])],
+      ['Spinal first dose', j([`${d.drug} ${d.concPct}% ${d.baricity.toLowerCase()}`, d.firstMl + ' ml (' + d.firstMg + ' mg)'])],
+      ['Spinal top-ups', j([d.topUps ? d.topUps + ', ' + d.topUpMl + ' ml' + (d.topUpBaricity !== 'Same' ? ' ' + d.topUpBaricity.toLowerCase() : '') : 'None', 'total ' + d.totalMg + ' mg', d.firstTopUpMin != null && 'first after ' + d.firstTopUpMin + ' min'])],
+      ['Block and pressure', j(['Block to ' + d.block, 'vasopressor: ' + d.vasopressor.toLowerCase(), d.lowestMap != null && 'lowest MAP ' + d.lowestMap])],
+      ['Catheter at the end', j([d.atEnd, d.labelled && 'labelled SPINAL', d.csfAspirated && 'CSF drawn back: ' + d.csfAspirated.toLowerCase(), d.paraesthesia && 'paraesthesia: ' + d.paraesthesia.toLowerCase()])]);
+    return out; };
+  return { init, reset, collect, show, of, line, rows, outcome, Q };
+})();
+
 function resetForm() {
+  CSA.reset();
   document.getElementById('caseForm').reset();
   document.getElementById('f_date').value = ttToday();
   document.getElementById('f_doctor').value = currentUser.name;
@@ -8529,6 +8732,7 @@ function renderCaseDetailHtml(c) {
     if (sd.itMorphineMcg != null) parts.push('IT Morphine ' + sd.itMorphineMcg + ' mcg');
     if (sd.itFentanylMcg != null) parts.push('IT Fentanyl ' + sd.itFentanylMcg + ' mcg');
     if (parts.length) rows.push(['Spinal details', escapeHtml(parts.join(' · '))]);
+    rows.push(...CSA.rows(c));   // v5.9
   }
   if (c.epiduralDetails) {
     const ed = c.epiduralDetails;
@@ -10211,7 +10415,7 @@ async function ktSubmitFollowup(e) {
     complications: Array.from(document.querySelectorAll('[data-cat="fu_ev"]:checked')).map(x => x.value),
     notes: document.getElementById('fu_notes').value.trim(),
     enteredBy: currentUser ? currentUser.name : '',
-    registryVersion: 'v5.8'
+    registryVersion: 'v5.9'
   };
   const btn = document.getElementById('fu_saveBtn');
   btn.disabled = true;
@@ -10902,6 +11106,24 @@ const D2 = (() => {
   }
 
   const SINCE_SEPT = 'since v4.4 (4 Sept 2026)';
+  /* ---------- v5.9: continuous spinal (catheter). Same code at both sites ---------- */
+  const NO_CSA = 'Fills up as continuous spinals are entered from v5.9 on';
+  const csaOf = f => f.filter(CSA.of), csaIn = f => csaOf(f).filter(c => CSA.of(c).placed);
+  const csaMid = a => { const s = a.filter(x => x != null).sort((x, y) => x - y), m = s.length >> 1; return !s.length ? null : s.length % 2 ? s[m] : Math.round((s[m - 1] + s[m]) * 50) / 100; };
+  const csaPressor = c => CSA.of(c).vasopressor !== 'None';
+  const csaBins = (g, k, bins) => bins.map(([, a, b]) => g.filter(c => { const v = CSA.of(c)[k]; return v != null && v >= a && v < b; }).length);
+  // earlier cases, where only the "Spinal catheter" tick exists
+  const csaOld = f => f.filter(c => !CSA.of(c) && (c.catheters || []).includes(CSA_CATH));
+  function csaDash() {
+    const f = filteredCases || [], g = csaOf(f), p = csaIn(f), old = csaOld(f), mk = iso(new Date()).slice(0, 7), d = k => csaMid(p.map(c => CSA.of(c)[k])), u = (v, t) => v == null ? '—' : v + ' ' + t;
+    const few = p.length >= 5 ? p.length : 0;   // no percentages below 5 cases
+    document.getElementById('csaPanel').innerHTML = hero('Continuous spinal (catheter)', 'High-risk patients given small, repeated spinal doses through a catheter',
+      [[num(g.length), 'cases'], [num(g.filter(c => String(c.date).startsWith(mk)).length), 'this month'], [u(d('inSpaceCm'), 'cm'), 'median length in space'], [u(d('firstMl'), 'ml'), 'median first dose'], [u(d('totalMg'), 'mg'), 'median total dose'], [p.length ? num(p.filter(csaPressor).length) + ' of ' + num(p.length) : '—', 'needed a vasopressor']]) +
+      (g.length || old.length ? tiles([['s_all', '💧', 'All cases', '#1E5A9F', '#E1EDFB', g, 0, CSA.line], ['s_ok', '✅', 'Worked well', '#2E7D32', '#E3F4E4', p.filter(c => CSA.of(c).result === 'Worked well'), g.length >= 5 ? g.length : 0, CSA.line],
+        ['s_no', '⚠️', 'Not placed, or GA', '#B3261E', '#FDE7E4', g.filter(c => /GA|not be/.test(CSA.outcome(CSA.of(c)))), g.length >= 5 ? g.length : 0, CSA.line], ['s_left', '🏷️', 'Catheter left in', '#A35F00', '#FFF0D6', p.filter(c => CSA.of(c).atEnd === 'Left in'), few, CSA.line]]) : `<div class="nr-note">${NO_CSA}.</div>`) +
+      `<div class="nr-note">${old.length ? num(old.length) + (old.length === 1 ? ' earlier case has' : ' earlier cases have') + ' only the “Spinal catheter” tick, without details, and ' + (old.length === 1 ? 'is' : 'are') + ' not in these figures. ' : ''}Percentages appear from 5 cases. Headache, nerve check and removal are followed in the pain app.</div>`;
+  }
+
   const SECTIONS = [
     { id: 'activity', icon: '📈', title: 'Activity and workload', charts: [
       { t: 'Cases per month', b: f => { const ms = months(); return { type: 'sv', labels: ms.map(m => m.label), series: [
@@ -11028,6 +11250,20 @@ const D2 = (() => {
       { t: 'Post-operative analgesia', b: f => bars(rank(tally(f, c => c.specialAnalgesia)), { of: f.length, note: 'Share of all cases' }), e: 'None ticked in this filter' },
       { t: 'Continuous catheters', b: f => bars(rank(tally(f, c => c.catheters)), { color: C.gold, note: n(f.filter(c => (c.catheters || []).length).length, 'cases with a catheter') }), e: 'No catheters in this filter' },
       { t: 'Catheters per month', b: f => { const ms = months(); return cols(ms.map(m => m.label), ms.map(m => inMonth(f, m).filter(c => (c.catheters || []).length).length), { color: C.gold, note: 'Cases with a catheter · * to date' }); }, e: 'No catheters in this filter' }
+    ] },
+
+    { id: 'csa', icon: '💧', title: 'Continuous spinal (catheter)', charts: [
+      { t: 'Continuous spinals per month', b: f => { const ms = months(), g = csaOf(f); return cols(ms.map(m => m.label), ms.map(m => inMonth(g, m).length), { color: C.blue, note: n(g.length, g.length === 1 ? 'case' : 'cases') + ' · * to date' }); }, e: NO_CSA },
+      { t: 'Why a catheter was used', b: f => { const g = csaOf(f); return bars(rank(tally(g, c => CSA.of(c).reasons)), { color: C.red, note: 'A case can have several reasons · ' + n(g.length, g.length === 1 ? 'case' : 'cases') }); }, e: NO_CSA },
+      { t: 'Space used', b: f => { const k = CSA.Q.level, m = tally(csaOf(f), c => CSA.of(c).level); return { ...ordered(m, k), type: 'v', color: C.blue, note: 'Includes catheters that could not be placed' }; }, e: NO_CSA },
+      { t: 'Length in the spinal space', b: f => { const g = csaIn(f), b = [['< 2.5 cm', 0, 2.5], ['2.5–3', 2.5, 3.01], ['3.5–4', 3.01, 4.01], ['4.5–5', 4.01, 5.01], ['> 5 cm', 5.01, 99]];
+          return cols(b.map(x => x[0]), csaBins(g, 'inSpaceCm', b), { of: g.length, colors: [C.amber || C.gold, C.blue, C.blue, C.blue, C.amber || C.gold], note: 'Mark at skin minus skin-to-CSF depth' }); }, e: NO_CSA },
+      { t: 'Total local anaesthetic (mg)', b: f => { const g = csaIn(f), b = [['< 5', 0, 5], ['5–7.5', 5, 7.51], ['7.6–10', 7.51, 10.01], ['10.1–15', 10.01, 15.01], ['> 15', 15.01, 1e4]];
+          return cols(b.map(x => x[0]), csaBins(g, 'totalMg', b), { of: g.length, color: C.blue, note: 'First dose plus top-ups · ' + rank(tally(g, c => CSA.of(c).drug + ' ' + CSA.of(c).baricity.toLowerCase())).map(e => e[0] + ' ' + e[1]).join(', ') }); }, e: NO_CSA },
+      { t: 'Vasopressor by size of first dose', b: f => { const g = csaIn(f), a = g.filter(c => CSA.of(c).firstMl < 1.5), b = g.filter(c => CSA.of(c).firstMl >= 1.5), cnt = v => [a, b].map(x => x.filter(c => CSA.of(c).vasopressor === v).length);
+          return { type: 'sv', labels: ['Under 1.5 ml', '1.5 ml or more'], series: [{ label: 'None', data: cnt('None'), color: C.green || C.teal }, { label: 'Bolus only', data: cnt('Bolus only'), color: C.amber || C.gold }, { label: 'Infusion', data: cnt('Infusion'), color: C.red }], note: 'Number of cases. Sicker patients may differ in both, so read with care' }; }, e: NO_CSA },
+      { t: 'Highest block before incision', b: f => { const k = CSA.Q.block, m = tally(csaIn(f), c => CSA.of(c).block); return { ...ordered(m, k), type: 'v', color: C.blue }; }, e: NO_CSA },
+      { t: 'How the continuous spinal went', b: f => { const g = csaOf(f), k = CSA.Q.result.concat('Could not be placed'), m = tally(g, c => CSA.outcome(CSA.of(c))); return { ...ordered(m, k), type: 'h', of: g.length, colors: [C.green || C.teal, C.amber || C.gold, C.red, C.red], note: n(g.length, g.length === 1 ? 'case' : 'cases') }; }, e: NO_CSA }
     ] },
 
     { id: 'monitoring', icon: '🖥️', title: 'Monitoring, vascular access and blood', charts: [
@@ -11202,7 +11438,7 @@ const D2 = (() => {
   }
 
   const key = (s, i) => 'd2_' + s.id + '_' + i;
-  const OWN = { optim: ['optimPanel', optim], nora: ['noraPanel', nora], critical: ['criticalPanel', critical], donor: ['donorPanel', donors], audit: ['auditPanel', audit] };   // v5.1
+  const OWN = { optim: ['optimPanel', optim], nora: ['noraPanel', nora], critical: ['criticalPanel', critical], donor: ['donorPanel', donors], csa: ['csaPanel', csaDash], audit: ['auditPanel', audit] };   // v5.1
   function build() {
     const host = document.getElementById('dashSections');
     if (!host || host.dataset.built) return;
@@ -11490,6 +11726,8 @@ const D2 = (() => {
     const twin = {};
     f.forEach(c => { if (!c.procedure || !c.durationMin || c.ageDays == null) return; const k = [c.date, c.durationMin, String(c.procedure).trim().toLowerCase(), c.ageDays, sexOf(c)].join('|'); (twin[k] = twin[k] || []).push(c); });
     add('Possible double entry', 'Same date, procedure, duration, age and sex. Often the first and second anaesthetist have each logged the case.', [].concat(...Object.values(twin).filter(l => l.length > 1)));
+    add('Spinal catheter ticked, without details', 'Entered since v5.9 as a spinal with a “Spinal catheter”, but the catheter questions were not opened.', f.filter(c => regAtLeast(c, 5, 9) && c.anaesthesiaType === 'Spinal' && csaOld([c]).length));
+    add('Spinal catheter length looks unusual', 'Under 2.5 cm or over 5 cm in the space. Check the two depths.', csaIn(f).filter(c => { const v = CSA.of(c).inSpaceCm; return v < 2.5 || v > 5; }));
     add('Local anaesthetic strength looks wrong', 'Ropivacaine above 1%, bupivacaine above 0.75%, or zero.', f.filter(c => (c.blockDetails || []).some(b => { const v = parseFloat(concLabel(b)); return !isNaN(v) && (v === 0 || (/Ropi/.test(b.drug || '') && v > 1) || (/Bupi/.test(b.drug || '') && v > 0.75)); })));
     add('Intrathecal morphine dose outside 50–300 mcg', 'Check the dose and the units. If the dose is right, the case may be worth a departmental look.', f.filter(c => { const d = Number(c.spinalDetails && c.spinalDetails.itMorphineMcg); return d > 0 && (d < 50 || d > 300); }));
     const from = iso(new Date(Date.now() - 30 * DAY));
@@ -11673,6 +11911,11 @@ const D2 = (() => {
         <div class="md-note" style="margin-top:8px;">Theatre time in ${num(tMine.length)} of my ${num(N)} cases, the ones with wheel-in and wheel-out times. Overlapping cases count once.</div>`
       : '<div class="md-note md-oc-none">Theatre hours will appear here once your cases have wheel-in and wheel-out times.</div>') +
       (cOoh ? `<div class="md-note">Also ${num(cOoh)} out-of-hours outside-OT ${cOoh === 1 ? 'call' : 'calls'}, about ${cMin >= 60 ? hrText(h1(cMin)) : cMin + ' min'} (an estimate from the time-spent range).</div>` : '');
+    // v5.9: my continuous spinals; shown once there is one
+    const sAll = csaOf(everMine), sNow = csaOf(f), sIn = csaIn(f), sMid = (k, t) => { const v = csaMid(sIn.map(c => CSA.of(c)[k])); return v == null ? '—' : v + ' ' + t; };
+    const csaHtml = !sAll.length ? '' : `<section class="md-nora" id="mdCsa"><h2 class="md-sec">💧 My continuous spinals</h2><div class="md-note">Same period, as first or second anaesthetist</div>
+      <div class="nr-figs nr-figs4">${[['Cases', num(sNow.length)], ['Worked well', num(sIn.filter(c => CSA.of(c).result === 'Worked well').length)], ['Median first dose', sMid('firstMl', 'ml')], ['Median total dose', sMid('totalMg', 'mg')]].map(([l, v]) => `<div><b>${v}</b>${l}</div>`).join('')}</div>
+      ${card('Latest', 'Newest first', sNow.length ? sNow.slice().sort((a, b) => String(b.date).localeCompare(String(a.date))).slice(0, 4).map(c => `<div class="md-row"><b>${escapeHtml(formatDate(c.date))}</b><div class="md-dept">${escapeHtml(CSA.line(c))}</div></div>`).join('') : '<div class="md-row">None in this period.</div>', '#1E5A9F')}</section>`;
     const ever = everMine.map(c => c.date).concat(allCalls.map(e => e.date)).filter(Boolean).sort();
 
     // v5.6: what I entered in the last 24 hours, by time of entry, whatever period is chosen
@@ -11707,6 +11950,7 @@ const D2 = (() => {
       </div>
       ${noraHtml}
       ${critHtml}
+      ${csaHtml}
       ${oohHtml}
       ${ocHtml}
       ${depHtml}
